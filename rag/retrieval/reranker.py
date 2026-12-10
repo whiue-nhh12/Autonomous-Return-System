@@ -40,7 +40,10 @@ class CrossEncoderReranker:
         if self._model is None or self._tokenizer is None:
             try:
                 import torch
-                from transformers import AutoModelForSequenceClassification, AutoTokenizer
+                from transformers import (
+                    AutoModelForSequenceClassification,
+                    AutoTokenizer,
+                )
             except ImportError as exc:
                 raise ImportError("CrossEncoderReranker requires torch and transformers") from exc
             self._device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -63,6 +66,12 @@ class CrossEncoderReranker:
     def score(self, query: str, hits: Sequence[SearchHit]) -> list[float]:
         if not hits:
             return []
+        return self.score_pairs([(query, hit) for hit in hits])
+
+    def score_pairs(self, pairs: Sequence[tuple[str, SearchHit]]) -> list[float]:
+        """Score arbitrary (query, hit) pairs in a single batched forward pass."""
+        if not pairs:
+            return []
         model, tokenizer, device = self._load()
         try:
             import torch
@@ -70,11 +79,11 @@ class CrossEncoderReranker:
             raise ImportError("CrossEncoderReranker requires torch") from exc
 
         scores: list[float] = []
-        for start in range(0, len(hits), self.batch_size):
-            batch = hits[start : start + self.batch_size]
+        for start in range(0, len(pairs), self.batch_size):
+            batch = pairs[start : start + self.batch_size]
             inputs = tokenizer(
-                [query] * len(batch),
-                [hit.text for hit in batch],
+                [query for query, _ in batch],
+                [hit.text for _, hit in batch],
                 padding=True,
                 truncation=True,
                 max_length=self.max_length,

@@ -5,8 +5,38 @@ from __future__ import annotations
 import hashlib
 import re
 import unicodedata
+from pathlib import PurePosixPath
 
 from rag.core.schemas.graphrag_schemas import Entity, ExtractionResult, PolicyRule
+from rag.core.schemas.ingestion_schemas import DocumentMetadata
+
+_POLICY_REF_RE = re.compile(r"\b(CS[-_ ]?\d+[A-Z0-9]*)\b", re.IGNORECASE)
+
+
+def build_rule_summary(rule: PolicyRule) -> str:
+    """Build a compact structured summary for rule embedding and provenance display."""
+    header_parts = [
+        part
+        for part in (rule.policy_code, rule.doc_title, rule.version_label)
+        if isinstance(part, str) and part.strip()
+    ]
+    body_parts: list[str] = []
+    if rule.product:
+        body_parts.append(f"Sản phẩm: {rule.product}")
+    elif rule.product_category is not None:
+        body_parts.append(f"Nhóm: {rule.product_category.value}")
+    if rule.condition:
+        body_parts.append(f"Điều kiện: {rule.condition}")
+    if rule.action:
+        body_parts.append(f"Xử lý: {rule.action}")
+    if rule.window_text:
+        body_parts.append(f"Thời hạn: {rule.window_text}")
+    if rule.requirements:
+        body_parts.append(f"Yêu cầu: {'; '.join(rule.requirements[:4])}")
+    if rule.exclusions:
+        body_parts.append(f"Ngoại lệ: {'; '.join(rule.exclusions[:4])}")
+    prefix = f"[{' | '.join(header_parts)}] " if header_parts else ""
+    return f"{prefix}{' | '.join(body_parts)}".strip()
 
 
 class GraphNormalizer:
@@ -16,7 +46,14 @@ class GraphNormalizer:
             for alias, canonical in (aliases or {}).items()
         }
 
-    def normalize(self, extraction: ExtractionResult) -> ExtractionResult:
+    def normalize(
+        self,
+        extraction: ExtractionResult,
+        *,
+        doc_metadata: DocumentMetadata | None = None,
+        version_number: int | None = None,
+        chunk_text: str = "",
+    ) -> ExtractionResult:
         entities: list[Entity] = []
         for entity in extraction.entities:
             name = self._clean(entity.name)
@@ -33,6 +70,17 @@ class GraphNormalizer:
                     }
                 )
             )
+
+        doc_id = doc_metadata.doc_id if doc_metadata is not None else None
+        policy_code = doc_metadata.policy_code if doc_metadata is not None else None
+        doc_title = doc_metadata.doc_title if doc_metadata is not None else None
+        version_label = doc_metadata.version_label if doc_metadata is not None else None
+        source_name = (
+            PurePosixPath(doc_metadata.source.replace("\\", "/")).name
+            if doc_metadata is not None and doc_metadata.source
+            else None
+        )
+        referenced_codes = self._extract_policy_references(chunk_text, self_code=policy_code)
 
         rules: list[PolicyRule] = []
         for rule in extraction.rules:
@@ -53,33 +101,58 @@ class GraphNormalizer:
                 "exclusions": self._unique([self._clean(item) for item in rule.exclusions if self._clean(item)]),
                 "source_chunks": [extraction.chunk_id],
                 "source_chunk_id": extraction.chunk_id,
+                "doc_id": rule.doc_id or doc_id,
+                "version_number": rule.version_number if rule.version_number is not None else version_number,
+                "policy_code": rule.policy_code or policy_code,
+                "doc_title": rule.doc_title or doc_title,
+                "version_label": rule.version_label or version_label,
+                "source_name": rule.source_name or source_name,
+                "referenced_policy_codes": self._unique([*rule.referenced_policy_codes, *referenced_codes]),
             }
+            stable_keys = [
+                *(("doc_id", "policy_code", "version_label") if values["doc_id"] else ()),
+                "rule_type",
+                "return_reason",
+                "product_category",
+                "product",
+                "item_conditions",
+                "condition",
+                "customer_type",
+                "action",
+                "who_pay_ship",
+                "window_text",
+                "window_min",
+                "window_max",
+            ]
             stable_content = "|".join(
                 str(getattr(values[key], "value", values[key]) or "")
-                for key in (
-                    "rule_type",
-                    "return_reason",
-                    "product_category",
-                    "product",
-                    "item_conditions",
-                    "condition",
-                    "customer_type",
-                    "action",
-                    "who_pay_ship",
-                    "window_text",
-                    "window_min",
-                    "window_max",
-                )
+                for key in stable_keys
             )
-            rules.append(
-                rule.model_copy(
-                    update={
-                        **values,
-                        "id": self._stable_id("rule", stable_content),
-                    }
-                )
+            updated_rule = rule.model_copy(
+                update={
+                    **values,
+                    "id": self._stable_id("rule", stable_content),
+                }
             )
+            summary = build_rule_summary(updated_rule)
+            if summary:
+                updated_rule = updated_rule.model_copy(update={"rule_summary": summary})
+            rules.append(updated_rule)
         return extraction.model_copy(update={"entities": entities, "rules": rules})
+
+    @staticmethod
+    def _extract_policy_references(text: str, *, self_code: str | None) -> list[str]:
+        if not text:
+            return []
+        refs: list[str] = []
+        self_folded = (self_code or "").strip().upper()
+        for match in _POLICY_REF_RE.finditer(text):
+            cleaned = match.group(1).strip().upper().replace("_", "-").replace(" ", "")
+            if cleaned.startswith("CS") and len(cleaned) > 2 and cleaned[2] != "-":
+                cleaned = f"CS-{cleaned[2:]}"
+            if cleaned and cleaned != self_folded and cleaned not in refs:
+                refs.append(cleaned)
+        return refs
 
     @staticmethod
     def normalize_text(text: str) -> str:

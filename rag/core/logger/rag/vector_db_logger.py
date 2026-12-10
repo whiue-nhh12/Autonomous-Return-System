@@ -4,23 +4,12 @@ from __future__ import annotations
 
 import json
 import logging
-from pathlib import Path
 from typing import Any
 
 from rag.core.schemas.vector_db_schemas import VectorDBLogRecord, VectorDBProcess, VectorDBStatus
 
 
-_LOGGER = logging.getLogger("logs.vector_db")
-if not _LOGGER.handlers:
-    formatter = logging.Formatter("%(message)s")
-    project_root = Path(__file__).resolve().parents[4]
-    log_dir = project_root / "logs" / "rag"
-    log_dir.mkdir(parents=True, exist_ok=True)
-    file_handler = logging.FileHandler(log_dir / "vector_db.log", encoding="utf-8")
-    file_handler.setFormatter(formatter)
-    _LOGGER.addHandler(file_handler)
-    _LOGGER.setLevel(logging.INFO)
-    _LOGGER.propagate = False
+_LOGGER = logging.getLogger(__name__)
 
 
 class VectorDBLogger:

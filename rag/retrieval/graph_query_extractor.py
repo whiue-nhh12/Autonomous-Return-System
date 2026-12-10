@@ -6,6 +6,7 @@ import json
 import re
 
 from rag.core.schemas.graphrag_schemas import QueryUnderstanding
+from rag.graph.extractor import GraphExtractor
 
 
 class GraphQueryExtractor:
@@ -25,30 +26,13 @@ class GraphQueryExtractor:
         self.aliases = aliases or {}
 
     def extract(self, query: str) -> QueryUnderstanding:
-        product_categories = self._choices(
-            "product_category",
-            ["general_merchandise", "electronics", "clothing", "cosmetics", "food_and_beverage", "other"],
+        helper = GraphExtractor(
+            generator=self.generator,
+            max_tokens=self.max_tokens,
+            timeout_seconds=self.timeout_seconds,
+            aliases=self.aliases,
         )
-        item_conditions = self._choices(
-            "item_condition",
-            ["UNUSED", "INTACT", "ORIGINAL_PACKAGING", "TAGS_ATTACHED", "SEALED"],
-        )
-        alias_prompt = self._format_aliases("product_category", "item_condition")
-        prompt = (
-            "Convert the user question into filters for a policy graph. Return JSON only with fields "
-            "product, product_category, item_conditions, condition, customer_type, purchase_age_days, action. "
-            "Use null for any scalar field not explicitly present; do not infer missing values. "
-            f"product_category must be one of {product_categories} or null. "
-            f"item_conditions must be an array using only {item_conditions}; "
-            "use an empty array when no item condition is stated. "
-            "Use these alias mappings to map query wording to canonical values:\n"
-            f"{alias_prompt}\n"
-            "Preserve literal product/condition wording in product and condition. "
-            "purchase_age_days must be a non-negative integer or null.\n"
-            f"QUESTION:\n{query}"
-        )
-        response = self.generator.generate(prompt, max_tokens=self.max_tokens, timeout_seconds=self.timeout_seconds)
-        return QueryUnderstanding.model_validate(self._parse_json(response))
+        return helper.extract_query(query)
 
     def _choices(self, group: str, fallback: list[str]) -> str:
         mappings = self.aliases.get(group)

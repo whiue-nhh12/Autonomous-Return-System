@@ -47,6 +47,18 @@ class ProductCategory(str, Enum):
     CLOTHING = "clothing"
     COSMETICS = "cosmetics"
     FOOD_AND_BEVERAGE = "food_and_beverage"
+    FLIGHT_TICKET = "flight_ticket"
+    HOTEL_TRAVEL = "hotel_travel"
+    SAAS_SUBSCRIPTION = "saas_subscription"
+    VOUCHER_EVENT = "voucher_event"
+    DIGITAL_WALLET = "digital_wallet"
+    FURNITURE_BULKY = "furniture_bulky"
+    LUXURY = "luxury"
+    CROSS_BORDER = "cross_border"
+    HEALTHCARE = "healthcare"
+    MOTHER_BABY = "mother_baby"
+    BOOKS_COLLECTIBLES = "books_collectibles"
+    CROSS_CUTTING_POLICY = "cross_cutting_policy"
     OTHER = "other"
 
 
@@ -62,6 +74,7 @@ class PolicyRule(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    merchant_id: str | None = None
     rule_type: PolicyRuleType = PolicyRuleType.OTHER
     return_reason: ReturnReason | None = None
     product_category: ProductCategory | None = None
@@ -78,6 +91,14 @@ class PolicyRule(BaseModel):
     exclusions: list[str] = Field(default_factory=list)
     source_chunks: list[str] = Field(default_factory=list)
     source_chunk_id: str | None = None
+    doc_id: str | None = None
+    version_number: int | None = Field(default=None, ge=1)
+    policy_code: str | None = None
+    doc_title: str | None = None
+    version_label: str | None = None
+    source_name: str | None = None
+    rule_summary: str | None = None
+    referenced_policy_codes: list[str] = Field(default_factory=list)
 
     @model_validator(mode="before")
     @classmethod
@@ -145,13 +166,27 @@ class GraphEvidence(BaseModel):
 class QueryUnderstanding(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    product: str | None = None
-    product_category: ProductCategory | None = None
-    condition: str | None = None
+    products: list[str] = Field(default_factory=list)
+    product_categories: list[ProductCategory] = Field(default_factory=list)
+    conditions: list[str] = Field(default_factory=list)
     item_conditions: list[ItemCondition] | None = None
+    rule_types: list[PolicyRuleType] = Field(default_factory=list)
+    return_reasons: list[ReturnReason] = Field(default_factory=list)
+    include_exclusions: bool = False
+    policy_codes: list[str] = Field(default_factory=list)
+    version_hint: str | None = None
+    raw_query: str | None = None
     customer_type: str | None = None
     purchase_age_days: int | None = Field(default=None, ge=0)
     action: str | None = None
+
+    @model_validator(mode="after")
+    def normalize_list_fields(self) -> "QueryUnderstanding":
+        self.products = _dedupe_strs(self.products)
+        self.product_categories = list(dict.fromkeys(self.product_categories))
+        self.conditions = _dedupe_strs(self.conditions)
+        self.policy_codes = _dedupe_strs(self.policy_codes)
+        return self
 
 
 class QueryResult(BaseModel):
@@ -169,6 +204,7 @@ class GraphChunk(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid4()))
     chunk_id: str
     doc_id: str
+    merchant_id: str | None = None
     version_number: int = Field(ge=1)
     raw_text: str
     contextual_text: str = ""
@@ -181,6 +217,7 @@ class GraphSyncPayload(BaseModel):
     chunk: GraphChunk
     extraction: ExtractionResult
     evidence: list[GraphEvidence] = Field(default_factory=list)
+    rule_embeddings: dict[str, list[float]] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def validate_references(self) -> "GraphSyncPayload":
@@ -190,6 +227,22 @@ class GraphSyncPayload(BaseModel):
         if any(item.rule_id not in rule_ids for item in self.evidence):
             raise ValueError("Graph evidence must reference a rule in the extraction")
         return self
+
+
+def _dedupe_strs(values: list[str | None]) -> list[str]:
+    cleaned: list[str] = []
+    seen: set[str] = set()
+    for raw in values:
+        if not isinstance(raw, str):
+            continue
+        item = raw.strip()
+        if not item:
+            continue
+        key = item.casefold()
+        if key not in seen:
+            seen.add(key)
+            cleaned.append(item)
+    return cleaned
 
 
 class GraphRagRunResult(BaseModel):

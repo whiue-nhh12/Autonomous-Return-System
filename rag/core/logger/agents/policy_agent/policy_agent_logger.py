@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import logging
-from pathlib import Path
 from typing import Any
 
 from rag.core.schemas.policy_agent_schemas import (
@@ -14,16 +13,7 @@ from rag.core.schemas.policy_agent_schemas import (
 )
 
 
-_LOGGER = logging.getLogger("agents.policy_agent")
-if not _LOGGER.handlers:
-    project_root = Path(__file__).resolve().parents[5]
-    log_dir = project_root / "logs" / "agents" / "policy_agent"
-    log_dir.mkdir(parents=True, exist_ok=True)
-    file_handler = logging.FileHandler(log_dir / "policy_agent.log", encoding="utf-8")
-    file_handler.setFormatter(logging.Formatter("%(message)s"))
-    _LOGGER.addHandler(file_handler)
-    _LOGGER.setLevel(logging.INFO)
-    _LOGGER.propagate = False
+_LOGGER = logging.getLogger(__name__)
 
 
 class PolicyAgentLogger:

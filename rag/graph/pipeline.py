@@ -7,14 +7,14 @@ from typing import Protocol
 from uuid import uuid4
 
 from rag.classifier.graph_classifier import GraphClassifier
+from rag.core.llm.text_generation import GroqTextGenerator
 from rag.core.logger.rag.graphrag_logger import GraphRagLogger
-from rag.core.llm.text_generation import GeminiTextGenerator, GroqTextGenerator
+from rag.core.schemas.chunking_schemas import Chunking_Document
 from rag.core.schemas.cleaning_schemas import Cleaned_Document
 from rag.core.schemas.graphrag_schemas import (
     ExtractionResult,
     GraphChunk,
     GraphEvidence,
-    ItemCondition,
     GraphProcess,
     GraphProcessStatus,
     GraphRagRunResult,
@@ -22,8 +22,8 @@ from rag.core.schemas.graphrag_schemas import (
 )
 from rag.document_store.graph_store.repository import PostgresGraphChunkRepository
 from rag.graph.extractor import GraphExtractor
-from rag.graph.normalizer import GraphNormalizer
 from rag.graph.neo4j_repository import Neo4jGraphRepository
+from rag.graph.normalizer import GraphNormalizer
 from rag.graph.rule_linker import RuleLinker
 
 
@@ -55,6 +55,7 @@ class GraphRagPipeline:
         neo4j: Neo4jGraphRepository,
         normalizer: GraphNormalizer | None = None,
         linker: RuleLinker | None = None,
+        rule_encoder=None,
         logger: GraphLogger | None = None,
         trace_id: str | None = None,
     ) -> None:
@@ -64,6 +65,7 @@ class GraphRagPipeline:
         self.neo4j = neo4j
         self.normalizer = normalizer or GraphNormalizer()
         self.linker = linker or RuleLinker()
+        self.rule_encoder = rule_encoder
         self.logger = logger or GraphRagLogger()
         self.trace_id = trace_id or str(uuid4())
 
@@ -74,10 +76,10 @@ class GraphRagPipeline:
         *,
         trace_id: str | None = None,
         aliases: dict | None = None,
+        rule_encoder=None,
     ) -> GraphRagPipeline:
         trace_id = trace_id or str(uuid4())
         graph_settings = settings.graph_settings
-        gemini_settings = settings.vlm_settings.genai
         classifier_generator = GroqTextGenerator(
             model=graph_settings.classifier_model,
             api_key=settings.groq_api_key.get_secret_value(),
@@ -115,6 +117,7 @@ class GraphRagPipeline:
             ),
             normalizer=GraphNormalizer(aliases=aliases if aliases is not None else graph_settings.aliases),
             linker=RuleLinker(threshold=graph_settings.rule_link_threshold),
+            rule_encoder=rule_encoder,
             logger=logger,
             trace_id=trace_id,
         )
@@ -123,13 +126,19 @@ class GraphRagPipeline:
         self.postgres.create_schema()
         self.neo4j.create_schema()
 
-    def run(self, cleaned: Cleaned_Document, *, version_number: int) -> GraphRagRunResult:
+    def run(
+        self,
+        document: Cleaned_Document | Chunking_Document,
+        *,
+        version_number: int,
+    ) -> GraphRagRunResult:
         if version_number <= 0:
             raise ValueError("version_number must be greater than zero")
-        if cleaned.metadata is None or not cleaned.metadata.doc_id:
-            raise ValueError("Cleaned document must include a doc_id")
+        if document.metadata is None or not document.metadata.doc_id:
+            raise ValueError("Document must include a doc_id")
+        merchant_id = _require_merchant_id(document.metadata.merchant_id)
 
-        classified = self.classifier.run(cleaned)
+        classified = self.classifier.run(document)
         eligible = [block for block in classified.blocks if block.graph_status == "GRAPH_WORTHY"]
         persisted = 0
         entity_count = 0
@@ -154,7 +163,12 @@ class GraphRagPipeline:
 
                 current_process = "NORMALIZING"
                 process_started = perf_counter()
-                extraction = self.normalizer.normalize(extraction)
+                extraction = self.normalizer.normalize(
+                    extraction,
+                    doc_metadata=document.metadata,
+                    version_number=version_number,
+                    chunk_text=block.raw_text,
+                )
                 self._emit(
                     "NORMALIZING",
                     "Đã chuẩn hóa entity và policy rule.",
@@ -168,7 +182,8 @@ class GraphRagPipeline:
                     chunk=GraphChunk(
                         id=block.block_id,
                         chunk_id=block.block_id,
-                        doc_id=cleaned.metadata.doc_id,
+                        doc_id=document.metadata.doc_id,
+                        merchant_id=merchant_id,
                         version_number=version_number,
                         raw_text=block.raw_text,
                         contextual_text=block.contextual_text,
@@ -213,6 +228,7 @@ class GraphRagPipeline:
 
                 current_process = "PERSISTING_NEO4J"
                 process_started = perf_counter()
+                payload = self._attach_rule_embeddings(payload)
                 self.neo4j.upsert(payload)
                 self.postgres.mark_synced(block.block_id)
                 self._emit(
@@ -239,7 +255,7 @@ class GraphRagPipeline:
                 raise
 
         return GraphRagRunResult(
-            doc_id=cleaned.metadata.doc_id,
+            doc_id=document.metadata.doc_id,
             version_number=version_number,
             classified_block_count=len(classified.blocks),
             graph_worthy_block_count=len(eligible),
@@ -252,6 +268,12 @@ class GraphRagPipeline:
         pending = self.postgres.get_pending(limit=limit)
         flushed = 0
         for payload in pending:
+            if not payload.chunk.merchant_id or not payload.chunk.merchant_id.strip():
+                self.postgres.mark_quarantined(
+                    payload.chunk.chunk_id,
+                    "Legacy GraphRAG record has no merchant_id; reingest after assigning ownership.",
+                )
+                continue
             started = perf_counter()
             current_process: GraphProcess = "LINKING"
             try:
@@ -259,6 +281,7 @@ class GraphRagPipeline:
                 current_process = "PERSISTING_POSTGRES"
                 self.postgres.enqueue(payload)
                 current_process = "PERSISTING_NEO4J"
+                payload = self._attach_rule_embeddings(payload)
                 self.neo4j.upsert(payload)
                 self.postgres.mark_synced(payload.chunk.chunk_id)
             except Exception as exc:
@@ -286,11 +309,28 @@ class GraphRagPipeline:
         finally:
             self.postgres.engine.dispose()
 
-    def _link_rules(self, extraction: ExtractionResult) -> ExtractionResult:
+    def _link_rules(self, extraction: ExtractionResult, *, merchant_id: str) -> ExtractionResult:
+        prefix = f"{merchant_id}:"
+        entities = [
+            entity.model_copy(
+                update={
+                    "id": entity.id if entity.id.startswith(prefix) else f"{prefix}{entity.id}"
+                }
+            )
+            for entity in extraction.entities
+        ]
         if not extraction.rules:
-            return extraction
-        rules = list(extraction.rules)
-        candidates = self.neo4j.list_policy_rules()
+            return extraction.model_copy(update={"entities": entities})
+        rules = [
+            rule.model_copy(
+                update={
+                    "id": rule.id if rule.id.startswith(prefix) else f"{prefix}{rule.id}",
+                    "merchant_id": merchant_id,
+                }
+            )
+            for rule in extraction.rules
+        ]
+        candidates = self.neo4j.list_policy_rules(merchant_id=merchant_id)
         candidate_by_id = {candidate.id: candidate for candidate in candidates}
         linked = []
         for rule in rules:
@@ -301,11 +341,12 @@ class GraphRagPipeline:
                 rule = rule.model_copy(update={"id": existing.id})
             candidate_by_id[rule.id] = rule
             linked.append(rule)
-        return extraction.model_copy(update={"rules": linked})
+        return extraction.model_copy(update={"rules": linked, "entities": entities})
 
     def _link_payload(self, payload: GraphSyncPayload) -> GraphSyncPayload:
+        merchant_id = _require_merchant_id(payload.chunk.merchant_id)
         original_rules = payload.extraction.rules
-        linked_extraction = self._link_rules(payload.extraction)
+        linked_extraction = self._link_rules(payload.extraction, merchant_id=merchant_id)
         previous_evidence = {item.rule_id: item for item in payload.evidence}
         evidence: list[GraphEvidence] = []
         for original_rule, linked_rule in zip(original_rules, linked_extraction.rules):
@@ -320,6 +361,21 @@ class GraphRagPipeline:
                 )
             )
         return payload.model_copy(update={"extraction": linked_extraction, "evidence": evidence})
+
+    def _attach_rule_embeddings(self, payload: GraphSyncPayload) -> GraphSyncPayload:
+        if self.rule_encoder is None or not payload.extraction.rules:
+            return payload
+        existing = dict(payload.rule_embeddings)
+        missing = [
+            rule
+            for rule in payload.extraction.rules
+            if rule.id not in existing and (rule.rule_summary or "").strip()
+        ]
+        if not missing:
+            return payload
+        for rule in missing:
+            existing[rule.id] = [float(x) for x in self.rule_encoder.encode(rule.rule_summary or "")]
+        return payload.model_copy(update={"rule_embeddings": existing})
 
     def _mark_sync_failed(self, chunk_id: str, original_error: Exception) -> None:
         try:
@@ -359,3 +415,9 @@ class GraphRagPipeline:
             message=f"{message} {type(exc).__name__}: {exc}",
             metrics={"elapsed_ms": round((perf_counter() - started) * 1000, 2)},
         )
+
+
+def _require_merchant_id(merchant_id: str | None) -> str:
+    if not isinstance(merchant_id, str) or not merchant_id.strip():
+        raise ValueError("merchant_id is required for GraphRAG")
+    return merchant_id.strip()

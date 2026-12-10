@@ -7,11 +7,10 @@ from dataclasses import dataclass
 from time import perf_counter
 from uuid import uuid4
 
-from rag.core.schemas.cleaning_schemas import Cleaned_Document
 from rag.core.logger.rag.chunking_logger import ChunkingLogger
 from rag.core.schemas.chunking_schemas import Chunking_Block, Chunking_Document
-from rag.core.schemas.ingestion_schemas import BlockType, ContentBlock
-
+from rag.core.schemas.cleaning_schemas import Cleaned_Document
+from rag.core.schemas.ingestion_schemas import BlockType, ContentBlock, DocumentMetadata
 
 _HARD_BLOCKS = {BlockType.FIGURE, BlockType.TABLE, BlockType.CODE, BlockType.FORMULA}
 _BULLET_RE = re.compile(r"(?m)^(?:\s*(?:[-*+]\s+|\d+[.)]\s+))")
@@ -45,12 +44,14 @@ class DocumentChunker:
         self._bullet_splits = 0
         self._recursive_splits = 0
         self._chunk_index = 0
+        self._context_prefix = ""
 
     def run(self, cleaned: Cleaned_Document) -> Chunking_Document:
         started = perf_counter()
         try:
             self._heading_splits = self._bullet_splits = self._recursive_splits = 0
             self._chunk_index = 0
+            self._context_prefix = self._build_context_prefix(cleaned.metadata)
             chunks: list[Chunking_Block] = []
             self._split_range(cleaned.blocks, 0, len(cleaned.blocks), chunks)
             result = Chunking_Document(metadata=cleaned.metadata, block=chunks, block_number=len(chunks))
@@ -210,7 +211,8 @@ class DocumentChunker:
         path = reference.hierarchical_path.strip()
         headings = [part.strip() for part in path.split(" > ") if part.strip()]
         text = raw_text if raw_text is not None else "\n\n".join(block.raw_text.strip() for block in source_blocks).strip()
-        contextualized = f"{path}\n{text}".strip() if path else text
+        body = f"{path}\n{text}".strip() if path else text
+        contextualized = f"{self._context_prefix}\n{body}".strip() if self._context_prefix else body
         chunk = Chunking_Block(
             chunk_index=self._chunk_index,
             top_heading=headings[0] if headings else "",
@@ -222,6 +224,26 @@ class DocumentChunker:
         )
         self._chunk_index += 1
         return chunk
+
+    @staticmethod
+    def _build_context_prefix(metadata: DocumentMetadata | None) -> str:
+        if metadata is None:
+            return ""
+        header_parts: list[str] = []
+        if metadata.policy_code:
+            header_parts.append(f"Chính sách: {metadata.policy_code}")
+        if metadata.doc_title:
+            header_parts.append(metadata.doc_title)
+        if metadata.version_label:
+            header_parts.append(f"Phiên bản: {metadata.version_label}")
+        if metadata.effective_status:
+            header_parts.append(f"Trạng thái: {metadata.effective_status}")
+        lines: list[str] = []
+        if header_parts:
+            lines.append("[" + " | ".join(header_parts) + "]")
+        if metadata.scope_summary:
+            lines.append(f"Phạm vi: {metadata.scope_summary}")
+        return "\n".join(lines)
 
     @staticmethod
     def _size(blocks: list[ContentBlock]) -> int:

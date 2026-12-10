@@ -1,0 +1,197 @@
+{
+  "batch_bb30419d285449343a6d2e9df2465229": {
+    "version": 1,
+    "content_hash": "37724b123aac881956cd9829ba1c39c6b917c1b7aba054256da200d0c1481cda",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_70bf41b1ab4476119483b6b0077de843": {
+    "version": 1,
+    "content_hash": "9b0e5d33411ec0a9e315ab53406b648a6b7461b0beec82dd0b9a4ff6b78301d3",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_91e1c6784c905672931838d099810c94": {
+    "version": 1,
+    "content_hash": "1ef95db30dffbc5a5dc4a733117fe953c379c088b3b9896254ca38f24b5373d7",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_6d296ee5260d36c19d636c13c435666e": {
+    "version": 1,
+    "content_hash": "9f164557a540c9759b84ff1b69e53bed96e1bd12649eb872b0db265b18cdb10d",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_9205c861dc24e21f3f28ca7723d550ac": {
+    "version": 1,
+    "content_hash": "ff5f1c5738bda79c3ac471cee9000125e3d39dc53216427d3843af09e6d34076",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_c054c12ddfecd426b24d3806e1138f2d": {
+    "version": 1,
+    "content_hash": "981e15c58f53d5a946ef9dc599aaafc10b9f461229955b0a31743024e7739a8d",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_01be28cde88c82d1024c1fc94b0511e8": {
+    "version": 1,
+    "content_hash": "71f1fa19d7580c26bacf5cf97b99429652826f6c556a54c08b89e9551dc1883b",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_bed76977232dc2b6a6f8a0d0e2f918b8": {
+    "version": 1,
+    "content_hash": "4bda0652d0cb0ee06382a5850cd0ee8a54e003caf6e1f13fa61f28e563406f34",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_9e1352792318b2520b1f47f059901dde": {
+    "version": 1,
+    "content_hash": "f381fcf3a287dff9c0684448554c265147bf5fa0e61e8f956ce34a72e5b7e7bb",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_a9379d6c567e6bf83dd219859ea9ea7b": {
+    "version": 1,
+    "content_hash": "e6a3657b711fe58f450a1f116cd2789b8fcdc1cbd3275f449997aaaa457f1767",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_c17579d61ade3e3c879884f73bb9546f": {
+    "version": 1,
+    "content_hash": "f9130aeb7eaf72aa46c9e6ded83688bd852f83c7aadfc5e3ec59eb3153aef290",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_03a6fc889328b39cff4b23262a3205db": {
+    "version": 1,
+    "content_hash": "967a1e2a2de8e61eecbfa16b668e95f543dc9c3b71ca05f501076020578a51d9",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_d5c22a4392b110921453ac4575e115d2": {
+    "version": 1,
+    "content_hash": "7eed334982f43020e69a558347233f2ec8281ef362fa673fc631e741bcea004b",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_8a9a2f85bd0a5cc7b773f61e11e61daf": {
+    "version": 1,
+    "content_hash": "45d4ce8f9d8c58986816b8576bb38f32806a2f51ad6e9a102f9d44ac3fb1b7cb",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_e14004597f80f5e9ca725f2444e577a7": {
+    "version": 1,
+    "content_hash": "0ec30a4f8b9092a0339a3a878f7746e3bae21dc936aa64e0f94a6e52c1388f92",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_a9ef1c07a12cccb30ff06490677af6fe": {
+    "version": 1,
+    "content_hash": "306f7e4482ad40e2773775d011ab688ed7150f8bcb7b4e8be9972a51a3946d17",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_3bcc701e3c1885c40e0d9d85ea4362ae": {
+    "version": 1,
+    "content_hash": "5bc3b998a22291c96cb1210d795c84d77063314a3f8b603ba0a36cb267fc702c",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb": {
+    "version": 1,
+    "content_hash": "1cc962585b848565becf692ed3e5033fc70a0ae76ea42f1166916dc00d8009dc",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_ffe0050c40a21c5382cf5a8a11c9779d": {
+    "version": 1,
+    "content_hash": "1ae9496c17a2ecec2288fb800179943972bb745fc3c6280cd10ea9d657167b77",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_3fc933d256881b456bee9bca5cf2d20f": {
+    "version": 1,
+    "content_hash": "b1e49fe0c7163c0bbd59fc1aa996ee27918bdc17499a5a9334181c1a31ea368c",
+    "merchant_id": "techzone_vn"
+  },
+  "batch_b6dea195d127fcb764c66cc7a08e92ce": {
+    "version": 1,
+    "content_hash": "ead1b58aa5fe2d2547bd632ba1d5f9db1fe358f6090e2ce2bcc752aed0a6a0a2",
+    "merchant_id": "digimall_vn"
+  },
+  "batch_108d1dfa87986dbc9091955c716bdd19": {
+    "version": 1,
+    "content_hash": "b2be93b6513010be7c3b8b443a89b868119edb7339afa7b45b989c5eea986a05",
+    "merchant_id": "glowlab_vn"
+  },
+  "batch_545e4662c5e1f2f4bc9d8f24f02a4cf0": {
+    "version": 1,
+    "content_hash": "d432525dcbeb4ff07473bf7ec4656010a16f8171d139b0a61f663ce0b29384c2",
+    "merchant_id": "beautystore_vn"
+  },
+  "batch_17c4dbf4407615489060852646f0bc78": {
+    "version": 1,
+    "content_hash": "e0d385fcacfcac3aaaa01a8e822b66988fde188b62b20db205b3ec13a445d024",
+    "merchant_id": "urbanwear_vn"
+  },
+  "batch_d47604347ca870ddf170f7296ef7a6be": {
+    "version": 1,
+    "content_hash": "67fe93eb44e311a382f15dec59c020da2255cfedb6825116199b1d2bb3dade05",
+    "merchant_id": "faststyle_vn"
+  },
+  "batch_49a6a2d495cf28017d14a1250b4bab99": {
+    "version": 1,
+    "content_hash": "0a385e245301112cb00e7872b239d8a2bbe34a92f23cd805ea3d1ca1d50efd7d",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_9e73f063ebfc788c43d72ae30ba7ebd0": {
+    "version": 1,
+    "content_hash": "9824c58ffddeb002e8ce339361bedcaf5351d470ca09092fca6bca1a41f4660b",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_37cafe4d936f34b4e15f30b73b63f58c": {
+    "version": 1,
+    "content_hash": "d9de5f43fe89fd0ece3dd7420e76450187fefcab28ffdab1f8dc8c68d542c6eb",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_5344dcf7e1f472c89c18a0b0f33e7735": {
+    "version": 1,
+    "content_hash": "a5d9c271d9f98837caf769b909dcb1de729f194ea17f586261923714207533be",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_6a0bcefab9cb7cb4424228ac70a7afcd": {
+    "version": 1,
+    "content_hash": "d50f7befcb8e6df5f7240e89812a807cc83ab388eb5da4cba565f6afee9b08b9",
+    "merchant_id": "payviet_default"
+  },
+  "batch_cd04bb22e0ace116a6ab0015467c2fd0": {
+    "version": 1,
+    "content_hash": "132db75d4ddf48eea2d51e6b726b4b744f9687b3311186274c8958c762451a85",
+    "merchant_id": "payviet_default"
+  },
+  "batch_aac7637f9877dcaa6c9d73730a066ff2": {
+    "version": 1,
+    "content_hash": "db56e42848a8d8df3c87d506ae8fc085869154e33596dfc162abf253f61565a0",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_729bebfbf88bfbfb3607a46d729b9eac": {
+    "version": 1,
+    "content_hash": "507195689bf7ec840e5a38b27d9631d718a02cabfb91b595cc109682ee37d145",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_b312b378ece781183e94f19d086a9e87": {
+    "version": 1,
+    "content_hash": "ac7525c2309daeb3fac06c220de8f8bc98fcbdc7bfbbeb53e118f55f52ffdc84",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_c4b6d714086a51ab1194bc8c688ddd3b": {
+    "version": 1,
+    "content_hash": "7ccfa5068f5e804dd1f62f205362b8817eac7b302794ab08e71217104fc92f9f",
+    "merchant_id": "shopviet_mall"
+  },
+  "batch_aeeca2b24f2bd1d604a5b8cd2f520e8d": {
+    "version": 1,
+    "content_hash": "b079f00eebeb3c17b4a96e181efc7eb7b1336b4ac52d4d803cbe7be304a4b39c",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_eefdb762e98ac6ce3f4f9d0103d1006d": {
+    "version": 1,
+    "content_hash": "9cc106e15a596d3b749690f1c4506af447a5f7d5f5932f5fc1d3a5dce0c092fe",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_7904b9bd98359baf412c8b7fdf6db078": {
+    "version": 1,
+    "content_hash": "b4a35b196d44311ef05f2a16bd9ee4a5055a57577d4c849f81fc3d1bb6efa1cc",
+    "merchant_id": "shopviet_default"
+  },
+  "batch_dfbe8c24b644eca38b9b39993fc0cc0e": {
+    "version": 1,
+    "content_hash": "738d706ad6b4ce36409501e1e85edf39d3489209d3189d59e3b83daba2f848cd",
+    "merchant_id": "shopviet_default"
+  }
+}

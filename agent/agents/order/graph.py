@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from time import perf_counter
 from typing import Literal, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -14,6 +15,8 @@ from agent.agents.order.agent import (
 )
 from agent.agents.order.state.result import OrderAgentRequest, OrderAgentResult, OrderQueryPlan
 from backend.repositories.order_read import OrderReadPage
+from observability.context import bind_context, current_trace_id
+from observability.events import log_event
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -48,8 +51,38 @@ class OrderAgentGraph:
         self.graph = builder.compile()
 
     def invoke(self, request: OrderAgentRequest) -> OrderAgentResult:
-        result = self.graph.invoke({"request": request})
-        return result["result"]
+        started = perf_counter()
+        parent_trace_id = current_trace_id()
+        with bind_context(
+            trace_id=str(request.request_id),
+            parent_trace_id=(
+                parent_trace_id if parent_trace_id != str(request.request_id) else None
+            ),
+        ):
+            log_event(_LOGGER, "agent.order.started")
+            try:
+                result = self.graph.invoke({"request": request})["result"]
+            except Exception as exc:
+                log_event(
+                    _LOGGER,
+                    "agent.order.failed",
+                    level=logging.ERROR,
+                    exc_info=True,
+                    error_type=exc.__class__.__name__,
+                    duration_ms=round((perf_counter() - started) * 1000, 2),
+                )
+                raise
+            log_event(
+                _LOGGER,
+                "agent.order.completed",
+                level=logging.WARNING if result.status == "failed" else logging.INFO,
+                status=result.status,
+                result_count=len(result.orders),
+                has_more=result.has_more,
+                error_code=result.error_code,
+                duration_ms=round((perf_counter() - started) * 1000, 2),
+            )
+            return result
 
     @staticmethod
     def _interpret_request(state: OrderAgentGraphState) -> dict[str, OrderQueryPlan]:

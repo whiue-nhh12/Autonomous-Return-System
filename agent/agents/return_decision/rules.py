@@ -14,7 +14,7 @@ from agent.agents.return_decision.state.result import (
     ReturnDecisionRequest,
     ReturnDecisionResult,
 )
-from agent.core.state.shared import OrderItemLookup, OrderLookupData, PolicyEvidence, StateModel
+from shared.state import OrderItemLookup, OrderLookupData, PolicyEvidence, StateModel
 
 
 class ReturnPolicyRuleSet(StateModel):
@@ -58,6 +58,22 @@ def evaluate_return_request(
     """Evaluate a request without side effects or external calls."""
     checks: list[DecisionCheck] = []
     refs = [_evidence_ref(item) for item in request.policy_evidence]
+
+    if request.claim.model_derived_fields:
+        english = request.language.casefold().startswith("en")
+        fields = ", ".join(sorted(request.claim.model_derived_fields))
+        checks.append(
+            _check(
+                "model_claim_review",
+                "unknown",
+                "MODEL_EXTRACTED_CLAIM_REQUIRES_REVIEW",
+                f"Thông tin được trích xuất bằng mô hình cần nhân viên rà soát: {fields}.",
+                f"These model-extracted details require manual review: {fields}.",
+                refs,
+                english=english,
+            )
+        )
+        return _result(request, "manual_review", checks, refs, rule_set)
 
     order = _select_order(request)
     if order is None:

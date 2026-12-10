@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#172c27" />
+    <title>Return Desk · Returns operations</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#customer" aria-label="Return Desk home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M8 12.5h11.2a5.8 5.8 0 1 1 0 11.6H15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <path d="m12 8-4 4.5 4 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="22" cy="9" r="2" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>return desk</strong><small>RETURNS OPERATIONS</small></span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Điều hướng chính">
+          <button class="nav-item active" type="button" data-view="customer">
+            <span class="nav-icon" aria-hidden="true">✳</span><span>Trợ lý khách hàng</span>
+            <span class="nav-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="nav-item" type="button" data-view="admin">
+            <span class="nav-icon" aria-hidden="true">▤</span><span>Bàn xử lý</span>
+            <span class="nav-arrow" aria-hidden="true">↗</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-top"><span class="tiny-orb"></span><span>RETURN FLOW</span></div>
+          <p>Đánh giá trước.<br />Quyết định có lưu vết.</p>
+          <div class="mini-flow"><span>REQUEST</span><i></i><span>PROPOSAL</span><i></i><span>DECISION</span></div>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="connection-line"><span id="connection-dot" class="connection-dot"></span><span id="connection-label">Chưa gọi API</span></div>
+          <button class="sidebar-settings" id="open-settings-side" type="button"><span aria-hidden="true">⚙</span> Kết nối &amp; phiên</button>
+          <div class="sidebar-footnote">LOCAL WORKSPACE <span>·</span> v1.0</div>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="breadcrumb"><span>RETURNS</span><span class="crumb-divider">/</span><strong id="breadcrumb-current">CUSTOMER CARE</strong></div>
+          <div class="topbar-actions">
+            <span class="environment-pill"><span></span> DEV ENVIRONMENT</span>
+            <button class="icon-button" id="open-settings-top" type="button" aria-label="Mở cài đặt kết nối" title="Cài đặt kết nối">⚙</button>
+            <span class="user-avatar" aria-label="Workspace user">R</span>
+          </div>
+        </header>
+
+        <main>
+          <section class="view" id="customer-view">
+            <div class="page-heading customer-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-mark">01</span> CUSTOMER WORKSPACE</div>
+                <h1>Trợ lý <em>trả hàng.</em></h1>
+                <p>Tra cứu điều kiện hoặc gửi yêu cầu. Mỗi bước đều có trạng thái rõ ràng.</p>
+              </div>
+              <button class="button button-quiet" id="new-conversation" type="button"><span aria-hidden="true">＋</span> Cuộc trò chuyện mới</button>
+            </div>
+
+            <div class="principle-strip" aria-label="Nguyên tắc xử lý">
+              <div class="principle"><span class="principle-number">01</span><div><strong>Eligibility trước</strong><small>Hỏi điều kiện không tạo request</small></div></div>
+              <div class="principle"><span class="principle-number">02</span><div><strong>Proposal trước quyết định</strong><small>Agent đánh giá, admin xác nhận</small></div></div>
+              <div class="principle"><span class="principle-number">03</span><div><strong>Refund sau nhận hàng</strong><small>Không đồng nghĩa với approve</small></div></div>
+            </div>
+
+            <div class="customer-layout">
+              <section class="panel chat-panel" aria-labelledby="chat-title">
+                <div class="panel-heading chat-heading">
+                  <div class="agent-identity">
+                    <span class="agent-avatar" aria-hidden="true">
+                      <svg viewBox="0 0 32 32" fill="none"><path d="M8 12.5h11.2a5.8 5.8 0 1 1 0 11.6H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m12 8-4 4.5 4 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="9" r="2" fill="currentColor"/></svg>
+                    </span>
+                    <div><h2 id="chat-title">Return assistant</h2><p><span class="online-dot"></span> Sẵn sàng hỗ trợ</p></div>
+                  </div>
+                  <span class="conversation-tag">VI · CHAT</span>
+                </div>
+                <div class="chat-messages" id="chat-messages" aria-live="polite" aria-relevant="additions">
+                  <div class="message-row assistant-row">
+                    <span class="message-avatar">R</span>
+                    <div class="message-content"><div class="message-meta">RETURN ASSISTANT <time>BÂY GIỜ</time></div><div class="message-bubble">Chào bạn. Mình có thể giúp kiểm tra điều kiện trả hàng hoặc ghi nhận một yêu cầu trả mới. Bạn muốn bắt đầu thế nào?</div></div>
+                  </div>
+                </div>
+                <div class="prompt-area">
+                  <div class="prompt-label">GỢI Ý BẮT ĐẦU</div>
+                  <div class="prompt-chips">
+                    <button type="button" class="prompt-chip" data-prompt="Tôi muốn kiểm tra điều kiện trả hàng cho đơn của mình.">Kiểm tra điều kiện <span>↗</span></button>
+                    <button type="button" class="prompt-chip" data-prompt="Tôi muốn gửi yêu cầu trả hàng cho đơn hàng của mình.">Gửi yêu cầu trả <span>↗</span></button>
+                  </div>
+                </div>
+                <form class="composer" id="chat-form">
+                  <label class="sr-only" for="chat-input">Tin nhắn</label>
+                  <textarea id="chat-input" rows="1" maxlength="8000" placeholder="Viết tin nhắn của bạn…" required></textarea>
+                  <button class="send-button" id="send-button" type="submit" aria-label="Gửi tin nhắn"><span>Gửi</span><span aria-hidden="true">↗</span></button>
+                  <div class="composer-foot"><span>Enter để gửi <i>·</i> Shift + Enter để xuống dòng</span><span id="conversation-short">SESSION —</span></div>
+                </form>
+              </section>
+
+              <aside class="side-stack">
+                <section class="panel context-panel">
+                  <div class="panel-kicker">CONVERSATION CONTEXT <span class="kicker-line"></span></div>
+                  <h2>Phiên làm việc</h2>
+                  <p class="context-copy">ID này giữ ngữ cảnh hội thoại khi bạn trả lời câu hỏi làm rõ.</p>
+                  <div class="id-block"><span>CONVERSATION ID</span><code id="conversation-id">—</code><button type="button" id="copy-conversation" aria-label="Sao chép conversation ID">⧉</button></div>
+                  <div class="id-block request-id-block"><span>REQUEST ID GẦN NHẤT</span><code id="latest-request-id">Chưa có</code></div>
+                </section>
+
+                <section class="panel lifecycle-panel">
+                  <div class="panel-kicker">HOW IT WORKS <span class="kicker-line"></span></div>
+                  <h2>Một yêu cầu đi qua</h2>
+                  <ol class="lifecycle-list">
+                    <li class="lifecycle-active"><span class="step-index">01</span><div><strong>Tra cứu &amp; làm rõ</strong><small>Xác nhận order và thông tin cần thiết</small></div></li>
+                    <li><span class="step-index">02</span><div><strong>Lưu request</strong><small>Chỉ khi khách thật sự gửi yêu cầu</small></div></li>
+                    <li><span class="step-index">03</span><div><strong>Proposal → admin</strong><small>Agent không tự chuyển tiền</small></div></li>
+                  </ol>
+                </section>
+
+                <div class="notice-card"><span class="notice-icon">i</span><p><strong>Lưu ý khi gửi</strong>Luồng chat hiện chưa nhận Idempotency-Key. Nếu mất kết nối sau khi gửi, hãy kiểm tra kết quả trước khi gửi lại để tránh tạo yêu cầu trùng.</p></div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view" id="admin-view" hidden>
+            <div class="page-heading admin-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-mark">02</span> ADMIN WORKSPACE</div>
+                <h1>Bàn xử lý <em>returns.</em></h1>
+                <p>Xem proposal, quyết định request, xác nhận nhận hàng và khởi tạo refund.</p>
+              </div>
+              <div class="admin-access"><span class="admin-shield">◇</span><span>ADMIN ACCESS<br /><small>Được backend xác thực</small></span></div>
+            </div>
+
+            <div class="admin-banner"><span class="banner-icon">↗</span><span><strong>Không tự duyệt chỉ dựa trên outcome của agent.</strong> Kiểm tra dữ kiện và policy trước khi ra quyết định cuối.</span><span class="banner-lock">REVIEW FIRST</span></div>
+
+            <div class="admin-grid">
+              <section class="panel lookup-panel">
+                <div class="panel-kicker">01 / FIND REQUEST <span class="kicker-line"></span></div>
+                <h2>Mở một return request</h2>
+                <p class="section-copy">API hiện chưa có endpoint liệt kê toàn bộ hàng đợi. Dán UUID của request để xem các proposal.</p>
+                <form id="proposal-search" class="lookup-form">
+                  <label for="return-request-id">RETURN REQUEST ID</label>
+                  <div class="input-with-button"><input id="return-request-id" type="text" autocomplete="off" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" required /><button class="button button-dark" id="load-proposals" type="submit">Tải proposal <span>↗</span></button></div>
+                </form>
+                <div class="lookup-feedback" id="admin-feedback" role="status">Chưa chọn request.</div>
+              </section>
+
+              <section class="panel workflow-summary">
+                <div class="panel-kicker">LIFECYCLE <span class="kicker-line"></span></div>
+                <div class="workflow-row"><span class="workflow-dot dot-submitted"></span><span>SUBMITTED</span><i>→</i><span>PROPOSAL</span></div>
+                <div class="workflow-row"><span class="workflow-dot dot-approved"></span><span>APPROVED</span><i>→</i><span>ITEM_RECEIVED</span></div>
+                <div class="workflow-row"><span class="workflow-dot dot-refund"></span><span>REFUND</span><i>→</i><span>PENDING + OUTBOX</span></div>
+                <p>Refund PENDING chưa phải giao dịch tiền đã hoàn tất.</p>
+              </section>
+            </div>
+
+            <section class="proposal-section">
+              <div class="section-title-row"><div><div class="eyebrow"><span class="eyebrow-mark">02</span> DECISION HISTORY</div><h2>Proposal đã lưu</h2></div><button class="button button-quiet button-small" id="reevaluate-button" type="button" disabled><span aria-hidden="true">↻</span> Đánh giá lại</button></div>
+              <div class="proposal-list" id="proposal-list">
+                <div class="empty-state"><span class="empty-icon">⌕</span><strong>Chưa có dữ liệu proposal</strong><p>Nhập Return Request ID phía trên để tải lịch sử đánh giá.</p></div>
+              </div>
+            </section>
+
+            <div class="action-sections">
+              <section class="panel action-panel">
+                <div class="action-number">03</div><div class="panel-kicker">FINAL RETURN DECISION <span class="kicker-line"></span></div>
+                <h2>Ghi quyết định admin</h2>
+                <label class="field-label" for="decision-note">GHI CHÚ QUYẾT ĐỊNH</label>
+                <textarea class="field-textarea" id="decision-note" rows="3" placeholder="Nêu ngắn gọn căn cứ approve hoặc reject…"></textarea>
+                <p class="action-help">Nút approve/reject nằm trong từng proposal và chỉ bật khi outcome phù hợp.</p>
+              </section>
+
+              <section class="panel action-panel">
+                <div class="action-number">04</div><div class="panel-kicker">RECEIPT CONFIRMATION <span class="kicker-line"></span></div>
+                <h2>Xác nhận đã nhận hàng</h2>
+                <label class="field-label" for="receipt-note">GHI CHÚ KIỂM TRA</label>
+                <textarea class="field-textarea compact-textarea" id="receipt-note" rows="2" placeholder="Ví dụ: Đã nhận và kiểm tra đủ sản phẩm"></textarea>
+                <button class="button button-outline full-button" id="receive-button" type="button" disabled>Ghi nhận ITEM_RECEIVED <span>→</span></button>
+                <p class="action-help">Chỉ request APPROVED với item đã duyệt mới chuyển được trạng thái.</p>
+              </section>
+
+              <section class="panel action-panel refund-panel">
+                <div class="action-number">05</div><div class="panel-kicker">REFUND INITIATION <span class="kicker-line"></span></div>
+                <h2>Khởi tạo refund</h2>
+                <div class="refund-fields"><label><span>SỐ TIỀN</span><input id="refund-amount" inputmode="decimal" placeholder="125000.00" /></label><label><span>PAYMENT ID <small>(nếu cần)</small></span><input id="payment-id" placeholder="UUID payment" /></label></div>
+                <label class="field-label" for="refund-note">GHI CHÚ REFUND</label>
+                <textarea class="field-textarea compact-textarea" id="refund-note" rows="2" placeholder="Lý do / căn cứ hoàn tiền"></textarea>
+                <button class="button button-dark full-button" id="refund-button" type="button" disabled>Tạo refund PENDING <span>↗</span></button>
+                <p class="action-help">Backend kiểm tra ITEM_RECEIVED, payment thành công, currency và hạn mức còn lại.</p>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="settings-dialog" id="settings-dialog">
+      <form id="settings-form" method="dialog">
+        <div class="dialog-top"><div><div class="eyebrow"><span class="eyebrow-mark">SETUP</span> API CONNECTION</div><h2>Kết nối backend</h2></div><button class="dialog-close" type="button" id="close-settings" aria-label="Đóng">×</button></div>
+        <p class="dialog-copy">Mặc định dùng proxy dev <code>/api</code> tới backend ở <code>127.0.0.1:8000</code>.</p>
+        <label for="api-base">API BASE URL</label><input id="api-base" value="/api" placeholder="/api hoặc https://api.example.com" />
+        <label for="access-token">BEARER ACCESS TOKEN</label><div class="token-field"><input id="access-token" type="password" autocomplete="off" placeholder="Dán JWT access token" /><button type="button" id="toggle-token">Hiện</button></div>
+        <p class="security-note"><span>◈</span> Token chỉ lưu trong sessionStorage của tab này, không ghi vào file cấu hình.</p>
+        <div class="dialog-actions"><button class="button button-quiet" type="button" id="clear-token">Xóa token</button><button class="button button-outline" type="button" id="test-connection">Kiểm tra API</button><button class="button button-dark" type="submit">Lưu kết nối <span>↗</span></button></div>
+      </form>
+    </dialog>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

@@ -10,3 +10,5 @@ class AuthenticatedPrincipal(BaseModel):
 
     user_id: UUID
     role: str
+    # Populated only from a verified, system-signed identity token claim.
+    merchant_id: str | None = None

@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from io import BytesIO
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, sleep
 from typing import Any
 
 from dotenv import load_dotenv
@@ -19,8 +19,8 @@ from rag.ingestion.vlm.vlm_adapters import VlmAdapter, VlmAdapterFactory
 _ENV_PATH = Path(__file__).resolve().parents[3] / ".env"
 load_dotenv(_ENV_PATH)
 
-MIN_IMAGE_WIDTH_PX = 50
-MIN_IMAGE_HEIGHT_PX = 50
+MIN_IMAGE_WIDTH_PX = 30
+MIN_IMAGE_HEIGHT_PX = 30
 
 
 def _vlm_api_key(configured_key: str) -> str:
@@ -201,13 +201,26 @@ class VlmEnricher(BaseIngestion):
         if not block.image_data:
             return block.raw_text or "Không có dữ liệu ảnh để gửi VLM."
 
-        text = self.adapter.infer(
-            image_data=block.image_data,
-            prompt=self._vlm_settings.prompt,
-            max_tokens=self._vlm_settings.max_tokens,
-            temperature=self._vlm_settings.temperature,
-        )
-        return text or block.raw_text or "Ảnh không chứa dữ liệu đọc được."
+        retry_delays = (2.0, 5.0)
+        last_exc: Exception | None = None
+        for attempt in range(len(retry_delays) + 1):
+            try:
+                text = self.adapter.infer(
+                    image_data=block.image_data,
+                    prompt=self._vlm_settings.prompt,
+                    max_tokens=self._vlm_settings.max_tokens,
+                    temperature=self._vlm_settings.temperature,
+                )
+                return text or block.raw_text or "Ảnh không chứa dữ liệu đọc được."
+            except Exception as exc:
+                last_exc = exc
+                message = str(exc).upper()
+                is_transient = any(token in message for token in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "TIMEOUT"))
+                if not is_transient or attempt >= len(retry_delays):
+                    raise
+                sleep(retry_delays[attempt])
+        assert last_exc is not None
+        raise last_exc
 
     @staticmethod
     def _wrap_figure(text: str) -> str:

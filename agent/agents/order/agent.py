@@ -9,7 +9,7 @@ from uuid import UUID
 
 from backend.repositories.order_read import OrderReadPage
 from agent.agents.order.state.result import OrderAgentRequest, OrderQueryPlan
-from agent.core.state.shared import (
+from shared.state import (
     OrderItemLookup,
     OrderLookupData,
     OrderPaymentLookup,
@@ -59,7 +59,7 @@ ORDER_NUMBER_PATTERNS = (
 
 def plan_order_query(request: OrderAgentRequest) -> OrderQueryPlan:
     normalized = _normalize(request.message)
-    order_number = _extract_order_number(request.message)
+    order_number = request.order_number or _extract_order_number(request.message)
     history = any(term in normalized for term in HISTORY_TERMS)
     latest = any(term in normalized for term in LATEST_TERMS)
     return OrderQueryPlan(

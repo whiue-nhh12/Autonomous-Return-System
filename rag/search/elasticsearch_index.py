@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from time import perf_counter
 from typing import Any
 from uuid import NAMESPACE_URL, uuid5
@@ -9,8 +10,21 @@ from uuid import NAMESPACE_URL, uuid5
 from rag.core.logger.rag.vector_db_logger import VectorDBLogger
 from rag.core.schemas.embedding_schemas import Embedding_Document
 from rag.core.schemas.search_schemas import SearchHit
+from rag.ingestion.policy_metadata import normalize_policy_code, normalize_version_label
 from rag.search.base_keyword_search import BaseKeywordSearch
 from rag.search.vietnamese_tokenizer import VietnameseTokenizer
+
+_POLICY_CODE_TOKEN_RE = re.compile(r"\b(CS[-_ ]?\d+[A-Z0-9]*)\b", re.IGNORECASE)
+_VERSION_TOKEN_RE = re.compile(r"\bv(\d+(?:\.\d+)?)\b", re.IGNORECASE)
+_STRUCTURED_PROPERTIES: dict[str, dict[str, Any]] = {
+    "merchant_id": {"type": "keyword"},
+    "source_name": {"type": "keyword"},
+    "policy_code": {"type": "keyword"},
+    "version_label": {"type": "keyword"},
+    "effective_status": {"type": "keyword"},
+    "doc_title": {"type": "text", "analyzer": "vietnamese_pyvi"},
+    "scope_summary": {"type": "text", "analyzer": "vietnamese_pyvi"},
+}
 
 
 class ElasticsearchKeywordIndex(BaseKeywordSearch):
@@ -56,6 +70,12 @@ class ElasticsearchKeywordIndex(BaseKeywordSearch):
 
     def create_collection(self) -> None:
         if self.client.indices.exists(index=self.index_name):
+            # Existing indexes can receive new metadata/tenant fields without rebuilding.
+            if hasattr(self.client.indices, "put_mapping"):
+                self.client.indices.put_mapping(
+                    index=self.index_name,
+                    properties=_STRUCTURED_PROPERTIES,
+                )
             return
         self.client.indices.create(
             index=self.index_name,
@@ -74,6 +94,7 @@ class ElasticsearchKeywordIndex(BaseKeywordSearch):
                 "dynamic": True,
                 "properties": {
                     "doc_id": {"type": "keyword"},
+                    "merchant_id": {"type": "keyword"},
                     "version": {"type": "integer"},
                     "chunk_id": {"type": "keyword"},
                     "chunk_index": {"type": "integer"},
@@ -82,9 +103,15 @@ class ElasticsearchKeywordIndex(BaseKeywordSearch):
                     "text_original": {"type": "text"},
                     "topic": {"type": "keyword"},
                     "hierarchical_path": {"type": "text"},
-                    "top_heading": {"type": "text"},
+                    "top_heading": {"type": "text", "analyzer": "vietnamese_pyvi"},
                     "section": {"type": "text"},
                     "subsection": {"type": "keyword"},
+                    "source_name": {"type": "keyword"},
+                    "policy_code": {"type": "keyword"},
+                    "version_label": {"type": "keyword"},
+                    "effective_status": {"type": "keyword"},
+                    "doc_title": {"type": "text", "analyzer": "vietnamese_pyvi"},
+                    "scope_summary": {"type": "text", "analyzer": "vietnamese_pyvi"},
                     "payload": {"type": "object", "dynamic": True},
                 },
             },
@@ -95,6 +122,7 @@ class ElasticsearchKeywordIndex(BaseKeywordSearch):
             raise ValueError("version must be greater than zero")
         if document.metadata is None:
             raise ValueError("Embedding document must include document metadata")
+        merchant_id = _require_merchant_id(document.metadata.merchant_id)
 
         doc_id = document.metadata.doc_id
         started = perf_counter()
@@ -113,14 +141,19 @@ class ElasticsearchKeywordIndex(BaseKeywordSearch):
                 source = {
                     **payload,
                     "doc_id": doc_id,
+                    "merchant_id": merchant_id,
                     "version": version,
                     "chunk_id": block.chunk_id,
                     "chunk_index": chunk_index,
                     "published_version_key": f"{doc_id}:{version}",
                     "text_original": text,
                     "text_vi": self.tokenizer.tokenize(text),
-                    "payload": payload,
+                    "payload": {**payload, "merchant_id": merchant_id},
                 }
+                for text_field in ("doc_title", "scope_summary", "top_heading"):
+                    raw_val = payload.get(text_field)
+                    if isinstance(raw_val, str) and raw_val.strip():
+                        source[text_field] = self.tokenizer.tokenize(raw_val)
                 operations.extend(
                     [
                         {"index": {"_index": self.index_name, "_id": point_id}},
@@ -166,36 +199,76 @@ class ElasticsearchKeywordIndex(BaseKeywordSearch):
         *,
         limit: int = 20,
         published_versions: dict[str, int] | None = None,
+        merchant_id: str,
     ) -> list[SearchHit]:
         if limit <= 0:
             raise ValueError("limit must be greater than zero")
+        merchant_id = _require_merchant_id(merchant_id)
         segmented_query = self.tokenizer.tokenize(query)
         if not segmented_query:
             return []
+        should_clauses: list[dict[str, Any]] = [
+            {
+                "multi_match": {
+                    "query": segmented_query,
+                    "fields": [
+                        "text_vi^3",
+                        "doc_title^2.5",
+                        "top_heading^2",
+                        "scope_summary^1.5",
+                        "text_original",
+                    ],
+                    "type": "best_fields",
+                }
+            }
+        ]
+        policy_codes = [
+            code
+            for match in _POLICY_CODE_TOKEN_RE.finditer(query)
+            if (code := normalize_policy_code(match.group(1)))
+        ]
+        if policy_codes:
+            should_clauses.append(
+                {
+                    "terms": {
+                        "policy_code": list(dict.fromkeys(policy_codes)),
+                        "boost": 3.0,
+                    }
+                }
+            )
+        version_labels = [
+            ver
+            for match in _VERSION_TOKEN_RE.finditer(query)
+            if (ver := normalize_version_label(match.group(1)))
+        ]
+        if version_labels:
+            should_clauses.append(
+                {
+                    "terms": {
+                        "version_label": list(dict.fromkeys(version_labels)),
+                        "boost": 2.5,
+                    }
+                }
+            )
         es_query: dict[str, Any] = {
-            "multi_match": {
-                "query": segmented_query,
-                "fields": ["text_vi^3", "text_original"],
-                "type": "best_fields",
+            "bool": {
+                "should": should_clauses,
+                "minimum_should_match": 1,
+                "filter": [{"term": {"merchant_id": merchant_id}}],
             }
         }
         if published_versions is not None:
             if not published_versions:
                 return []
-            es_query = {
-                "bool": {
-                    "must": [es_query],
-                    "filter": [
-                        {
-                            "terms": {
-                                "published_version_key": [
-                                    f"{doc_id}:{version}" for doc_id, version in published_versions.items()
-                                ]
-                            }
-                        }
-                    ],
+            es_query["bool"]["filter"].append(
+                {
+                    "terms": {
+                        "published_version_key": [
+                            f"{doc_id}:{version}" for doc_id, version in published_versions.items()
+                        ]
+                    }
                 }
-            }
+            )
         response = self.client.search(
             index=self.index_name,
             size=limit,
@@ -213,7 +286,10 @@ class ElasticsearchKeywordIndex(BaseKeywordSearch):
                     chunk_index=int(source["chunk_index"]),
                     text=source.get("text_original", ""),
                     score=float(hit.get("_score", 0.0)),
-                    metadata=source.get("payload", {}),
+                    metadata={
+                        **(source.get("payload", {}) or {}),
+                        "merchant_id": source.get("merchant_id"),
+                    },
                 )
             )
         return hits
@@ -235,3 +311,9 @@ class ElasticsearchKeywordIndex(BaseKeywordSearch):
 
     def close(self) -> None:
         self.client.close()
+
+
+def _require_merchant_id(merchant_id: str | None) -> str:
+    if not isinstance(merchant_id, str) or not merchant_id.strip():
+        raise ValueError("merchant_id is required")
+    return merchant_id.strip()

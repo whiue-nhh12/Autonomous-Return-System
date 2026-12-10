@@ -19,8 +19,8 @@ from rag.core.schemas.ingestion_schemas import ContentBlock, DocumentMetadata
 from rag.document_store.graph_store.models import GraphBase, GraphChunkRow
 from rag.document_store.graph_store.repository import PostgresGraphChunkRepository
 from rag.graph.extractor import GraphExtractor
-from rag.graph.normalizer import GraphNormalizer
 from rag.graph.neo4j_repository import Neo4jGraphRepository
+from rag.graph.normalizer import GraphNormalizer
 from rag.graph.pipeline import GraphRagPipeline, _graph_extraction_response_format
 from rag.graph.rule_linker import RuleLinker
 
@@ -77,7 +77,7 @@ class FakeNeo4j:
         self.fail_once = fail_once
         self.fail_list_once = fail_list_once
 
-    def list_policy_rules(self):
+    def list_policy_rules(self, *, merchant_id=None):
         if self.fail_list_once:
             self.fail_list_once = False
             raise RuntimeError("temporary Neo4j read outage")
@@ -522,7 +522,7 @@ class TestGraphRag(unittest.TestCase):
         logger = FakeLogger()
         text = "Trong trường hợp khách hàng đủ điều kiện, khoản hoàn tiền được áp dụng."
         document = Cleaned_Document(
-            metadata=DocumentMetadata(doc_id="doc-1", source="a.md", file_type="md"),
+            metadata=DocumentMetadata(doc_id="doc-1", source="a.md", file_type="md", merchant_id="shopviet_default"),
             blocks=[ContentBlock(raw_text=text, contextual_text=text)],
         )
         pipeline = GraphRagPipeline(
@@ -556,7 +556,7 @@ class TestGraphRag(unittest.TestCase):
         neo4j = FakeNeo4j(fail_list_once=True)
         text = "Trong trường hợp khách hàng đủ điều kiện, khoản hoàn tiền được áp dụng."
         document = Cleaned_Document(
-            metadata=DocumentMetadata(doc_id="doc-1", source="a.md", file_type="md"),
+            metadata=DocumentMetadata(doc_id="doc-1", source="a.md", file_type="md", merchant_id="shopviet_default"),
             blocks=[ContentBlock(raw_text=text, contextual_text=text)],
         )
         pipeline = GraphRagPipeline(
@@ -573,6 +573,53 @@ class TestGraphRag(unittest.TestCase):
 
         self.assertEqual(pipeline.flush_pending(), 1)
         self.assertEqual(len(neo4j.payloads), 1)
+        engine.dispose()
+
+    def test_pipeline_runs_on_chunking_document_and_preserves_chunk_id(self):
+        from rag.core.schemas.chunking_schemas import Chunking_Block, Chunking_Document
+
+        engine = create_engine("sqlite:///:memory:")
+        postgres = PostgresGraphChunkRepository("sqlite:///:memory:", engine=engine)
+        postgres.create_schema()
+        neo4j = FakeNeo4j()
+        text = "Trong trường hợp khách hàng đủ điều kiện, khoản hoàn tiền được áp dụng trong vòng 7 ngày."
+        chunk_id = "chunk-uuid-matching-qdrant-1"
+        document = Chunking_Document(
+            metadata=DocumentMetadata(
+                doc_id="doc-1",
+                source="a.md",
+                file_type="md",
+                merchant_id="shopviet_default",
+            ),
+            block=[
+                Chunking_Block(
+                    block_id=chunk_id,
+                    chunk_index=0,
+                    raw_text=text,
+                    contextualized_text=f"[Chính sách: POL-01]\n{text}",
+                    hierachical_path="Muc 1 > Dieu kien",
+                )
+            ],
+            block_number=1,
+        )
+        pipeline = GraphRagPipeline(
+            classifier=GraphClassifier(generator=FakeGenerator(), logger=FakeLogger()),
+            extractor=FakeExtractor(),
+            postgres=postgres,
+            neo4j=neo4j,
+            logger=FakeLogger(),
+        )
+
+        result = pipeline.run(document, version_number=1)
+
+        self.assertEqual(result.classified_block_count, 1)
+        self.assertEqual(result.graph_worthy_block_count, 1)
+        self.assertEqual(result.persisted_chunk_count, 1)
+        self.assertEqual(document.blocks[0].graph_status, "GRAPH_WORTHY")
+        self.assertEqual(len(neo4j.payloads), 1)
+        self.assertEqual(neo4j.payloads[0].chunk.chunk_id, chunk_id)
+        self.assertEqual(neo4j.payloads[0].chunk.id, chunk_id)
+        self.assertEqual(postgres.get_chunk(chunk_id).chunk_id, chunk_id)
         engine.dispose()
 
 

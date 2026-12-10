@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Sequence
+from pathlib import PurePosixPath
 from time import perf_counter
-from typing import Any, Protocol, Sequence
+from typing import Any, Protocol
 from uuid import uuid4
 
 from rag.core.logger.rag.embedding_logger import EmbeddingLogger
@@ -103,11 +105,28 @@ class Sentence_transformer(Base_Embedding):
             if any(len(vector) != self.EMBEDDING_DIMENSION for vector in vectors):
                 raise ValueError(f"Embedding model must return {self.EMBEDDING_DIMENSION}-dimensional vectors")
 
+            doc_payload_meta: dict[str, str] = {}
+            if document.metadata is not None:
+                source_name = PurePosixPath(document.metadata.source.replace("\\", "/")).name
+                if source_name:
+                    doc_payload_meta["source_name"] = source_name
+                for field_name in (
+                    "policy_code",
+                    "doc_title",
+                    "version_label",
+                    "effective_status",
+                    "scope_summary",
+                ):
+                    value = getattr(document.metadata, field_name, None)
+                    if isinstance(value, str) and value.strip():
+                        doc_payload_meta[field_name] = value.strip()
+
             embeddings = [
                 Embedding_Block(
                     chunk_id=chunk.block_id,
                     embedding=[float(value) for value in vector],
                     payload={
+                        **doc_payload_meta,
                         "text": text,
                         "raw_text": chunk.raw_text,
                         "contextualized_text": chunk.contextualized_text,

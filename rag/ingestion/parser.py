@@ -35,8 +35,10 @@ class DoclingParser(BaseIngestion):
     def __init__(self, *args: Any, converter: DocumentConverter | None = None, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         default_options = PdfPipelineOptions()
-        default_options.do_ocr = True
+        default_options.images_scale = 2.0
+        default_options.do_ocr = False
         default_options.generate_picture_images = True
+        default_options.generate_page_images = True
         default_coverter = DocumentConverter(
             format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=default_options)}
         )
@@ -156,18 +158,18 @@ class DoclingParser(BaseIngestion):
             level = int(getattr(item, "level", 1) or 1)
             return BlockType.HEADING, (item.text or "").strip(), max(1, level), None
         if isinstance(item, PictureItem):
-            caption = ""
-            try:
-                caption = (item.caption_text(doc) or "").strip()
-            except Exception:
-                caption = (getattr(item, "text", None) or "").strip()
-            return BlockType.FIGURE, caption, None, self._picture_bytes(item, doc)
+            return BlockType.FIGURE, self._extract_caption(item, doc), None, self._picture_bytes(item, doc)
         if isinstance(item, TableItem):
             try:
                 table_text = item.export_to_markdown(doc=doc)
             except TypeError:
                 table_text = item.export_to_markdown()
-            return BlockType.TABLE, (table_text or "").strip(), None, None
+            cleaned_table = (table_text or "").strip()
+            if not self._has_meaningful_table_text(cleaned_table):
+                table_image = self._picture_bytes(item, doc)
+                if table_image is not None:
+                    return BlockType.FIGURE, self._extract_caption(item, doc), None, table_image
+            return BlockType.TABLE, cleaned_table, None, None
         if isinstance(item, ListItem):
             return BlockType.LIST, (item.text or "").strip(), None, None
         if isinstance(item, CodeItem):
@@ -192,7 +194,21 @@ class DoclingParser(BaseIngestion):
             return 2
         return heading_level
 
-    def _picture_bytes(self, item: PictureItem, doc: DoclingDocument) -> bytes | None:
+    @staticmethod
+    def _extract_caption(item: Any, doc: DoclingDocument) -> str:
+        try:
+            return (item.caption_text(doc) or "").strip()
+        except Exception:
+            return (getattr(item, "text", None) or "").strip()
+
+    @staticmethod
+    def _has_meaningful_table_text(table_text: str) -> bool:
+        if "|" not in table_text:
+            return False
+        cell_chars = table_text.replace("|", "").replace("-", "").replace(":", "").strip()
+        return any(ch.isalnum() for ch in cell_chars)
+
+    def _picture_bytes(self, item: PictureItem | TableItem, doc: DoclingDocument) -> bytes | None:
         try:
             image = item.get_image(doc)
         except Exception:

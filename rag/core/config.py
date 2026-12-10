@@ -14,10 +14,11 @@ class VlmProviderSettings(BaseModel):
     model: str
     api_key: str = ""
     base_url: str = ""
-    max_tokens: int = 1024
+    max_tokens: int = 4096
     temperature: float = 0.0
     prompt: str = (
-        "Extract all readable text, tables, numbers, and structured data from this image. "
+        "Extract all readable text, tables (formatted as Markdown tables), numbers, and structured "
+        "data from this image. Preserve Vietnamese diacritics accurately. "
         "If the image has no extractable data, return a concise description of the image."
     )
 
@@ -42,7 +43,7 @@ class VlmSettings(BaseModel):
 
 class StorageSettings(BaseModel):
     postgres_url: SecretStr | None = None
-    published_versions_manifest: str = "published_versions.json"
+    published_versions_manifest: str = "data/published_versions.json"
     elasticsearch_url: str = "http://localhost:9200"
     elasticsearch_index: str = "rag-chunks"
     elasticsearch_api_key: SecretStr | None = None

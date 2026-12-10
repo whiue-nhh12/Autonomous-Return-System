@@ -5,7 +5,7 @@ from typing import Any
 
 from agent.agents.policy.graph import PolicyAgentGraph
 from agent.orchestration.state import ManagerGraphState
-from agent.core.state.shared import ChildAgentResult
+from shared.state import ChildAgentResult
 from agent.agents.policy.state.result import PolicyAgentRequest
 
 _LOGGER = logging.getLogger(__name__)
@@ -28,9 +28,11 @@ def create_policy_node(
             return {"child_results": {result_key: result}}
 
         try:
+            message = "\n".join([*shared.context.prior_messages, shared.input.message])
             child_result = policy_agent.invoke(
                 PolicyAgentRequest(
-                    message=shared.input.message,
+                    message=message,
+                    merchant_id=shared.context.merchant_id,
                     language=shared.input.language,
                     request_id=str(shared.context.request_id),
                 )

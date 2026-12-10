@@ -12,11 +12,15 @@ class GraphBase(DeclarativeBase):
 
 class GraphChunkRow(GraphBase):
     __tablename__ = "graph_chunks"
-    __table_args__ = (Index("ix_graph_chunks_document_version", "doc_id", "version_number"),)
+    __table_args__ = (
+        Index("ix_graph_chunks_document_version", "doc_id", "version_number"),
+        Index("ix_graph_chunks_merchant_id", "merchant_id"),
+    )
 
     id: Mapped[str] = mapped_column(String(36), nullable=False, unique=True)
     chunk_id: Mapped[str] = mapped_column(String(255), primary_key=True)
     doc_id: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    merchant_id: Mapped[str | None] = mapped_column(String(255), nullable=True)
     version_number: Mapped[int] = mapped_column(Integer, nullable=False)
     raw_text: Mapped[str] = mapped_column(Text, nullable=False)
     contextual_text: Mapped[str] = mapped_column(Text, nullable=False, default="")

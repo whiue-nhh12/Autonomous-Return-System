@@ -48,7 +48,7 @@ class DocumentVersionService:
         self,
         repository: PostgresDocumentRepository,
         *,
-        manifest_path: str | Path = "published_versions.json",
+        manifest_path: str | Path = "data/published_versions.json",
         vector_store: VersionVectorStore | None = None,
         keyword_index: VersionKeywordIndex | None = None,
     ) -> None:
@@ -64,6 +64,7 @@ class DocumentVersionService:
     def update(
         self,
         *,
+        merchant_id: str,
         doc_id: str | None = None,
         content: bytes,
         source_name: str,
@@ -72,14 +73,22 @@ class DocumentVersionService:
         process: Callable[[bytes, str], Embedding_Document],
     ) -> UpdateResult:
         """Run one update; the callback owns parse, chunk, embed, and validation."""
+        merchant_id = _require_merchant_id(merchant_id)
         content_hash = self.calculate_content_hash(content)
         if doc_id is None:
-            doc_id = self.repository.create_document(file_type=file_type)
+            doc_id = self.repository.create_document(file_type=file_type, merchant_id=merchant_id)
         current = self.repository.get_current_version(doc_id)
+        if current is not None and current.merchant_id != merchant_id:
+            raise ValueError("Document is not assigned to this merchant")
         if current is not None and current.content_hash == content_hash:
             return UpdateResult(doc_id, current.version_number, current.status, no_op=True, content_hash=content_hash)
 
-        version_number = (current.version_number if current else 0) + 1
+        latest_version = (
+            self.repository.get_latest_version_number(doc_id)
+            if hasattr(self.repository, "get_latest_version_number")
+            else 0
+        )
+        version_number = max(current.version_number if current else 0, latest_version) + 1
         self.repository.create_processing_version(
             doc_id=doc_id,
             version_number=version_number,
@@ -87,11 +96,16 @@ class DocumentVersionService:
             storage_key=storage_key,
             content_hash=content_hash,
             file_type=file_type,
+            merchant_id=merchant_id,
         )
         try:
             embedded = process(content, doc_id)
             if embedded.metadata is None or embedded.metadata.doc_id != doc_id:
                 raise ValueError("Processed embedding must preserve the logical doc_id")
+            embedded_merchant_id = embedded.metadata.merchant_id
+            if embedded_merchant_id and embedded_merchant_id.strip() != merchant_id:
+                raise ValueError("Processed embedding belongs to a different merchant")
+            embedded.metadata = embedded.metadata.model_copy(update={"merchant_id": merchant_id})
             if self.vector_store is not None:
                 self.vector_store.load(embedded, version=version_number)
             if self.keyword_index is not None:
@@ -109,7 +123,7 @@ class DocumentVersionService:
             self._cleanup_failed_version(doc_id, version_number)
             raise
         try:
-            self._write_manifest(doc_id, version_number, content_hash)
+            self._write_manifest(doc_id, version_number, content_hash, merchant_id)
         except (OSError, ValueError):
             _LOGGER.exception("Failed to update published-version manifest; removing stale cache")
             try:
@@ -119,6 +133,21 @@ class DocumentVersionService:
         if current is not None:
             self._cleanup_retired_version(doc_id, current.version_number)
         return UpdateResult(doc_id, version_number, "READY", content_hash=content_hash)
+
+    def retire(self, doc_id: str) -> int | None:
+        """Retire the published version of doc_id and remove it from search indexes and manifest."""
+        cleaned_doc_id = doc_id.strip()
+        if not cleaned_doc_id:
+            raise ValueError("doc_id must not be empty")
+        retired_version = self.repository.retire(cleaned_doc_id)
+        if retired_version is None:
+            return None
+        self._cleanup_retired_version(cleaned_doc_id, retired_version)
+        try:
+            self._remove_from_manifest(cleaned_doc_id)
+        except (OSError, ValueError):
+            _LOGGER.exception("Failed to remove %s from published-version manifest", cleaned_doc_id)
+        return retired_version
 
     def _cleanup_retired_version(self, doc_id: str, version_number: int) -> None:
         if self.vector_store is not None:
@@ -144,7 +173,7 @@ class DocumentVersionService:
             except Exception:
                 _LOGGER.exception("Failed to clean keyword index for %s version %s", doc_id, version_number)
 
-    def _write_manifest(self, doc_id: str, version_number: int, content_hash: str) -> None:
+    def _write_manifest(self, doc_id: str, version_number: int, content_hash: str, merchant_id: str) -> None:
         manifest: dict[str, Any] = {}
         if self.manifest_path.exists():
             with self.manifest_path.open("r", encoding="utf-8") as file:
@@ -154,9 +183,29 @@ class DocumentVersionService:
         manifest[doc_id] = {
             "version": version_number,
             "content_hash": content_hash,
+            "merchant_id": merchant_id,
         }
+        self._persist_manifest(manifest)
+
+    def _remove_from_manifest(self, doc_id: str) -> None:
+        if not self.manifest_path.exists():
+            return
+        with self.manifest_path.open("r", encoding="utf-8") as file:
+            loaded = json.load(file)
+        if not isinstance(loaded, dict) or doc_id not in loaded:
+            return
+        loaded.pop(doc_id, None)
+        self._persist_manifest(loaded)
+
+    def _persist_manifest(self, manifest: dict[str, Any]) -> None:
         temporary_path = self.manifest_path.with_suffix(f"{self.manifest_path.suffix}.tmp")
         with temporary_path.open("w", encoding="utf-8") as file:
             json.dump(manifest, file, ensure_ascii=False, indent=2)
             file.write("\n")
         temporary_path.replace(self.manifest_path)
+
+
+def _require_merchant_id(merchant_id: str | None) -> str:
+    if not isinstance(merchant_id, str) or not merchant_id.strip():
+        raise ValueError("merchant_id is required")
+    return merchant_id.strip()

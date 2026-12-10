@@ -1,0 +1,293 @@
+{
+  "domains": [
+    {
+      "id": "ecommerce",
+      "label": "Hang hoa TMDT (CS-01/CS-27)",
+      "group": "industry",
+      "patterns": [
+        "\\bhàng\\s+h[óo]a\\s+(?:thương\\s+mại\\s+điện\\s+tử|thông\\s+thường|v2)\\b",
+        "\\bhàng\\s+h[óo]a\\s+e-?commerce\\b",
+        "\\bcs-?01\\b",
+        "\\bcs-?27\\b"
+      ]
+    },
+    {
+      "id": "electronics",
+      "label": "Thiet bi dien tu (CS-02)",
+      "group": "industry",
+      "patterns": [
+        "\\bthiết\\s+bị\\s+điện\\s+tử\\b",
+        "\\bđiện\\s+tử\\s*&\\s*công\\s+nghệ\\b",
+        "\\bcs-?02\\b"
+      ]
+    },
+    {
+      "id": "fashion",
+      "label": "Thoi trang (CS-03)",
+      "group": "industry",
+      "patterns": [
+        "\\bthời\\s+trang\\b",
+        "\\bcs-?03\\b"
+      ]
+    },
+    {
+      "id": "fresh_food",
+      "label": "Thuc pham tuoi song (CS-04)",
+      "group": "industry",
+      "patterns": [
+        "\\bthực\\s+phẩm\\s+tươi\\s+sống\\b",
+        "\\bcs-?04\\b"
+      ]
+    },
+    {
+      "id": "flight",
+      "label": "Ve may bay (CS-05)",
+      "group": "industry",
+      "patterns": [
+        "\\bvé\\s+máy\\s+bay\\b",
+        "\\bcs-?05\\b"
+      ]
+    },
+    {
+      "id": "hotel",
+      "label": "Khach san (CS-06)",
+      "group": "industry",
+      "patterns": [
+        "\\bkhách\\s+sạn\\b",
+        "\\bđặt\\s+phòng\\b",
+        "\\bcs-?06\\b"
+      ]
+    },
+    {
+      "id": "saas",
+      "label": "Thue bao SaaS/CloudDesk (CS-07)",
+      "group": "industry",
+      "patterns": [
+        "\\bsaas\\b",
+        "\\bthuê\\s+bao\\s+(?:phần\\s+mềm|saas)\\b",
+        "\\bclouddesk\\b",
+        "\\bcs-?07\\b"
+      ]
+    },
+    {
+      "id": "course",
+      "label": "Khoa hoc truc tuyen/video (CS-08)",
+      "group": "industry",
+      "patterns": [
+        "\\bkhóa\\s+học\\b",
+        "\\bcs-?08\\b"
+      ]
+    },
+    {
+      "id": "food_delivery",
+      "label": "Giao do an (CS-09)",
+      "group": "industry",
+      "patterns": [
+        "\\bgiao\\s+đồ\\s+ăn\\b",
+        "\\bcs-?09\\b"
+      ]
+    },
+    {
+      "id": "ewallet",
+      "label": "Vi dien tu PayViet/tra gop (CS-10/CS-29)",
+      "group": "industry",
+      "patterns": [
+        "\\bví\\s+(?:điện\\s+tử|payviet)\\b",
+        "\\bpaylater\\b",
+        "\\btrả\\s+góp\\b",
+        "\\bcs-?10\\b",
+        "\\bcs-?29\\b"
+      ]
+    },
+    {
+      "id": "furniture",
+      "label": "Noi that & hang cong kenh (CS-11)",
+      "group": "industry",
+      "patterns": [
+        "\\bnội\\s+thất\\b",
+        "\\bhàng\\s+cồng\\s+kềnh\\b",
+        "\\bcs-?11\\b"
+      ]
+    },
+    {
+      "id": "mom_baby",
+      "label": "Me va be (CS-12)",
+      "group": "industry",
+      "patterns": [
+        "\\bmẹ\\s+và\\s+bé\\b",
+        "\\bcs-?12\\b"
+      ]
+    },
+    {
+      "id": "cosmetics",
+      "label": "My pham cao cap & thiet bi lam dep (CS-13)",
+      "group": "industry",
+      "patterns": [
+        "\\bmỹ\\s+phẩm\\s+cao\\s+cấp\\b",
+        "\\bthiết\\s+bị\\s+làm\\s+đẹp\\b",
+        "\\bcs-?13\\b"
+      ]
+    },
+    {
+      "id": "books",
+      "label": "Sach/blind box/mo hinh (CS-14)",
+      "group": "industry",
+      "patterns": [
+        "\\bsách\\b",
+        "\\bblind\\s*box\\b",
+        "\\bmô\\s+hình\\s+sưu\\s+tầm\\b",
+        "\\bcs-?14\\b"
+      ]
+    },
+    {
+      "id": "medical",
+      "label": "Thiet bi y te & TPCN (CS-15)",
+      "group": "industry",
+      "patterns": [
+        "\\bthiết\\s+bị\\s+y\\s+tế\\b",
+        "\\bthực\\s+phẩm\\s+chức\\s+năng\\b",
+        "\\bcs-?15\\b"
+      ]
+    },
+    {
+      "id": "auto_parts",
+      "label": "Phu tung xe & oto (CS-16)",
+      "group": "industry",
+      "patterns": [
+        "\\bphụ\\s+tùng\\b",
+        "\\bphụ\\s+kiện\\s+ô\\s*tô\\b",
+        "\\bcs-?16\\b"
+      ]
+    },
+    {
+      "id": "cross_border",
+      "label": "Hang quoc te cross-border (CS-17)",
+      "group": "industry",
+      "patterns": [
+        "\\bhàng\\s+quốc\\s+tế\\b",
+        "\\bcross[- ]border\\b",
+        "\\bcs-?17\\b"
+      ]
+    },
+    {
+      "id": "preorder_custom",
+      "label": "Hang dat truoc/gia cong (CS-18)",
+      "group": "industry",
+      "patterns": [
+        "\\bhàng\\s+đặt\\s+trước\\b",
+        "\\bgia\\s+công\\b",
+        "\\bcs-?18\\b"
+      ]
+    },
+    {
+      "id": "evoucher_event",
+      "label": "E-voucher/ve su kien (CS-19)",
+      "group": "industry",
+      "patterns": [
+        "\\be-?voucher\\b",
+        "\\bvé\\s+sự\\s+kiện\\b",
+        "\\bthẻ\\s+quà\\s+tặng\\b",
+        "\\bcs-?19\\b"
+      ]
+    },
+    {
+      "id": "luxury",
+      "label": "Hang xa xi/trang suc/dong ho (CS-20)",
+      "group": "industry",
+      "patterns": [
+        "\\bhàng\\s+xa\\s+xỉ\\b",
+        "\\btrang\\s+sức\\b",
+        "\\bđồng\\s+hồ\\b",
+        "\\bcs-?20\\b"
+      ]
+    },
+    {
+      "id": "return_shipping",
+      "label": "Phi van chuyen hoan tra (CS-28)",
+      "group": "cross_cutting",
+      "patterns": [
+        "\\bphí\\s+(?:tự\\s+)?gửi\\s+hàng\\s+hoàn\\b",
+        "\\bphí\\s+vận\\s+chuyển\\s+hoàn\\s+trả\\b",
+        "\\bcs-?28\\b"
+      ]
+    },
+    {
+      "id": "refund_channel",
+      "label": "Kenh hoan tien & hoan tung phan (CS-33)",
+      "group": "cross_cutting",
+      "patterns": [
+        "\\bkênh\\s+hoàn\\s+tiền\\b",
+        "\\bhoàn\\s+từng\\s+phần\\b",
+        "\\bcs-?33\\b"
+      ]
+    },
+    {
+      "id": "dispute",
+      "label": "Khieu nai/tranh chap/trong tai (CS-34)",
+      "group": "cross_cutting",
+      "patterns": [
+        "\\btranh\\s+chấp\\b",
+        "\\btrọng\\s+tài\\b",
+        "\\bcs-?34\\b"
+      ]
+    },
+    {
+      "id": "evidence_workflow",
+      "label": "Luong duyet & tieu chuan chung cu (CS-35)",
+      "group": "cross_cutting",
+      "patterns": [
+        "\\bluồng\\s+duyệt\\b",
+        "\\btiêu\\s+chuẩn\\s+chứng\\s+cứ\\b",
+        "\\bcs-?35\\b"
+      ]
+    },
+    {
+      "id": "counterfeit",
+      "label": "Hang gia/nhai (CS-36)",
+      "group": "cross_cutting",
+      "patterns": [
+        "\\bhàng\\s+giả\\b",
+        "\\bhàng\\s+nhái\\b",
+        "\\bcs-?36\\b"
+      ]
+    },
+    {
+      "id": "warranty",
+      "label": "Bao hanh chinh hang (CS-37)",
+      "group": "cross_cutting",
+      "patterns": [
+        "\\bbảo\\s+hành\\b",
+        "\\bcs-?37\\b"
+      ]
+    },
+    {
+      "id": "voucher_xu",
+      "label": "Voucher & ShopViet Xu (CS-38)",
+      "group": "cross_cutting",
+      "patterns": [
+        "\\b(?:shopviet\\s+)?xu\\b",
+        "\\bcs-?38\\b"
+      ]
+    },
+    {
+      "id": "codelivery_check",
+      "label": "Giao hang & dong kiem (CS-39)",
+      "group": "cross_cutting",
+      "patterns": [
+        "\\bđồng\\s+kiểm\\b",
+        "\\bcs-?39\\b"
+      ]
+    },
+    {
+      "id": "abuse_security",
+      "label": "Bao mat & chong lam dung (CS-40)",
+      "group": "cross_cutting",
+      "patterns": [
+        "\\bchống\\s+lạm\\s+dụng\\b",
+        "\\bbảo\\s+mật\\s+dữ\\s+liệu\\b",
+        "\\bchứng\\s+cứ\\s+giả\\b",
+        "\\bcs-?40\\b"
+      ]
+    }
+  ]
+}

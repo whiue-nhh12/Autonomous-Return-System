@@ -26,6 +26,7 @@ class BaseKeywordSearch(ABC):
         *,
         limit: int = 20,
         published_versions: dict[str, int] | None = None,
+        merchant_id: str,
     ) -> list[SearchHit]:
         """Return keyword-ranked chunks, optionally filtering published versions."""
 

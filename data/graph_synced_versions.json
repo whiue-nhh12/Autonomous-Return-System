@@ -1,0 +1,200 @@
+{
+  "batch_0f49a654170ed54bd0d4e9d7dd574369": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 7,
+    "eligible_blocks": 7
+  },
+  "batch_bb30419d285449343a6d2e9df2465229": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 6,
+    "eligible_blocks": 6
+  },
+  "batch_70bf41b1ab4476119483b6b0077de843": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 6,
+    "eligible_blocks": 6
+  },
+  "batch_91e1c6784c905672931838d099810c94": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 6,
+    "eligible_blocks": 6
+  },
+  "batch_6d296ee5260d36c19d636c13c435666e": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 6,
+    "eligible_blocks": 6
+  },
+  "batch_9205c861dc24e21f3f28ca7723d550ac": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 5,
+    "eligible_blocks": 5
+  },
+  "batch_c054c12ddfecd426b24d3806e1138f2d": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 5,
+    "eligible_blocks": 5
+  },
+  "batch_01be28cde88c82d1024c1fc94b0511e8": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 6,
+    "eligible_blocks": 6
+  },
+  "batch_bed76977232dc2b6a6f8a0d0e2f918b8": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 6,
+    "eligible_blocks": 6
+  },
+  "batch_9e1352792318b2520b1f47f059901dde": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 7,
+    "eligible_blocks": 7
+  },
+  "batch_c17579d61ade3e3c879884f73bb9546f": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 8,
+    "eligible_blocks": 8
+  },
+  "batch_03a6fc889328b39cff4b23262a3205db": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 9,
+    "eligible_blocks": 9
+  },
+  "batch_d5c22a4392b110921453ac4575e115d2": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 8,
+    "eligible_blocks": 8
+  },
+  "batch_8a9a2f85bd0a5cc7b773f61e11e61daf": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 9,
+    "eligible_blocks": 9
+  },
+  "batch_e14004597f80f5e9ca725f2444e577a7": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 8,
+    "eligible_blocks": 8
+  },
+  "batch_a9ef1c07a12cccb30ff06490677af6fe": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 9,
+    "eligible_blocks": 9
+  },
+  "batch_3bcc701e3c1885c40e0d9d85ea4362ae": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 8,
+    "eligible_blocks": 8
+  },
+  "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 8,
+    "eligible_blocks": 8
+  },
+  "batch_ffe0050c40a21c5382cf5a8a11c9779d": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 9,
+    "eligible_blocks": 9
+  },
+  "batch_3fc933d256881b456bee9bca5cf2d20f": {
+    "version": 1,
+    "merchant_id": "techzone_vn",
+    "persisted_chunks": 8,
+    "eligible_blocks": 8
+  },
+  "batch_b6dea195d127fcb764c66cc7a08e92ce": {
+    "version": 1,
+    "merchant_id": "digimall_vn",
+    "persisted_chunks": 8,
+    "eligible_blocks": 8
+  },
+  "batch_17c4dbf4407615489060852646f0bc78": {
+    "version": 1,
+    "merchant_id": "urbanwear_vn",
+    "persisted_chunks": 9,
+    "eligible_blocks": 9
+  },
+  "batch_49a6a2d495cf28017d14a1250b4bab99": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 9,
+    "eligible_blocks": 9
+  },
+  "batch_9e73f063ebfc788c43d72ae30ba7ebd0": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 10,
+    "eligible_blocks": 10
+  },
+  "batch_37cafe4d936f34b4e15f30b73b63f58c": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 8,
+    "eligible_blocks": 8
+  },
+  "batch_5344dcf7e1f472c89c18a0b0f33e7735": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 8,
+    "eligible_blocks": 8
+  },
+  "batch_6a0bcefab9cb7cb4424228ac70a7afcd": {
+    "version": 1,
+    "merchant_id": "payviet_default",
+    "persisted_chunks": 9,
+    "eligible_blocks": 9
+  },
+  "batch_cd04bb22e0ace116a6ab0015467c2fd0": {
+    "version": 1,
+    "merchant_id": "payviet_default",
+    "persisted_chunks": 8,
+    "eligible_blocks": 8
+  },
+  "batch_b312b378ece781183e94f19d086a9e87": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 7,
+    "eligible_blocks": 7
+  },
+  "batch_c4b6d714086a51ab1194bc8c688ddd3b": {
+    "version": 1,
+    "merchant_id": "shopviet_mall",
+    "persisted_chunks": 8,
+    "eligible_blocks": 8
+  },
+  "batch_eefdb762e98ac6ce3f4f9d0103d1006d": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 5,
+    "eligible_blocks": 5
+  },
+  "batch_7904b9bd98359baf412c8b7fdf6db078": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 5,
+    "eligible_blocks": 5
+  },
+  "batch_dfbe8c24b644eca38b9b39993fc0cc0e": {
+    "version": 1,
+    "merchant_id": "shopviet_default",
+    "persisted_chunks": 7,
+    "eligible_blocks": 7
+  }
+}

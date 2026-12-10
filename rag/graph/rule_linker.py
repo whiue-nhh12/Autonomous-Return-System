@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from difflib import SequenceMatcher
 
-from rag.core.schemas.graphrag_schemas import PolicyRule, RuleLinkCandidate, RuleLinkResult
+from rag.core.schemas.graphrag_schemas import (
+    PolicyRule,
+    RuleLinkCandidate,
+    RuleLinkResult,
+)
 from rag.graph.normalizer import GraphNormalizer
 
 
@@ -16,6 +20,9 @@ _WEIGHTS = {
     "window_text": 0.05,
 }
 _CONFLICT_FIELDS = (
+    "doc_id",
+    "policy_code",
+    "version_label",
     "rule_type",
     "return_reason",
     "product_category",
@@ -114,9 +121,12 @@ class RuleLinker:
         for field in _WEIGHTS:
             left_value = getattr(left, field)
             right_value = getattr(right, field)
-            if left_value is not None and right_value is not None:
-                if cls._normalize(str(left_value)) == cls._normalize(str(right_value)):
-                    reasons.append(f"{field} matches")
+            if (
+                left_value is not None
+                and right_value is not None
+                and cls._normalize(str(left_value)) == cls._normalize(str(right_value))
+            ):
+                reasons.append(f"{field} matches")
         return reasons or ["Weighted field similarity"]
 
     @staticmethod
@@ -142,6 +152,17 @@ class RuleLinker:
                 "exclusions": merge_list(existing.exclusions, incoming.exclusions),
                 "source_chunks": merge_list(existing.source_chunks, incoming.source_chunks),
                 "source_chunk_id": existing.source_chunk_id or incoming.source_chunk_id,
+                "doc_id": existing.doc_id or incoming.doc_id,
+                "version_number": existing.version_number if existing.version_number is not None else incoming.version_number,
+                "policy_code": existing.policy_code or incoming.policy_code,
+                "doc_title": existing.doc_title or incoming.doc_title,
+                "version_label": existing.version_label or incoming.version_label,
+                "source_name": existing.source_name or incoming.source_name,
+                "rule_summary": existing.rule_summary or incoming.rule_summary,
+                "referenced_policy_codes": merge_list(
+                    existing.referenced_policy_codes,
+                    incoming.referenced_policy_codes,
+                ),
             }
         )
 
