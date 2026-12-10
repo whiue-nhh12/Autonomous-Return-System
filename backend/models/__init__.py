@@ -1,6 +1,7 @@
 """SQLAlchemy models for the return-processing backend."""
 
 from backend.models.address import Address
+from backend.models.audit_event import AuditEvent
 from backend.models.base import Base
 from backend.models.catalog import Product
 from backend.models.order import Order, OrderItem
@@ -18,6 +19,7 @@ from backend.models.user import User, UserProfile
 
 __all__ = [
     "Address",
+    "AuditEvent",
     "Base",
     "Order",
     "OrderItem",

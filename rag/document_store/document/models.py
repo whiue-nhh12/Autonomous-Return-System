@@ -15,6 +15,9 @@ class DocumentRow(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     doc_id: Mapped[str | None] = mapped_column(String(255), unique=True, index=True, nullable=True)
+    # Nullable while existing documents are being mapped to their merchant.
+    # New document writes require a non-empty merchant_id in the service layer.
+    merchant_id: Mapped[str | None] = mapped_column(String(255), nullable=True, index=True)
     file_type: Mapped[str] = mapped_column(String(32), nullable=False)
     published_version_number: Mapped[int | None] = mapped_column(Integer, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))

@@ -6,10 +6,10 @@ import logging
 
 from agent.agents.return_decision.claims import extract_return_claim
 from agent.agents.return_decision.state.result import ReturnClaimFacts
-from agent.core.state.shared import ChildAgentResult, StateTransition
+from shared.state import ChildAgentResult, StateTransition
 from agent.orchestration.state import ManagerGraphState
 from backend.db.session import get_session_factory
-from service.return_submission import (
+from backend.service.return_submission import (
     ReturnSubmissionConflict,
     ReturnSubmissionInvalid,
     ReturnSubmissionNeedsFields,

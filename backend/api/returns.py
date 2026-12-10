@@ -16,8 +16,8 @@ from backend.schemas.return_proposal import (
     ReturnProposalDecisionResponse,
     ReturnProposalSummary,
 )
-from service.auth.dependencies import get_current_user
-from service.refund_initiation import (
+from backend.service.auth.dependencies import get_current_user
+from backend.service.refund_initiation import (
     InvalidRefundAmount,
     InvalidRefundPayment,
     RefundInitiationForbidden,
@@ -26,7 +26,7 @@ from service.refund_initiation import (
     RefundNotReady,
     RefundReturnNotFound,
 )
-from service.return_approval import (
+from backend.service.return_approval import (
     InvalidProposalState,
     ReturnApprovalForbidden,
     ReturnApprovalService,
@@ -34,13 +34,13 @@ from service.return_approval import (
     ReturnProposalNotFound,
     StaleReturnProposal,
 )
-from service.return_receipt import (
+from backend.service.return_receipt import (
     ReturnReceiptConflict,
     ReturnReceiptForbidden,
     ReturnReceiptNotFound,
     ReturnReceiptService,
 )
-from service.return_reevaluation import (
+from backend.service.return_reevaluation import (
     ReturnReevaluationConflict,
     ReturnReevaluationForbidden,
     ReturnReevaluationNotFound,
@@ -112,6 +112,7 @@ def create_return_admin_router(manager: ManagerAgentGraph) -> APIRouter:
             return service.reevaluate(
                 return_request_id=return_request_id,
                 actor_id=principal.user_id,
+                merchant_id=principal.merchant_id,
                 idempotency_key=idempotency_key,
             )
         except ReturnReevaluationForbidden as exc:

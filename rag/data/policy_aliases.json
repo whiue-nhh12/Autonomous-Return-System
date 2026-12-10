@@ -143,12 +143,18 @@
     "general_merchandise": [
       "hàng hóa thương mại điện tử",
       "hàng hoá thương mại điện tử",
-      "hàng hóa trên sàn thương mại điện tử"
+      "hàng hóa trên sàn thương mại điện tử",
+      "hàng hóa thông thường",
+      "hàng hóa ShopViet",
+      "đồ gia dụng",
+      "đồ chơi",
+      "văn phòng phẩm"
     ],
     "electronics": [
       "đồ điện tử",
       "thiết bị điện tử",
       "hàng điện tử",
+      "thiết bị điện tử & công nghệ",
       "điện thoại",
       "máy tính",
       "laptop"
@@ -163,6 +169,8 @@
     ],
     "cosmetics": [
       "mỹ phẩm",
+      "mỹ phẩm cao cấp",
+      "nước hoa",
       "sản phẩm chăm sóc da",
       "đồ trang điểm",
       "skincare",
@@ -173,7 +181,96 @@
       "đồ ăn",
       "thức ăn",
       "đồ uống",
-      "thực phẩm và đồ uống"
+      "thực phẩm và đồ uống",
+      "giao đồ ăn",
+      "hàng tươi sống"
+    ],
+    "flight_ticket": [
+      "vé máy bay",
+      "vé máy bay nội địa",
+      "hãng hàng không",
+      "chuyến bay",
+      "hạng vé Saver",
+      "no-show"
+    ],
+    "hotel_travel": [
+      "khách sạn",
+      "đặt phòng",
+      "tour du lịch",
+      "vé tham quan"
+    ],
+    "saas_subscription": [
+      "SaaS",
+      "thuê bao SaaS",
+      "phần mềm",
+      "gói năm",
+      "gói tháng",
+      "gia hạn tự động"
+    ],
+    "voucher_event": [
+      "voucher",
+      "e-voucher",
+      "thẻ quà tặng",
+      "vé sự kiện",
+      "mã giảm giá",
+      "Xu"
+    ],
+    "digital_wallet": [
+      "ví điện tử",
+      "Ví PayViet",
+      "PayViet",
+      "giao dịch lỗi",
+      "thẻ thanh toán",
+      "thẻ nội địa",
+      "chuyển khoản",
+      "COD"
+    ],
+    "furniture_bulky": [
+      "nội thất",
+      "hàng cồng kềnh",
+      "đồ gỗ",
+      "sofa",
+      "tủ",
+      "giường"
+    ],
+    "luxury": [
+      "hàng xa xỉ",
+      "trang sức",
+      "đồng hồ",
+      "túi xách hàng hiệu"
+    ],
+    "cross_border": [
+      "hàng quốc tế",
+      "cross-border",
+      "xuyên biên giới",
+      "hải quan"
+    ],
+    "healthcare": [
+      "thiết bị y tế",
+      "thực phẩm chức năng",
+      "y tế gia đình"
+    ],
+    "mother_baby": [
+      "mẹ và bé",
+      "sữa",
+      "tã bỉm",
+      "đồ sơ sinh"
+    ],
+    "books_collectibles": [
+      "sách",
+      "blind box",
+      "mô hình sưu tầm"
+    ],
+    "cross_cutting_policy": [
+      "kênh hoàn tiền",
+      "hoàn tiền một phần",
+      "quy định chung",
+      "tiêu chuẩn chứng cứ",
+      "chống lạm dụng",
+      "khiếu nại",
+      "tranh chấp",
+      "hàng giả",
+      "giao hàng và đồng kiểm"
     ]
   }
 }

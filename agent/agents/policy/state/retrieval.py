@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from agent.core.state.shared import PolicyEvidence, StateModel
+from shared.state import PolicyEvidence, StateModel
 
 
 class RetrievalFilter(StateModel):
@@ -30,6 +30,7 @@ class DocumentRetrievalLocalState(StateModel):
 
     status: Literal["pending", "searching", "completed", "not_found", "failed"] = "pending"
     original_query: str = Field(min_length=1)
+    merchant_id: str = Field(min_length=1)
     normalized_query: str | None = None
     query_variants: list[str] = Field(default_factory=list)
     filters: RetrievalFilter = Field(default_factory=RetrievalFilter)

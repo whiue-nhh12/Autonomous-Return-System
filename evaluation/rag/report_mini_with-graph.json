@@ -1,0 +1,4643 @@
+{
+  "total_questions": 30,
+  "k_values": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "routing_counts": {
+    "GraphRag": 27,
+    "MultiDoc": 7
+  },
+  "reranker_fallback_count": 0,
+  "reranker_fallback_queries": [],
+  "chunk": {
+    "evaluated_queries": 30,
+    "metrics_by_k": {
+      "1": {
+        "hit_rate": 0.4667,
+        "recall": 0.2139,
+        "precision": 0.4667,
+        "mrr": 0.4667,
+        "ndcg": 0.4667
+      },
+      "3": {
+        "hit_rate": 0.7,
+        "recall": 0.4428,
+        "precision": 0.3444,
+        "mrr": 0.5611,
+        "ndcg": 0.4517
+      },
+      "5": {
+        "hit_rate": 0.8667,
+        "recall": 0.5761,
+        "precision": 0.26,
+        "mrr": 0.6011,
+        "ndcg": 0.5112
+      },
+      "10": {
+        "hit_rate": 0.9333,
+        "recall": 0.6867,
+        "precision": 0.1633,
+        "mrr": 0.61,
+        "ndcg": 0.5618
+      }
+    }
+  },
+  "doc": {
+    "evaluated_queries": 30,
+    "metrics_by_k": {
+      "1": {
+        "hit_rate": 0.7667,
+        "recall": 0.6333,
+        "precision": 0.7667,
+        "mrr": 0.7667,
+        "ndcg": 0.7667
+      },
+      "3": {
+        "hit_rate": 0.9,
+        "recall": 0.7722,
+        "precision": 0.3444,
+        "mrr": 0.8222,
+        "ndcg": 0.7602
+      },
+      "5": {
+        "hit_rate": 0.9667,
+        "recall": 0.8278,
+        "precision": 0.2267,
+        "mrr": 0.8372,
+        "ndcg": 0.7866
+      },
+      "10": {
+        "hit_rate": 1.0,
+        "recall": 0.9333,
+        "precision": 0.1367,
+        "mrr": 0.8414,
+        "ndcg": 0.8296
+      }
+    }
+  },
+  "by_category": {
+    "Abuse Prevention Rules": {
+      "chunk": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 0.3333,
+            "mrr": 0.5,
+            "ndcg": 0.3869
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.4,
+            "mrr": 0.5,
+            "ndcg": 0.6509
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6509
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333,
+            "mrr": 0.5,
+            "ndcg": 0.6309
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "mrr": 0.5,
+            "ndcg": 0.6309
+          }
+        }
+      }
+    },
+    "Condition & Threshold Logic": {
+      "chunk": {
+        "evaluated_queries": 4,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.5,
+            "recall": 0.2083,
+            "precision": 0.5,
+            "mrr": 0.5,
+            "ndcg": 0.5
+          },
+          "3": {
+            "hit_rate": 0.75,
+            "recall": 0.4583,
+            "precision": 0.3333,
+            "mrr": 0.625,
+            "ndcg": 0.464
+          },
+          "5": {
+            "hit_rate": 0.75,
+            "recall": 0.4583,
+            "precision": 0.2,
+            "mrr": 0.625,
+            "ndcg": 0.464
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 0.5833,
+            "precision": 0.125,
+            "mrr": 0.6562,
+            "ndcg": 0.5124
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 4,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.75,
+            "recall": 0.75,
+            "precision": 0.75,
+            "mrr": 0.75,
+            "ndcg": 0.75
+          },
+          "3": {
+            "hit_rate": 0.75,
+            "recall": 0.75,
+            "precision": 0.25,
+            "mrr": 0.75,
+            "ndcg": 0.75
+          },
+          "5": {
+            "hit_rate": 0.75,
+            "recall": 0.75,
+            "precision": 0.15,
+            "mrr": 0.75,
+            "ndcg": 0.75
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "mrr": 0.7812,
+            "ndcg": 0.8289
+          }
+        }
+      }
+    },
+    "Conditional Matrix Logic": {
+      "chunk": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.6667,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.4,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      }
+    },
+    "Cross-Cutting Policy": {
+      "chunk": {
+        "evaluated_queries": 3,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.3333,
+            "recall": 0.1667,
+            "precision": 0.3333,
+            "mrr": 0.3333,
+            "ndcg": 0.3333
+          },
+          "3": {
+            "hit_rate": 0.6667,
+            "recall": 0.2778,
+            "precision": 0.2222,
+            "mrr": 0.4444,
+            "ndcg": 0.2826
+          },
+          "5": {
+            "hit_rate": 0.6667,
+            "recall": 0.2778,
+            "precision": 0.1333,
+            "mrr": 0.4444,
+            "ndcg": 0.2826
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 0.1333,
+            "mrr": 0.4921,
+            "ndcg": 0.3869
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 3,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 0.6111,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 0.7222,
+            "precision": 0.4444,
+            "mrr": 1.0,
+            "ndcg": 0.7928
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 0.7222,
+            "precision": 0.2667,
+            "mrr": 1.0,
+            "ndcg": 0.7928
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.9167
+          }
+        }
+      }
+    },
+    "Cross-category Exclusions": {
+      "chunk": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 0.25,
+            "precision": 0.3333,
+            "mrr": 0.3333,
+            "ndcg": 0.2346
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 0.25,
+            "precision": 0.2,
+            "mrr": 0.3333,
+            "ndcg": 0.1952
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 0.2,
+            "mrr": 0.3333,
+            "ndcg": 0.3253
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 0.3333,
+            "precision": 0.3333,
+            "mrr": 0.3333,
+            "ndcg": 0.2346
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 0.3333,
+            "precision": 0.2,
+            "mrr": 0.3333,
+            "ndcg": 0.2346
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3,
+            "mrr": 0.3333,
+            "ndcg": 0.5391
+          }
+        }
+      }
+    },
+    "Edge Case & Automated Approval": {
+      "chunk": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 0.2,
+            "precision": 0.3333,
+            "mrr": 0.3333,
+            "ndcg": 0.2346
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 0.2,
+            "precision": 0.2,
+            "mrr": 0.3333,
+            "ndcg": 0.1696
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 0.6,
+            "precision": 0.3,
+            "mrr": 0.3333,
+            "ndcg": 0.4034
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 0.3333,
+            "precision": 0.3333,
+            "mrr": 0.3333,
+            "ndcg": 0.2346
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 0.6667,
+            "precision": 0.4,
+            "mrr": 0.3333,
+            "ndcg": 0.4162
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3,
+            "mrr": 0.3333,
+            "ndcg": 0.5726
+          }
+        }
+      }
+    },
+    "Edge Case & Exception": {
+      "chunk": {
+        "evaluated_queries": 2,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.5,
+            "recall": 0.25,
+            "precision": 0.5,
+            "mrr": 0.5,
+            "ndcg": 0.5
+          },
+          "3": {
+            "hit_rate": 0.5,
+            "recall": 0.25,
+            "precision": 0.1667,
+            "mrr": 0.5,
+            "ndcg": 0.3066
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 0.4167,
+            "precision": 0.2,
+            "mrr": 0.625,
+            "ndcg": 0.4076
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 0.6667,
+            "precision": 0.15,
+            "mrr": 0.625,
+            "ndcg": 0.5043
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 2,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 0.75,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.5,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.15,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      }
+    },
+    "Evidence & Approval Workflow": {
+      "chunk": {
+        "evaluated_queries": 3,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.3333,
+            "recall": 0.1667,
+            "precision": 0.3333,
+            "mrr": 0.3333,
+            "ndcg": 0.3333
+          },
+          "3": {
+            "hit_rate": 0.3333,
+            "recall": 0.3333,
+            "precision": 0.2222,
+            "mrr": 0.3333,
+            "ndcg": 0.3333
+          },
+          "5": {
+            "hit_rate": 0.6667,
+            "recall": 0.4444,
+            "precision": 0.2,
+            "mrr": 0.4167,
+            "ndcg": 0.4007
+          },
+          "10": {
+            "hit_rate": 0.6667,
+            "recall": 0.5556,
+            "precision": 0.1333,
+            "mrr": 0.4167,
+            "ndcg": 0.45
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 3,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 0.7778,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 0.8889,
+            "precision": 0.4444,
+            "mrr": 1.0,
+            "ndcg": 0.9013
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 0.8889,
+            "precision": 0.2667,
+            "mrr": 1.0,
+            "ndcg": 0.9013
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 0.8889,
+            "precision": 0.1333,
+            "mrr": 1.0,
+            "ndcg": 0.9013
+          }
+        }
+      }
+    },
+    "Fee Structure Logic": {
+      "chunk": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      }
+    },
+    "High Value Escalation Logic": {
+      "chunk": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 0.3333,
+            "mrr": 0.3333,
+            "ndcg": 0.3066
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.4,
+            "mrr": 0.3333,
+            "ndcg": 0.5438
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.3333,
+            "ndcg": 0.5438
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      }
+    },
+    "Matrix Table Lookup": {
+      "chunk": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.6667,
+            "mrr": 1.0,
+            "ndcg": 0.9197
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.9197
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.9197
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      }
+    },
+    "Multi-Chunk Synthesis": {
+      "chunk": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 0.3333,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 0.6667,
+            "precision": 0.6667,
+            "mrr": 1.0,
+            "ndcg": 0.7039
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 0.6667,
+            "precision": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.7039
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3,
+            "mrr": 1.0,
+            "ndcg": 0.8603
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      }
+    },
+    "Multi-Doc Comparison": {
+      "chunk": {
+        "evaluated_queries": 2,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.5,
+            "recall": 0.1667,
+            "precision": 0.5,
+            "mrr": 0.5,
+            "ndcg": 0.5
+          },
+          "3": {
+            "hit_rate": 0.5,
+            "recall": 0.3333,
+            "precision": 0.3333,
+            "mrr": 0.5,
+            "ndcg": 0.3827
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 0.3,
+            "mrr": 0.6,
+            "ndcg": 0.4735
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 0.15,
+            "mrr": 0.6,
+            "ndcg": 0.4735
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 2,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.5,
+            "recall": 0.1667,
+            "precision": 0.5,
+            "mrr": 0.5,
+            "ndcg": 0.5
+          },
+          "3": {
+            "hit_rate": 0.5,
+            "recall": 0.3333,
+            "precision": 0.3333,
+            "mrr": 0.5,
+            "ndcg": 0.3827
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 0.3,
+            "mrr": 0.6,
+            "ndcg": 0.4735
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 0.6667,
+            "precision": 0.2,
+            "mrr": 0.6,
+            "ndcg": 0.5441
+          }
+        }
+      }
+    },
+    "Multi-Doc Policy Logic": {
+      "chunk": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.6667,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.4,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      }
+    },
+    "Numerical Calculation": {
+      "chunk": {
+        "evaluated_queries": 3,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.6667,
+            "recall": 0.2222,
+            "precision": 0.6667,
+            "mrr": 0.6667,
+            "ndcg": 0.6667
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 0.6111,
+            "precision": 0.5556,
+            "mrr": 0.8333,
+            "ndcg": 0.6392
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 0.6111,
+            "precision": 0.3333,
+            "mrr": 0.8333,
+            "ndcg": 0.6392
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 0.7222,
+            "precision": 0.2,
+            "mrr": 0.8333,
+            "ndcg": 0.6885
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 3,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.6667,
+            "recall": 0.6667,
+            "precision": 0.6667,
+            "mrr": 0.6667,
+            "ndcg": 0.6667
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333,
+            "mrr": 0.8333,
+            "ndcg": 0.877
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.8333,
+            "ndcg": 0.877
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "mrr": 0.8333,
+            "ndcg": 0.877
+          }
+        }
+      }
+    },
+    "Single-Doc Retrieval": {
+      "chunk": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.25,
+            "ndcg": 0.4307
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "mrr": 0.25,
+            "ndcg": 0.4307
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.25,
+            "ndcg": 0.4307
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "mrr": 0.25,
+            "ndcg": 0.4307
+          }
+        }
+      }
+    },
+    "Time Boundary & Exclusions": {
+      "chunk": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.4,
+            "mrr": 0.25,
+            "ndcg": 0.5013
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.25,
+            "ndcg": 0.5013
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 1,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      }
+    },
+    "Versioned Policy Logic": {
+      "chunk": {
+        "evaluated_queries": 2,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 0.5,
+            "recall": 0.125,
+            "precision": 0.5,
+            "mrr": 0.5,
+            "ndcg": 0.5
+          },
+          "3": {
+            "hit_rate": 0.5,
+            "recall": 0.25,
+            "precision": 0.3333,
+            "mrr": 0.5,
+            "ndcg": 0.3827
+          },
+          "5": {
+            "hit_rate": 0.5,
+            "recall": 0.25,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.3183
+          },
+          "10": {
+            "hit_rate": 0.5,
+            "recall": 0.25,
+            "precision": 0.1,
+            "mrr": 0.5,
+            "ndcg": 0.3183
+          }
+        }
+      },
+      "doc": {
+        "evaluated_queries": 2,
+        "metrics_by_k": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 0.3333,
+            "mrr": 1.0,
+            "ndcg": 0.6131
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.6131
+          },
+          "10": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 0.1,
+            "mrr": 1.0,
+            "ndcg": 0.6131
+          }
+        }
+      }
+    }
+  },
+  "per_query": [
+    {
+      "question_id": "Q01",
+      "category": "Single-Doc Retrieval",
+      "question": "Tôi mua mỹ phẩm trên ShopViet và đã mở nắp dùng thử 1 lần nhưng không thích. Tôi có được yêu cầu hoàn trả trong vòng 7 ngày không?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 2,
+          "chunk_id": "99b9ba43-b115-464d-b549-8a57154c76f1",
+          "score": 0.0487,
+          "rerank_score": 3.9042
+        },
+        {
+          "rank": 2,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 2,
+          "chunk_id": "623b8dee-291c-47dc-8c6b-326e37038688",
+          "score": 0.0432,
+          "rerank_score": 2.6995
+        },
+        {
+          "rank": 3,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 6,
+          "chunk_id": "b8753589-48b3-4b86-a2eb-30fc3769ede7",
+          "score": 0.0479,
+          "rerank_score": 1.9496
+        },
+        {
+          "rank": 4,
+          "source_name": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+          "doc_id": "batch_0f49a654170ed54bd0d4e9d7dd574369",
+          "chunk_index": 2,
+          "chunk_id": "15177566-1c3d-4c26-8c89-a81e3a0ab9c0",
+          "score": 0.0455,
+          "rerank_score": 1.828
+        },
+        {
+          "rank": 5,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 10,
+          "chunk_id": "7e9f6c75-4ec0-484d-bad8-5b8bffb654e3",
+          "score": 0.0386,
+          "rerank_score": 1.6739
+        },
+        {
+          "rank": 6,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 3,
+          "chunk_id": "20863c81-69b9-4d7c-b8ec-9e6be77fed48",
+          "score": 0.045,
+          "rerank_score": 1.5853
+        },
+        {
+          "rank": 7,
+          "source_name": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+          "doc_id": "batch_0f49a654170ed54bd0d4e9d7dd574369",
+          "chunk_index": 1,
+          "chunk_id": "52a764fd-1d41-4e52-b6f1-9ddf662fc5f1",
+          "score": 0.0302,
+          "rerank_score": 1.5633
+        },
+        {
+          "rank": 8,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 5,
+          "chunk_id": "325a0762-7a17-4c0a-aead-e1a7819f952a",
+          "score": 0.0338,
+          "rerank_score": 0.4327
+        },
+        {
+          "rank": 9,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 7,
+          "chunk_id": "2e37b3f0-5947-4106-8ebc-cacae07bc4d9",
+          "score": 0.0271,
+          "rerank_score": 0.3669
+        },
+        {
+          "rank": 10,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 7,
+          "chunk_id": "de8128e1-a4ba-4b7e-90d6-4500f82a5010",
+          "score": 0.038,
+          "rerank_score": 0.2462
+        }
+      ],
+      "chunk_first_hit_rank": 4,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 1.0,
+      "missed_expected_chunks": [],
+      "doc_first_hit_rank": 4,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q02",
+      "category": "Condition & Threshold Logic",
+      "question": "Tôi mua một đơn hàng đồ gia dụng trị giá 2.500.000 VND trên ShopViet và muốn trả hàng do bị móp vỡ. Yêu cầu chứng cứ bắt buộc là gì và thủ tục duyệt như thế nào?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 9,
+          "chunk_id": "067c1e94-2765-49d6-af85-d2ef6e89cc72",
+          "score": 0.0328,
+          "rerank_score": 3.6638
+        },
+        {
+          "rank": 2,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 5,
+          "chunk_id": "12eb1cd5-f74e-4d83-a95e-37cc1e2986c2",
+          "score": 0.025,
+          "rerank_score": 2.5397
+        },
+        {
+          "rank": 3,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 4,
+          "chunk_id": "09f833e5-fbb8-4d6f-a688-d1aae9b9f264",
+          "score": 0.0323,
+          "rerank_score": 2.1018
+        },
+        {
+          "rank": 4,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 1,
+          "chunk_id": "e6c373d1-0959-4913-a26c-7fe9a3031572",
+          "score": 0.0187,
+          "rerank_score": 1.6655
+        },
+        {
+          "rank": 5,
+          "source_name": "11_noi_that_hang_cong_kenh.pdf",
+          "doc_id": "batch_a9379d6c567e6bf83dd219859ea9ea7b",
+          "chunk_index": 4,
+          "chunk_id": "010f29e7-ef2d-4ba3-bee1-95129121fcc2",
+          "score": 0.0303,
+          "rerank_score": 1.3678
+        },
+        {
+          "rank": 6,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 5,
+          "chunk_id": "f13e7fb9-89d7-4637-80d2-6b85c3954f27",
+          "score": 0.0288,
+          "rerank_score": 1.1328
+        },
+        {
+          "rank": 7,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 7,
+          "chunk_id": "2e37b3f0-5947-4106-8ebc-cacae07bc4d9",
+          "score": 0.0277,
+          "rerank_score": 0.9967
+        },
+        {
+          "rank": 8,
+          "source_name": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+          "doc_id": "batch_0f49a654170ed54bd0d4e9d7dd574369",
+          "chunk_index": 4,
+          "chunk_id": "c86e0ba1-ec3b-4223-ad37-02ceb59c9692",
+          "score": 0.0302,
+          "rerank_score": 0.7759
+        },
+        {
+          "rank": 9,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 3,
+          "chunk_id": "3eb41606-4848-4fca-97f1-30410c49cbae",
+          "score": 0.0189,
+          "rerank_score": 0.517
+        },
+        {
+          "rank": 10,
+          "source_name": "17_hang_quoc_te_cross_border.pdf",
+          "doc_id": "batch_a9ef1c07a12cccb30ff06490677af6fe",
+          "chunk_index": 4,
+          "chunk_id": "e055df73-a74a-4a2b-b44c-ddda6334238b",
+          "score": 0.0206,
+          "rerank_score": 0.1077
+        }
+      ],
+      "chunk_first_hit_rank": 8,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 0.5,
+      "missed_expected_chunks": [
+        "01_thuong_mai_dien_tu_hang_hoa.pdf#6"
+      ],
+      "doc_first_hit_rank": 8,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q03",
+      "category": "Numerical Calculation",
+      "question": "Tôi mua một chiếc điện thoại giá 10.000.000 VND. Sau 5 ngày sử dụng, máy vẫn bình thường nhưng tôi muốn đổi ý trả lại. Tôi sẽ nhận lại được bao nhiêu tiền?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+          "doc_id": "batch_729bebfbf88bfbfb3607a46d729b9eac",
+          "chunk_index": 6,
+          "chunk_id": "1c614564-5c92-48da-ba87-8dcd28b13390",
+          "score": 0.0282,
+          "rerank_score": 2.0763
+        },
+        {
+          "rank": 2,
+          "source_name": "02_do_dien_tu_cong_nghe.pdf",
+          "doc_id": "batch_bb30419d285449343a6d2e9df2465229",
+          "chunk_index": 1,
+          "chunk_id": "01b3a36b-fd3d-4607-997f-76b4807220fa",
+          "score": 0.0299,
+          "rerank_score": -2.1491
+        },
+        {
+          "rank": 3,
+          "source_name": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+          "doc_id": "batch_ffe0050c40a21c5382cf5a8a11c9779d",
+          "chunk_index": 9,
+          "chunk_id": "ca57ec91-1e6f-4210-98e7-c7db75105b71",
+          "score": 0.0264,
+          "rerank_score": -2.2739
+        },
+        {
+          "rank": 4,
+          "source_name": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+          "doc_id": "batch_0f49a654170ed54bd0d4e9d7dd574369",
+          "chunk_index": 6,
+          "chunk_id": "3fa05ea0-590e-41f2-852d-76db56850f7c",
+          "score": 0.028,
+          "rerank_score": -2.6229
+        },
+        {
+          "rank": 5,
+          "source_name": "14_sach_van_phong_pham_suu_tam.pdf",
+          "doc_id": "batch_d5c22a4392b110921453ac4575e115d2",
+          "chunk_index": 5,
+          "chunk_id": "9b4a9342-1126-4c81-8073-f50141d745a5",
+          "score": 0.0209,
+          "rerank_score": -2.7787
+        },
+        {
+          "rank": 6,
+          "source_name": "17_hang_quoc_te_cross_border.pdf",
+          "doc_id": "batch_a9ef1c07a12cccb30ff06490677af6fe",
+          "chunk_index": 9,
+          "chunk_id": "473f7380-5e5b-46c0-b926-0e5324ca4fe0",
+          "score": 0.0223,
+          "rerank_score": -2.8354
+        },
+        {
+          "rank": 7,
+          "source_name": "11_noi_that_hang_cong_kenh.pdf",
+          "doc_id": "batch_a9379d6c567e6bf83dd219859ea9ea7b",
+          "chunk_index": 5,
+          "chunk_id": "a56789a4-c5ba-47ba-bc7f-ad37488e67c2",
+          "score": 0.0231,
+          "rerank_score": -2.9081
+        },
+        {
+          "rank": 8,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 9,
+          "chunk_id": "c311fbd2-c751-43ad-904c-f4999fe01219",
+          "score": 0.026,
+          "rerank_score": -2.9467
+        },
+        {
+          "rank": 9,
+          "source_name": "17_hang_quoc_te_cross_border.pdf",
+          "doc_id": "batch_a9ef1c07a12cccb30ff06490677af6fe",
+          "chunk_index": 8,
+          "chunk_id": "03b03e12-1f57-4a86-8ccc-75a145d088ef",
+          "score": 0.0223,
+          "rerank_score": -3.0602
+        },
+        {
+          "rank": 10,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 7,
+          "chunk_id": "2e37b3f0-5947-4106-8ebc-cacae07bc4d9",
+          "score": 0.026,
+          "rerank_score": -3.0783
+        }
+      ],
+      "chunk_first_hit_rank": 2,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 0.5,
+      "missed_expected_chunks": [
+        "02_do_dien_tu_cong_nghe.pdf#5"
+      ],
+      "doc_first_hit_rank": 2,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q06",
+      "category": "Time Boundary & Exclusions",
+      "question": "Tôi mua thực phẩm tươi sống giao lúc 8:00 sáng. Đến 11:00 sáng cùng ngày tôi phát hiện cá bị ôi thiu và chụp ảnh khiếu nại. Tôi có được hoàn tiền không?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "04_thuc_pham_tuoi_song.pdf",
+          "doc_id": "batch_91e1c6784c905672931838d099810c94",
+          "chunk_index": 2,
+          "chunk_id": "22334c33-4e9c-4482-ba58-cad80cbdf757",
+          "score": 0.032,
+          "rerank_score": 0.0707
+        },
+        {
+          "rank": 2,
+          "source_name": "04_thuc_pham_tuoi_song.pdf",
+          "doc_id": "batch_91e1c6784c905672931838d099810c94",
+          "chunk_index": 3,
+          "chunk_id": "09f14eb4-3a61-4823-ac5b-3e7308525b72",
+          "score": 0.0294,
+          "rerank_score": -0.2453
+        },
+        {
+          "rank": 3,
+          "source_name": "09_giao_do_an.pdf",
+          "doc_id": "batch_bed76977232dc2b6a6f8a0d0e2f918b8",
+          "chunk_index": 2,
+          "chunk_id": "a5c25d60-f65b-4aab-a87e-90b6b761dc74",
+          "score": 0.0318,
+          "rerank_score": -0.3348
+        },
+        {
+          "rank": 4,
+          "source_name": "04_thuc_pham_tuoi_song.pdf",
+          "doc_id": "batch_91e1c6784c905672931838d099810c94",
+          "chunk_index": 1,
+          "chunk_id": "78d9d1df-3b60-4c42-94af-252e264e7a4c",
+          "score": 0.0328,
+          "rerank_score": -0.7542
+        },
+        {
+          "rank": 5,
+          "source_name": "04_thuc_pham_tuoi_song.pdf",
+          "doc_id": "batch_91e1c6784c905672931838d099810c94",
+          "chunk_index": 5,
+          "chunk_id": "f3a65aca-1b75-49dc-8d12-d1563be42ae1",
+          "score": 0.0297,
+          "rerank_score": -0.8639
+        },
+        {
+          "rank": 6,
+          "source_name": "09_giao_do_an.pdf",
+          "doc_id": "batch_bed76977232dc2b6a6f8a0d0e2f918b8",
+          "chunk_index": 3,
+          "chunk_id": "e1136bc8-46f5-4bb0-a488-1888b7e578b2",
+          "score": 0.0277,
+          "rerank_score": -0.9986
+        },
+        {
+          "rank": 7,
+          "source_name": "04_thuc_pham_tuoi_song.pdf",
+          "doc_id": "batch_91e1c6784c905672931838d099810c94",
+          "chunk_index": 4,
+          "chunk_id": "9a3fbc9e-ded4-4d1d-b81d-c34ced5a5b49",
+          "score": 0.0205,
+          "rerank_score": -1.3291
+        },
+        {
+          "rank": 8,
+          "source_name": "09_giao_do_an.pdf",
+          "doc_id": "batch_bed76977232dc2b6a6f8a0d0e2f918b8",
+          "chunk_index": 5,
+          "chunk_id": "086da487-43cb-4a06-95bc-d5ed49217805",
+          "score": 0.0268,
+          "rerank_score": -1.7335
+        },
+        {
+          "rank": 9,
+          "source_name": "04_thuc_pham_tuoi_song.pdf",
+          "doc_id": "batch_91e1c6784c905672931838d099810c94",
+          "chunk_index": 0,
+          "chunk_id": "7192dc8b-7aa9-4954-802c-386c151d1609",
+          "score": 0.028,
+          "rerank_score": -1.863
+        },
+        {
+          "rank": 10,
+          "source_name": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+          "doc_id": "batch_729bebfbf88bfbfb3607a46d729b9eac",
+          "chunk_index": 3,
+          "chunk_id": "b41f6d8f-b749-4138-913f-e3b24855e452",
+          "score": 0.031,
+          "rerank_score": -1.9062
+        }
+      ],
+      "chunk_first_hit_rank": 4,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 1.0,
+      "missed_expected_chunks": [],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q07",
+      "category": "Abuse Prevention Rules",
+      "question": "Tài khoản của tôi đã yêu cầu hoàn tiền thành công 3 lần trong tháng này cho mặt hàng rau củ. Nếu lần thứ 4 tôi nhận rau bị dập, quy trình xử lý sẽ khác gì?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 3,
+          "chunk_id": "3eb41606-4848-4fca-97f1-30410c49cbae",
+          "score": 0.0287,
+          "rerank_score": 1.1032
+        },
+        {
+          "rank": 2,
+          "source_name": "04_thuc_pham_tuoi_song.pdf",
+          "doc_id": "batch_91e1c6784c905672931838d099810c94",
+          "chunk_index": 4,
+          "chunk_id": "9a3fbc9e-ded4-4d1d-b81d-c34ced5a5b49",
+          "score": 0.0328,
+          "rerank_score": -1.9786
+        },
+        {
+          "rank": 3,
+          "source_name": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+          "doc_id": "batch_729bebfbf88bfbfb3607a46d729b9eac",
+          "chunk_index": 5,
+          "chunk_id": "dbe0051b-1fa9-4404-8d3a-478313565df7",
+          "score": 0.0229,
+          "rerank_score": -2.3888
+        },
+        {
+          "rank": 4,
+          "source_name": "04_thuc_pham_tuoi_song.pdf",
+          "doc_id": "batch_91e1c6784c905672931838d099810c94",
+          "chunk_index": 5,
+          "chunk_id": "f3a65aca-1b75-49dc-8d12-d1563be42ae1",
+          "score": 0.0303,
+          "rerank_score": -2.882
+        },
+        {
+          "rank": 5,
+          "source_name": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+          "doc_id": "batch_729bebfbf88bfbfb3607a46d729b9eac",
+          "chunk_index": 2,
+          "chunk_id": "7d25003f-e344-4756-a68c-ef5d361eaebb",
+          "score": 0.0188,
+          "rerank_score": -3.0429
+        },
+        {
+          "rank": 6,
+          "source_name": "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf",
+          "doc_id": "batch_dfbe8c24b644eca38b9b39993fc0cc0e",
+          "chunk_index": 3,
+          "chunk_id": "4bd4443a-f476-4197-8060-7b03ce912569",
+          "score": 0.0225,
+          "rerank_score": -3.0579
+        },
+        {
+          "rank": 7,
+          "source_name": "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf",
+          "doc_id": "batch_dfbe8c24b644eca38b9b39993fc0cc0e",
+          "chunk_index": 6,
+          "chunk_id": "b9ffd829-4e6b-4411-8d00-9494e72c7a42",
+          "score": 0.0202,
+          "rerank_score": -3.246
+        },
+        {
+          "rank": 8,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 9,
+          "chunk_id": "067c1e94-2765-49d6-af85-d2ef6e89cc72",
+          "score": 0.0285,
+          "rerank_score": -3.5503
+        },
+        {
+          "rank": 9,
+          "source_name": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+          "doc_id": "batch_729bebfbf88bfbfb3607a46d729b9eac",
+          "chunk_index": 6,
+          "chunk_id": "1c614564-5c92-48da-ba87-8dcd28b13390",
+          "score": 0.0254,
+          "rerank_score": -4.2998
+        },
+        {
+          "rank": 10,
+          "source_name": "39_chinh_sach_giao_hang_va_dong_kiem.pdf",
+          "doc_id": "batch_7904b9bd98359baf412c8b7fdf6db078",
+          "chunk_index": 3,
+          "chunk_id": "66858165-e4d2-4110-8f9c-951b89213bc4",
+          "score": 0.0313,
+          "rerank_score": -4.4099
+        }
+      ],
+      "chunk_first_hit_rank": 2,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 1.0,
+      "missed_expected_chunks": [],
+      "doc_first_hit_rank": 2,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q08",
+      "category": "Conditional Matrix Logic",
+      "question": "Khách hàng mua vé máy bay hạng Standard. Nếu hủy vé trước giờ bay 30 tiếng thì mức hoàn là bao nhiêu? Nếu hãng tự hủy chuyến thì sao?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "05_ve_may_bay.pdf",
+          "doc_id": "batch_6d296ee5260d36c19d636c13c435666e",
+          "chunk_index": 5,
+          "chunk_id": "337ef2c6-00b6-4385-98d7-dff5539f9ea3",
+          "score": 0.0487,
+          "rerank_score": 2.4503
+        },
+        {
+          "rank": 2,
+          "source_name": "05_ve_may_bay.pdf",
+          "doc_id": "batch_6d296ee5260d36c19d636c13c435666e",
+          "chunk_index": 3,
+          "chunk_id": "8c479aab-a528-44dd-8c0b-d82d919f43f8",
+          "score": 0.0489,
+          "rerank_score": 1.5659
+        },
+        {
+          "rank": 3,
+          "source_name": "05_ve_may_bay.pdf",
+          "doc_id": "batch_6d296ee5260d36c19d636c13c435666e",
+          "chunk_index": 1,
+          "chunk_id": "3313218d-6711-461a-a216-225d818f5a80",
+          "score": 0.0471,
+          "rerank_score": 1.1451
+        },
+        {
+          "rank": 4,
+          "source_name": "05_ve_may_bay.pdf",
+          "doc_id": "batch_6d296ee5260d36c19d636c13c435666e",
+          "chunk_index": 2,
+          "chunk_id": "27d51304-2247-4c66-b541-ceb1392daaef",
+          "score": 0.0439,
+          "rerank_score": 0.0764
+        },
+        {
+          "rank": 5,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 7,
+          "chunk_id": "e468c299-9313-427a-a000-bf0dbaf24aaa",
+          "score": 0.0459,
+          "rerank_score": -0.2387
+        },
+        {
+          "rank": 6,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 9,
+          "chunk_id": "0ee3eba2-c71d-4106-8bf0-519b4cb5906b",
+          "score": 0.0448,
+          "rerank_score": -0.4861
+        },
+        {
+          "rank": 7,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 5,
+          "chunk_id": "af8e8153-afe2-4f6c-8f34-b3a5ba9517e9",
+          "score": 0.044,
+          "rerank_score": -0.5099
+        },
+        {
+          "rank": 8,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 3,
+          "chunk_id": "8fc5adc8-dac6-4a26-b1b4-1f558a96bf84",
+          "score": 0.0455,
+          "rerank_score": -0.5967
+        },
+        {
+          "rank": 9,
+          "source_name": "18_hang_dat_truoc_va_custom.pdf",
+          "doc_id": "batch_3bcc701e3c1885c40e0d9d85ea4362ae",
+          "chunk_index": 2,
+          "chunk_id": "f3ded3d1-b58e-43e7-8f8b-8a00db280e86",
+          "score": 0.0367,
+          "rerank_score": -1.1601
+        },
+        {
+          "rank": 10,
+          "source_name": "18_hang_dat_truoc_va_custom.pdf",
+          "doc_id": "batch_3bcc701e3c1885c40e0d9d85ea4362ae",
+          "chunk_index": 9,
+          "chunk_id": "0a83fe6d-82ec-4465-a2e4-ba0461cf42ad",
+          "score": 0.0349,
+          "rerank_score": -1.6554
+        }
+      ],
+      "chunk_first_hit_rank": 1,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 1.0,
+      "missed_expected_chunks": [],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q10",
+      "category": "Multi-Doc Policy Logic",
+      "question": "Tôi đăng ký gói SaaS CloudDesk theo năm. Sau 20 ngày sử dụng tôi muốn hủy gói thì chính sách hoàn tiền được tính ra sao?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "07_thue_bao_saas.pdf",
+          "doc_id": "batch_c054c12ddfecd426b24d3806e1138f2d",
+          "chunk_index": 1,
+          "chunk_id": "0066be1e-bdbe-495b-b146-295c97a53570",
+          "score": 0.0323,
+          "rerank_score": 1.2778
+        },
+        {
+          "rank": 2,
+          "source_name": "07_thue_bao_saas.pdf",
+          "doc_id": "batch_c054c12ddfecd426b24d3806e1138f2d",
+          "chunk_index": 5,
+          "chunk_id": "2cdf4387-3d58-4111-ab61-b66098da9e2e",
+          "score": 0.0317,
+          "rerank_score": 0.3775
+        },
+        {
+          "rank": 3,
+          "source_name": "07_thue_bao_saas.pdf",
+          "doc_id": "batch_c054c12ddfecd426b24d3806e1138f2d",
+          "chunk_index": 0,
+          "chunk_id": "4fd9ab9c-d349-47d9-b3a2-1a49fee3bcb0",
+          "score": 0.0328,
+          "rerank_score": 0.0333
+        },
+        {
+          "rank": 4,
+          "source_name": "07_thue_bao_saas.pdf",
+          "doc_id": "batch_c054c12ddfecd426b24d3806e1138f2d",
+          "chunk_index": 3,
+          "chunk_id": "7f499614-0f64-46f6-922e-8945c780a5d9",
+          "score": 0.0308,
+          "rerank_score": -0.0981
+        },
+        {
+          "rank": 5,
+          "source_name": "07_thue_bao_saas.pdf",
+          "doc_id": "batch_c054c12ddfecd426b24d3806e1138f2d",
+          "chunk_index": 4,
+          "chunk_id": "ec69796a-30cd-425d-857a-df85605046fe",
+          "score": 0.0308,
+          "rerank_score": -0.7584
+        },
+        {
+          "rank": 6,
+          "source_name": "07_thue_bao_saas.pdf",
+          "doc_id": "batch_c054c12ddfecd426b24d3806e1138f2d",
+          "chunk_index": 2,
+          "chunk_id": "05afe6b7-a07c-4d27-8e63-096cba9ba968",
+          "score": 0.0308,
+          "rerank_score": -1.1052
+        },
+        {
+          "rank": 7,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 9,
+          "chunk_id": "0ee3eba2-c71d-4106-8bf0-519b4cb5906b",
+          "score": 0.0263,
+          "rerank_score": -1.4584
+        },
+        {
+          "rank": 8,
+          "source_name": "18_hang_dat_truoc_va_custom.pdf",
+          "doc_id": "batch_3bcc701e3c1885c40e0d9d85ea4362ae",
+          "chunk_index": 9,
+          "chunk_id": "0a83fe6d-82ec-4465-a2e4-ba0461cf42ad",
+          "score": 0.0217,
+          "rerank_score": -1.8139
+        },
+        {
+          "rank": 9,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 7,
+          "chunk_id": "406d7b1e-248c-4165-bce0-62c09c2f4daa",
+          "score": 0.0216,
+          "rerank_score": -2.4042
+        },
+        {
+          "rank": 10,
+          "source_name": "08_khoa_hoc_truc_tuyen.pdf",
+          "doc_id": "batch_01be28cde88c82d1024c1fc94b0511e8",
+          "chunk_index": 2,
+          "chunk_id": "62a7ad98-2814-4f3c-aca2-1e16e08b3326",
+          "score": 0.0277,
+          "rerank_score": -2.9886
+        }
+      ],
+      "chunk_first_hit_rank": 1,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 1.0,
+      "missed_expected_chunks": [],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q14",
+      "category": "High Value Escalation Logic",
+      "question": "Giao dịch thanh toán trên PayViet bị lỗi trừ tiền nhưng đơn hàng thất bại với số tiền 25.000.000 VND. Thời gian và quy trình hoàn tiền diễn ra như thế nào?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "10_vi_dien_tu_giao_dich_loi.pdf",
+          "doc_id": "batch_9e1352792318b2520b1f47f059901dde",
+          "chunk_index": 1,
+          "chunk_id": "8bd47b29-b444-49a9-9cd7-c86d32aafb92",
+          "score": 0.0325,
+          "rerank_score": 4.4518
+        },
+        {
+          "rank": 2,
+          "source_name": "10_vi_dien_tu_giao_dich_loi.pdf",
+          "doc_id": "batch_9e1352792318b2520b1f47f059901dde",
+          "chunk_index": 0,
+          "chunk_id": "54ded8e3-0497-459d-9df6-b11fea36e482",
+          "score": 0.0309,
+          "rerank_score": 1.9194
+        },
+        {
+          "rank": 3,
+          "source_name": "10_vi_dien_tu_giao_dich_loi.pdf",
+          "doc_id": "batch_9e1352792318b2520b1f47f059901dde",
+          "chunk_index": 6,
+          "chunk_id": "4d23b5b0-ffdd-4a40-bdbb-77367de37be4",
+          "score": 0.032,
+          "rerank_score": 1.5745
+        },
+        {
+          "rank": 4,
+          "source_name": "10_vi_dien_tu_giao_dich_loi.pdf",
+          "doc_id": "batch_9e1352792318b2520b1f47f059901dde",
+          "chunk_index": 3,
+          "chunk_id": "7ffaac57-9b2f-4470-9b96-4c2faafaad47",
+          "score": 0.0315,
+          "rerank_score": 1.5059
+        },
+        {
+          "rank": 5,
+          "source_name": "10_vi_dien_tu_giao_dich_loi.pdf",
+          "doc_id": "batch_9e1352792318b2520b1f47f059901dde",
+          "chunk_index": 5,
+          "chunk_id": "9547d2ed-6c45-425c-8a3b-5a21403d5121",
+          "score": 0.0291,
+          "rerank_score": 0.7392
+        },
+        {
+          "rank": 6,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 3,
+          "chunk_id": "ed466865-5593-497a-9bbb-b4795b15a9d5",
+          "score": 0.0243,
+          "rerank_score": 0.3375
+        },
+        {
+          "rank": 7,
+          "source_name": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+          "doc_id": "batch_ffe0050c40a21c5382cf5a8a11c9779d",
+          "chunk_index": 9,
+          "chunk_id": "ca57ec91-1e6f-4210-98e7-c7db75105b71",
+          "score": 0.0208,
+          "rerank_score": -0.0591
+        },
+        {
+          "rank": 8,
+          "source_name": "10_vi_dien_tu_giao_dich_loi.pdf",
+          "doc_id": "batch_9e1352792318b2520b1f47f059901dde",
+          "chunk_index": 4,
+          "chunk_id": "06f07f51-80b3-4943-8d53-60a1d8d54f4d",
+          "score": 0.0273,
+          "rerank_score": -0.2751
+        },
+        {
+          "rank": 9,
+          "source_name": "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+          "doc_id": "batch_5344dcf7e1f472c89c18a0b0f33e7735",
+          "chunk_index": 4,
+          "chunk_id": "c0cb38f2-60d5-4aa3-b0a4-e4d6ffeaa8a7",
+          "score": 0.0265,
+          "rerank_score": -0.3494
+        },
+        {
+          "rank": 10,
+          "source_name": "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+          "doc_id": "batch_5344dcf7e1f472c89c18a0b0f33e7735",
+          "chunk_index": 9,
+          "chunk_id": "bea6b7d9-9b8d-4962-9d7e-72c7f59f2743",
+          "score": 0.0196,
+          "rerank_score": -0.3749
+        }
+      ],
+      "chunk_first_hit_rank": 3,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 1.0,
+      "missed_expected_chunks": [],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q15",
+      "category": "Multi-Doc Comparison",
+      "question": "Thời hạn tiêu chuẩn để yêu cầu đổi trả/hoàn tiền giữa các ngành hàng: Hàng hóa thông thường (ShopViet), Thời trang, và Khóa học video khác nhau như thế nào?",
+      "status_worthy": [
+        "GraphRag",
+        "MultiDoc"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 10,
+          "chunk_id": "7e9f6c75-4ec0-484d-bad8-5b8bffb654e3",
+          "score": 0.0296,
+          "rerank_score": 1.9453
+        },
+        {
+          "rank": 2,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 2,
+          "chunk_id": "623b8dee-291c-47dc-8c6b-326e37038688",
+          "score": 0.0301,
+          "rerank_score": 1.8959
+        },
+        {
+          "rank": 3,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 7,
+          "chunk_id": "2e37b3f0-5947-4106-8ebc-cacae07bc4d9",
+          "score": 0.0278,
+          "rerank_score": 0.3749
+        },
+        {
+          "rank": 4,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 1,
+          "chunk_id": "e6c373d1-0959-4913-a26c-7fe9a3031572",
+          "score": 0.0242,
+          "rerank_score": -0.4814
+        },
+        {
+          "rank": 5,
+          "source_name": "03_thoi_trang.pdf",
+          "doc_id": "batch_70bf41b1ab4476119483b6b0077de843",
+          "chunk_index": 1,
+          "chunk_id": "9fd47dd1-79a2-4005-85de-98d8b24dbeff",
+          "score": 0.0318,
+          "rerank_score": -0.6298
+        },
+        {
+          "rank": 6,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 2,
+          "chunk_id": "2f4460a2-8061-4317-9f87-ad89ed427a32",
+          "score": 0.0269,
+          "rerank_score": -0.7412
+        },
+        {
+          "rank": 7,
+          "source_name": "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+          "doc_id": "batch_5344dcf7e1f472c89c18a0b0f33e7735",
+          "chunk_index": 4,
+          "chunk_id": "c0cb38f2-60d5-4aa3-b0a4-e4d6ffeaa8a7",
+          "score": 0.0265,
+          "rerank_score": -0.742
+        },
+        {
+          "rank": 8,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 3,
+          "chunk_id": "3eb41606-4848-4fca-97f1-30410c49cbae",
+          "score": 0.0184,
+          "rerank_score": -0.9621
+        },
+        {
+          "rank": 9,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 1,
+          "chunk_id": "37a410e7-c8c2-4d93-9a06-4c6db2641b3a",
+          "score": 0.0277,
+          "rerank_score": -1.2523
+        },
+        {
+          "rank": 10,
+          "source_name": "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+          "doc_id": "batch_5344dcf7e1f472c89c18a0b0f33e7735",
+          "chunk_index": 9,
+          "chunk_id": "bea6b7d9-9b8d-4962-9d7e-72c7f59f2743",
+          "score": 0.0233,
+          "rerank_score": -1.3265
+        }
+      ],
+      "chunk_first_hit_rank": 5,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 0.3333,
+      "missed_expected_chunks": [
+        "01_thuong_mai_dien_tu_hang_hoa.pdf#1",
+        "08_khoa_hoc_truc_tuyen.pdf#1"
+      ],
+      "doc_first_hit_rank": 5,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 0.3333
+    },
+    {
+      "question_id": "Q16",
+      "category": "Fee Structure Logic",
+      "question": "Tôi mua một sản phẩm gia dụng thuộc nhóm hàng hoá thương mại điện tử giá 400.000 VND. Sản phẩm còn nguyên vẹn nhưng tôi muốn đổi ý trả lại. Theo bảng tóm tắt quy tắc hoàn trả hàng hoá thương mại điện tử, tôi có bị trừ phí vận chuyển không, thời gian xử lý và cách duyệt ra sao?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+          "doc_id": "batch_0f49a654170ed54bd0d4e9d7dd574369",
+          "chunk_index": 6,
+          "chunk_id": "3fa05ea0-590e-41f2-852d-76db56850f7c",
+          "score": 0.0325,
+          "rerank_score": 5.0422
+        },
+        {
+          "rank": 2,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 9,
+          "chunk_id": "067c1e94-2765-49d6-af85-d2ef6e89cc72",
+          "score": 0.0323,
+          "rerank_score": 4.0918
+        },
+        {
+          "rank": 3,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 7,
+          "chunk_id": "2e37b3f0-5947-4106-8ebc-cacae07bc4d9",
+          "score": 0.0286,
+          "rerank_score": 3.716
+        },
+        {
+          "rank": 4,
+          "source_name": "17_hang_quoc_te_cross_border.pdf",
+          "doc_id": "batch_a9ef1c07a12cccb30ff06490677af6fe",
+          "chunk_index": 8,
+          "chunk_id": "03b03e12-1f57-4a86-8ccc-75a145d088ef",
+          "score": 0.0293,
+          "rerank_score": 3.4729
+        },
+        {
+          "rank": 5,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 5,
+          "chunk_id": "f13e7fb9-89d7-4637-80d2-6b85c3954f27",
+          "score": 0.0291,
+          "rerank_score": 2.6497
+        },
+        {
+          "rank": 6,
+          "source_name": "11_noi_that_hang_cong_kenh.pdf",
+          "doc_id": "batch_a9379d6c567e6bf83dd219859ea9ea7b",
+          "chunk_index": 8,
+          "chunk_id": "8901c4d4-a347-4453-ae42-285ba2a14aff",
+          "score": 0.0274,
+          "rerank_score": 2.5953
+        },
+        {
+          "rank": 7,
+          "source_name": "11_noi_that_hang_cong_kenh.pdf",
+          "doc_id": "batch_a9379d6c567e6bf83dd219859ea9ea7b",
+          "chunk_index": 5,
+          "chunk_id": "a56789a4-c5ba-47ba-bc7f-ad37488e67c2",
+          "score": 0.0247,
+          "rerank_score": 2.2496
+        },
+        {
+          "rank": 8,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 5,
+          "chunk_id": "325a0762-7a17-4c0a-aead-e1a7819f952a",
+          "score": 0.028,
+          "rerank_score": 1.8968
+        },
+        {
+          "rank": 9,
+          "source_name": "17_hang_quoc_te_cross_border.pdf",
+          "doc_id": "batch_a9ef1c07a12cccb30ff06490677af6fe",
+          "chunk_index": 5,
+          "chunk_id": "0f2c5f94-04bf-40ee-b8e4-50d0a36d8205",
+          "score": 0.0251,
+          "rerank_score": 1.7964
+        },
+        {
+          "rank": 10,
+          "source_name": "11_noi_that_hang_cong_kenh.pdf",
+          "doc_id": "batch_a9379d6c567e6bf83dd219859ea9ea7b",
+          "chunk_index": 7,
+          "chunk_id": "2c4cf9e5-3582-4583-ba08-8a62fd1820b0",
+          "score": 0.0232,
+          "rerank_score": 1.7476
+        }
+      ],
+      "chunk_first_hit_rank": 1,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 1.0,
+      "missed_expected_chunks": [],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q20",
+      "category": "Matrix Table Lookup",
+      "question": "Tôi mua vé máy bay hạng Saver (tiết kiệm) của TravelViet nhưng muốn hủy vé trước 5 ngày khởi hành. Tôi nhận lại được gì?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "05_ve_may_bay.pdf",
+          "doc_id": "batch_6d296ee5260d36c19d636c13c435666e",
+          "chunk_index": 1,
+          "chunk_id": "3313218d-6711-461a-a216-225d818f5a80",
+          "score": 0.0653,
+          "rerank_score": -1.5204
+        },
+        {
+          "rank": 2,
+          "source_name": "05_ve_may_bay.pdf",
+          "doc_id": "batch_6d296ee5260d36c19d636c13c435666e",
+          "chunk_index": 2,
+          "chunk_id": "27d51304-2247-4c66-b541-ceb1392daaef",
+          "score": 0.057,
+          "rerank_score": -1.5385
+        },
+        {
+          "rank": 3,
+          "source_name": "05_ve_may_bay.pdf",
+          "doc_id": "batch_6d296ee5260d36c19d636c13c435666e",
+          "chunk_index": 5,
+          "chunk_id": "337ef2c6-00b6-4385-98d7-dff5539f9ea3",
+          "score": 0.0628,
+          "rerank_score": -1.7384
+        },
+        {
+          "rank": 4,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 5,
+          "chunk_id": "af8e8153-afe2-4f6c-8f34-b3a5ba9517e9",
+          "score": 0.0618,
+          "rerank_score": -3.0274
+        },
+        {
+          "rank": 5,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 9,
+          "chunk_id": "0ee3eba2-c71d-4106-8bf0-519b4cb5906b",
+          "score": 0.0552,
+          "rerank_score": -3.3118
+        },
+        {
+          "rank": 6,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 7,
+          "chunk_id": "e468c299-9313-427a-a000-bf0dbaf24aaa",
+          "score": 0.0575,
+          "rerank_score": -3.627
+        },
+        {
+          "rank": 7,
+          "source_name": "05_ve_may_bay.pdf",
+          "doc_id": "batch_6d296ee5260d36c19d636c13c435666e",
+          "chunk_index": 3,
+          "chunk_id": "8c479aab-a528-44dd-8c0b-d82d919f43f8",
+          "score": 0.0616,
+          "rerank_score": -4.2448
+        },
+        {
+          "rank": 8,
+          "source_name": "18_hang_dat_truoc_va_custom.pdf",
+          "doc_id": "batch_3bcc701e3c1885c40e0d9d85ea4362ae",
+          "chunk_index": 9,
+          "chunk_id": "0a83fe6d-82ec-4465-a2e4-ba0461cf42ad",
+          "score": 0.0314,
+          "rerank_score": -4.4518
+        },
+        {
+          "rank": 9,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 3,
+          "chunk_id": "8fc5adc8-dac6-4a26-b1b4-1f558a96bf84",
+          "score": 0.06,
+          "rerank_score": -4.785
+        },
+        {
+          "rank": 10,
+          "source_name": "05_ve_may_bay.pdf",
+          "doc_id": "batch_6d296ee5260d36c19d636c13c435666e",
+          "chunk_index": 0,
+          "chunk_id": "0123ce7a-ed5e-4fd8-8e3f-9d2da1ca4762",
+          "score": 0.0629,
+          "rerank_score": -4.9538
+        }
+      ],
+      "chunk_first_hit_rank": 1,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 1.0,
+      "missed_expected_chunks": [],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q28",
+      "category": "Cross-category Exclusions",
+      "question": "Liệt kê các trường hợp ngoại lệ bị từ chối hoàn tiền hoàn toàn (hoàn 0%) đối với: Hàng hóa E-commerce, Thiết bị điện tử, và Vé máy bay?",
+      "status_worthy": [
+        "GraphRag",
+        "MultiDoc"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 6,
+          "chunk_id": "63670c8b-146e-4f94-a5d0-b25a82299299",
+          "score": 0.0656,
+          "rerank_score": 0.7176
+        },
+        {
+          "rank": 2,
+          "source_name": "17_hang_quoc_te_cross_border.pdf",
+          "doc_id": "batch_a9ef1c07a12cccb30ff06490677af6fe",
+          "chunk_index": 6,
+          "chunk_id": "a4538acc-7e21-4153-9978-6f77b66703bf",
+          "score": 0.0582,
+          "rerank_score": -1.0394
+        },
+        {
+          "rank": 3,
+          "source_name": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+          "doc_id": "batch_0f49a654170ed54bd0d4e9d7dd574369",
+          "chunk_index": 5,
+          "chunk_id": "1aa98e3c-6c88-4d7b-a3c1-63b42c213123",
+          "score": 0.0517,
+          "rerank_score": -1.2402
+        },
+        {
+          "rank": 4,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 6,
+          "chunk_id": "b8753589-48b3-4b86-a2eb-30fc3769ede7",
+          "score": 0.0508,
+          "rerank_score": -1.5766
+        },
+        {
+          "rank": 5,
+          "source_name": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+          "doc_id": "batch_ffe0050c40a21c5382cf5a8a11c9779d",
+          "chunk_index": 6,
+          "chunk_id": "154bac5a-dcbb-4911-a8f2-d666a3f0e0bf",
+          "score": 0.0483,
+          "rerank_score": -1.9667
+        },
+        {
+          "rank": 6,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 8,
+          "chunk_id": "366528b7-cbe6-4e81-8fc4-d1922edd2505",
+          "score": 0.0483,
+          "rerank_score": -2.0435
+        },
+        {
+          "rank": 7,
+          "source_name": "02_do_dien_tu_cong_nghe.pdf",
+          "doc_id": "batch_bb30419d285449343a6d2e9df2465229",
+          "chunk_index": 4,
+          "chunk_id": "45d2c2a4-a749-4d12-9d2d-ce529033effa",
+          "score": 0.0535,
+          "rerank_score": -2.0523
+        },
+        {
+          "rank": 8,
+          "source_name": "05_ve_may_bay.pdf",
+          "doc_id": "batch_6d296ee5260d36c19d636c13c435666e",
+          "chunk_index": 3,
+          "chunk_id": "8c479aab-a528-44dd-8c0b-d82d919f43f8",
+          "score": 0.058,
+          "rerank_score": -2.0717
+        },
+        {
+          "rank": 9,
+          "source_name": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+          "doc_id": "batch_0f49a654170ed54bd0d4e9d7dd574369",
+          "chunk_index": 1,
+          "chunk_id": "52a764fd-1d41-4e52-b6f1-9ddf662fc5f1",
+          "score": 0.0331,
+          "rerank_score": -2.2503
+        },
+        {
+          "rank": 10,
+          "source_name": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+          "doc_id": "batch_0f49a654170ed54bd0d4e9d7dd574369",
+          "chunk_index": 6,
+          "chunk_id": "3fa05ea0-590e-41f2-852d-76db56850f7c",
+          "score": 0.0525,
+          "rerank_score": -2.3996
+        }
+      ],
+      "chunk_first_hit_rank": 3,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 0.5,
+      "missed_expected_chunks": [
+        "05_ve_may_bay.pdf#1",
+        "05_ve_may_bay.pdf#2"
+      ],
+      "doc_first_hit_rank": 3,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q30",
+      "category": "Edge Case & Automated Approval",
+      "question": "Theo chính sách hoàn trả hàng hoá thương mại điện tử, thuê bao SaaS và giao đồ ăn, những trường hợp nào được hệ thống xử lý duyệt hoàn tiền tự động mà không cần qua nhân viên duyệt thủ công?",
+      "status_worthy": [
+        "MultiDoc"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 2,
+          "chunk_id": "6142de08-d0bf-44a3-8865-0cdd05c0e7cd",
+          "score": 0.0373,
+          "rerank_score": 2.9639
+        },
+        {
+          "rank": 2,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 5,
+          "chunk_id": "f13e7fb9-89d7-4637-80d2-6b85c3954f27",
+          "score": 0.0529,
+          "rerank_score": 0.9393
+        },
+        {
+          "rank": 3,
+          "source_name": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+          "doc_id": "batch_0f49a654170ed54bd0d4e9d7dd574369",
+          "chunk_index": 6,
+          "chunk_id": "3fa05ea0-590e-41f2-852d-76db56850f7c",
+          "score": 0.0598,
+          "rerank_score": 0.8833
+        },
+        {
+          "rank": 4,
+          "source_name": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+          "doc_id": "batch_0f49a654170ed54bd0d4e9d7dd574369",
+          "chunk_index": 1,
+          "chunk_id": "52a764fd-1d41-4e52-b6f1-9ddf662fc5f1",
+          "score": 0.0548,
+          "rerank_score": 0.5521
+        },
+        {
+          "rank": 5,
+          "source_name": "09_giao_do_an.pdf",
+          "doc_id": "batch_bed76977232dc2b6a6f8a0d0e2f918b8",
+          "chunk_index": 4,
+          "chunk_id": "e4c1ac96-46e0-4ed1-9cb9-9db8e5996a7c",
+          "score": 0.0622,
+          "rerank_score": 0.4057
+        },
+        {
+          "rank": 6,
+          "source_name": "09_giao_do_an.pdf",
+          "doc_id": "batch_bed76977232dc2b6a6f8a0d0e2f918b8",
+          "chunk_index": 5,
+          "chunk_id": "086da487-43cb-4a06-95bc-d5ed49217805",
+          "score": 0.0643,
+          "rerank_score": 0.0534
+        },
+        {
+          "rank": 7,
+          "source_name": "07_thue_bao_saas.pdf",
+          "doc_id": "batch_c054c12ddfecd426b24d3806e1138f2d",
+          "chunk_index": 5,
+          "chunk_id": "2cdf4387-3d58-4111-ab61-b66098da9e2e",
+          "score": 0.0584,
+          "rerank_score": -0.2645
+        },
+        {
+          "rank": 8,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 9,
+          "chunk_id": "067c1e94-2765-49d6-af85-d2ef6e89cc72",
+          "score": 0.055,
+          "rerank_score": -0.3983
+        },
+        {
+          "rank": 9,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 7,
+          "chunk_id": "2e37b3f0-5947-4106-8ebc-cacae07bc4d9",
+          "score": 0.0351,
+          "rerank_score": -0.4494
+        },
+        {
+          "rank": 10,
+          "source_name": "12_me_va_be_sua_ta.pdf",
+          "doc_id": "batch_c17579d61ade3e3c879884f73bb9546f",
+          "chunk_index": 8,
+          "chunk_id": "a165e4d5-9fa9-48c8-b7a1-24a563cca6ed",
+          "score": 0.0486,
+          "rerank_score": -0.7583
+        }
+      ],
+      "chunk_first_hit_rank": 3,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 0.6,
+      "missed_expected_chunks": [
+        "07_thue_bao_saas.pdf#3",
+        "09_giao_do_an.pdf#3"
+      ],
+      "doc_first_hit_rank": 3,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q34",
+      "category": "Condition & Threshold Logic",
+      "question": "Đơn sữa 1.380.000 VND được giao khi hạn dùng còn 2 tháng. Nếu ảnh nhãn và số lô hợp lệ thì hoàn thế nào?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "12_me_va_be_sua_ta.pdf",
+          "doc_id": "batch_c17579d61ade3e3c879884f73bb9546f",
+          "chunk_index": 8,
+          "chunk_id": "a165e4d5-9fa9-48c8-b7a1-24a563cca6ed",
+          "score": 0.0328,
+          "rerank_score": 6.2825
+        },
+        {
+          "rank": 2,
+          "source_name": "12_me_va_be_sua_ta.pdf",
+          "doc_id": "batch_c17579d61ade3e3c879884f73bb9546f",
+          "chunk_index": 3,
+          "chunk_id": "3a8777e2-c565-4c8b-9b24-f2db193b4cd6",
+          "score": 0.032,
+          "rerank_score": -0.0852
+        },
+        {
+          "rank": 3,
+          "source_name": "12_me_va_be_sua_ta.pdf",
+          "doc_id": "batch_c17579d61ade3e3c879884f73bb9546f",
+          "chunk_index": 4,
+          "chunk_id": "bc185f9c-ca5b-4954-b7e9-82cab4020f96",
+          "score": 0.032,
+          "rerank_score": -0.3528
+        },
+        {
+          "rank": 4,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 4,
+          "chunk_id": "ea50b881-d157-41ab-bb0e-cde5ddbd2f30",
+          "score": 0.0202,
+          "rerank_score": -1.0685
+        },
+        {
+          "rank": 5,
+          "source_name": "12_me_va_be_sua_ta.pdf",
+          "doc_id": "batch_c17579d61ade3e3c879884f73bb9546f",
+          "chunk_index": 7,
+          "chunk_id": "20395fa5-49c5-47f3-8371-a9a45d9cd28c",
+          "score": 0.0295,
+          "rerank_score": -2.7421
+        },
+        {
+          "rank": 6,
+          "source_name": "09_giao_do_an.pdf",
+          "doc_id": "batch_bed76977232dc2b6a6f8a0d0e2f918b8",
+          "chunk_index": 3,
+          "chunk_id": "e1136bc8-46f5-4bb0-a488-1888b7e578b2",
+          "score": 0.0255,
+          "rerank_score": -2.7975
+        },
+        {
+          "rank": 7,
+          "source_name": "14_sach_van_phong_pham_suu_tam.pdf",
+          "doc_id": "batch_d5c22a4392b110921453ac4575e115d2",
+          "chunk_index": 9,
+          "chunk_id": "45cb225f-aee0-4b48-a87f-900c06fa62a1",
+          "score": 0.022,
+          "rerank_score": -3.2346
+        },
+        {
+          "rank": 8,
+          "source_name": "18_hang_dat_truoc_va_custom.pdf",
+          "doc_id": "batch_3bcc701e3c1885c40e0d9d85ea4362ae",
+          "chunk_index": 9,
+          "chunk_id": "0a83fe6d-82ec-4465-a2e4-ba0461cf42ad",
+          "score": 0.0186,
+          "rerank_score": -3.3515
+        },
+        {
+          "rank": 9,
+          "source_name": "04_thuc_pham_tuoi_song.pdf",
+          "doc_id": "batch_91e1c6784c905672931838d099810c94",
+          "chunk_index": 3,
+          "chunk_id": "09f14eb4-3a61-4823-ac5b-3e7308525b72",
+          "score": 0.0261,
+          "rerank_score": -3.7691
+        },
+        {
+          "rank": 10,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 5,
+          "chunk_id": "b3e4b1db-838f-4005-b8be-1f0c11e35743",
+          "score": 0.0248,
+          "rerank_score": -3.8642
+        }
+      ],
+      "chunk_first_hit_rank": 2,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 0.5,
+      "missed_expected_chunks": [
+        "12_me_va_be_sua_ta.pdf#5"
+      ],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q35",
+      "category": "Evidence & Approval Workflow",
+      "question": "Serum gây kích ứng sau khi mở nắp; tôi có 10 ngày để gửi yêu cầu và giấy khám phải đáp ứng mốc nào?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 2,
+          "chunk_id": "99b9ba43-b115-464d-b549-8a57154c76f1",
+          "score": 0.0328,
+          "rerank_score": 0.4688
+        },
+        {
+          "rank": 2,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 4,
+          "chunk_id": "efcf8c31-da81-4867-bd33-4bf8f9ddffaf",
+          "score": 0.032,
+          "rerank_score": -2.7305
+        },
+        {
+          "rank": 3,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 7,
+          "chunk_id": "de8128e1-a4ba-4b7e-90d6-4500f82a5010",
+          "score": 0.0296,
+          "rerank_score": -2.7458
+        },
+        {
+          "rank": 4,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 3,
+          "chunk_id": "20863c81-69b9-4d7c-b8ec-9e6be77fed48",
+          "score": 0.03,
+          "rerank_score": -3.4055
+        },
+        {
+          "rank": 5,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 9,
+          "chunk_id": "c311fbd2-c751-43ad-904c-f4999fe01219",
+          "score": 0.028,
+          "rerank_score": -4.2989
+        },
+        {
+          "rank": 6,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 8,
+          "chunk_id": "17fa47d0-476c-4171-88b0-b11364de3337",
+          "score": 0.0263,
+          "rerank_score": -4.3362
+        },
+        {
+          "rank": 7,
+          "source_name": "12_me_va_be_sua_ta.pdf",
+          "doc_id": "batch_c17579d61ade3e3c879884f73bb9546f",
+          "chunk_index": 7,
+          "chunk_id": "20395fa5-49c5-47f3-8371-a9a45d9cd28c",
+          "score": 0.0227,
+          "rerank_score": -5.3661
+        },
+        {
+          "rank": 8,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 6,
+          "chunk_id": "fab2e0b4-a2d2-49be-873a-5fb2d49d8be2",
+          "score": 0.0276,
+          "rerank_score": -5.5369
+        },
+        {
+          "rank": 9,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 5,
+          "chunk_id": "325a0762-7a17-4c0a-aead-e1a7819f952a",
+          "score": 0.0276,
+          "rerank_score": -5.5513
+        },
+        {
+          "rank": 10,
+          "source_name": "12_me_va_be_sua_ta.pdf",
+          "doc_id": "batch_c17579d61ade3e3c879884f73bb9546f",
+          "chunk_index": 2,
+          "chunk_id": "7c012a6a-1d2c-40e1-a58c-12d520ea70de",
+          "score": 0.0308,
+          "rerank_score": -5.8968
+        }
+      ],
+      "chunk_first_hit_rank": 1,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 1.0,
+      "missed_expected_chunks": [],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q50",
+      "category": "Edge Case & Exception",
+      "question": "Tôi trả túi xa xỉ vì đổi ý vào ngày thứ 5, dù chưa dùng. Có được hoàn một phần không?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+          "doc_id": "batch_ffe0050c40a21c5382cf5a8a11c9779d",
+          "chunk_index": 9,
+          "chunk_id": "ca57ec91-1e6f-4210-98e7-c7db75105b71",
+          "score": 0.0289,
+          "rerank_score": 2.687
+        },
+        {
+          "rank": 2,
+          "source_name": "11_noi_that_hang_cong_kenh.pdf",
+          "doc_id": "batch_a9379d6c567e6bf83dd219859ea9ea7b",
+          "chunk_index": 8,
+          "chunk_id": "8901c4d4-a347-4453-ae42-285ba2a14aff",
+          "score": 0.0224,
+          "rerank_score": -1.2244
+        },
+        {
+          "rank": 3,
+          "source_name": "17_hang_quoc_te_cross_border.pdf",
+          "doc_id": "batch_a9ef1c07a12cccb30ff06490677af6fe",
+          "chunk_index": 9,
+          "chunk_id": "473f7380-5e5b-46c0-b926-0e5324ca4fe0",
+          "score": 0.0208,
+          "rerank_score": -1.7258
+        },
+        {
+          "rank": 4,
+          "source_name": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+          "doc_id": "batch_ffe0050c40a21c5382cf5a8a11c9779d",
+          "chunk_index": 3,
+          "chunk_id": "c0c71975-e119-48f2-98ef-79e7367e5c33",
+          "score": 0.0313,
+          "rerank_score": -1.7946
+        },
+        {
+          "rank": 5,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 9,
+          "chunk_id": "c311fbd2-c751-43ad-904c-f4999fe01219",
+          "score": 0.021,
+          "rerank_score": -1.8115
+        },
+        {
+          "rank": 6,
+          "source_name": "11_noi_that_hang_cong_kenh.pdf",
+          "doc_id": "batch_a9379d6c567e6bf83dd219859ea9ea7b",
+          "chunk_index": 7,
+          "chunk_id": "2c4cf9e5-3582-4583-ba08-8a62fd1820b0",
+          "score": 0.0221,
+          "rerank_score": -1.9796
+        },
+        {
+          "rank": 7,
+          "source_name": "17_hang_quoc_te_cross_border.pdf",
+          "doc_id": "batch_a9ef1c07a12cccb30ff06490677af6fe",
+          "chunk_index": 3,
+          "chunk_id": "df0f7733-d8eb-44e4-8c2c-534c37d7d9a1",
+          "score": 0.0273,
+          "rerank_score": -2.0717
+        },
+        {
+          "rank": 8,
+          "source_name": "14_sach_van_phong_pham_suu_tam.pdf",
+          "doc_id": "batch_d5c22a4392b110921453ac4575e115d2",
+          "chunk_index": 9,
+          "chunk_id": "45cb225f-aee0-4b48-a87f-900c06fa62a1",
+          "score": 0.022,
+          "rerank_score": -2.2489
+        },
+        {
+          "rank": 9,
+          "source_name": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+          "doc_id": "batch_ffe0050c40a21c5382cf5a8a11c9779d",
+          "chunk_index": 7,
+          "chunk_id": "a5a2eb46-1f3e-4678-9a3a-1cac2cef2f6b",
+          "score": 0.0261,
+          "rerank_score": -2.2531
+        },
+        {
+          "rank": 10,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 4,
+          "chunk_id": "7e8ee559-028e-4cf6-80c8-02adaf3f282d",
+          "score": 0.0185,
+          "rerank_score": -2.3263
+        }
+      ],
+      "chunk_first_hit_rank": 4,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 0.3333,
+      "missed_expected_chunks": [
+        "20_hang_xa_xi_trang_suc_dong_ho.pdf#5",
+        "20_hang_xa_xi_trang_suc_dong_ho.pdf#6"
+      ],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q52",
+      "category": "Versioned Policy Logic",
+      "question": "Với hàng hóa lỗi giá 2.500.000 VND, tại sao cùng loại hồ sơ có thể cần video nhưng cách duyệt khác giữa v1 và v2?",
+      "status_worthy": [
+        "MultiDoc"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 9,
+          "chunk_id": "067c1e94-2765-49d6-af85-d2ef6e89cc72",
+          "score": 0.0638,
+          "rerank_score": -0.3558
+        },
+        {
+          "rank": 2,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 4,
+          "chunk_id": "ea50b881-d157-41ab-bb0e-cde5ddbd2f30",
+          "score": 0.0588,
+          "rerank_score": -2.0998
+        },
+        {
+          "rank": 3,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 7,
+          "chunk_id": "2e37b3f0-5947-4106-8ebc-cacae07bc4d9",
+          "score": 0.049,
+          "rerank_score": -2.2749
+        },
+        {
+          "rank": 4,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 10,
+          "chunk_id": "7e9f6c75-4ec0-484d-bad8-5b8bffb654e3",
+          "score": 0.0589,
+          "rerank_score": -2.5956
+        },
+        {
+          "rank": 5,
+          "source_name": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+          "doc_id": "batch_0f49a654170ed54bd0d4e9d7dd574369",
+          "chunk_index": 4,
+          "chunk_id": "c86e0ba1-ec3b-4223-ad37-02ceb59c9692",
+          "score": 0.0561,
+          "rerank_score": -2.6467
+        },
+        {
+          "rank": 6,
+          "source_name": "11_noi_that_hang_cong_kenh.pdf",
+          "doc_id": "batch_a9379d6c567e6bf83dd219859ea9ea7b",
+          "chunk_index": 8,
+          "chunk_id": "8901c4d4-a347-4453-ae42-285ba2a14aff",
+          "score": 0.0539,
+          "rerank_score": -2.9776
+        },
+        {
+          "rank": 7,
+          "source_name": "15_thiet_bi_y_te_va_tpcn.pdf",
+          "doc_id": "batch_8a9a2f85bd0a5cc7b773f61e11e61daf",
+          "chunk_index": 5,
+          "chunk_id": "2ccb19fd-906a-4690-ae45-a2c34bee7ed0",
+          "score": 0.0574,
+          "rerank_score": -3.4235
+        },
+        {
+          "rank": 8,
+          "source_name": "17_hang_quoc_te_cross_border.pdf",
+          "doc_id": "batch_a9ef1c07a12cccb30ff06490677af6fe",
+          "chunk_index": 4,
+          "chunk_id": "e055df73-a74a-4a2b-b44c-ddda6334238b",
+          "score": 0.0425,
+          "rerank_score": -3.7895
+        },
+        {
+          "rank": 9,
+          "source_name": "15_thiet_bi_y_te_va_tpcn.pdf",
+          "doc_id": "batch_8a9a2f85bd0a5cc7b773f61e11e61daf",
+          "chunk_index": 4,
+          "chunk_id": "5aad61f6-03d0-4c3c-a4a5-afa556296afa",
+          "score": 0.0605,
+          "rerank_score": -3.8549
+        },
+        {
+          "rank": 10,
+          "source_name": "14_sach_van_phong_pham_suu_tam.pdf",
+          "doc_id": "batch_d5c22a4392b110921453ac4575e115d2",
+          "chunk_index": 7,
+          "chunk_id": "c8e7246a-20e5-470b-8ae0-5e11deb93e8f",
+          "score": 0.0265,
+          "rerank_score": -4.5592
+        }
+      ],
+      "chunk_first_hit_rank": null,
+      "chunk_hit_at_max_k": false,
+      "chunk_recall_at_max_k": 0.0,
+      "missed_expected_chunks": [
+        "27_shopviet_hang_hoa_v1.pdf#4",
+        "27_shopviet_hang_hoa_v1.pdf#5",
+        "28_shopviet_hang_hoa_v2.pdf#4",
+        "28_shopviet_hang_hoa_v2.pdf#5"
+      ],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 0.5
+    },
+    {
+      "question_id": "Q54",
+      "category": "Versioned Policy Logic",
+      "question": "Nếu shipper đã lỡ hẹn lấy hàng, số lần lấy lại tối đa trong chính sách phí trả hàng hiện hành là bao nhiêu và v1 cho phép mấy lần?",
+      "status_worthy": [
+        "GraphRag",
+        "MultiDoc"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+          "doc_id": "batch_5344dcf7e1f472c89c18a0b0f33e7735",
+          "chunk_index": 9,
+          "chunk_id": "bea6b7d9-9b8d-4962-9d7e-72c7f59f2743",
+          "score": 0.0315,
+          "rerank_score": 1.5309
+        },
+        {
+          "rank": 2,
+          "source_name": "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+          "doc_id": "batch_5344dcf7e1f472c89c18a0b0f33e7735",
+          "chunk_index": 2,
+          "chunk_id": "2fd5918a-824b-4a10-b242-e2419cedfbdd",
+          "score": 0.0325,
+          "rerank_score": 1.0228
+        },
+        {
+          "rank": 3,
+          "source_name": "39_chinh_sach_giao_hang_va_dong_kiem.pdf",
+          "doc_id": "batch_7904b9bd98359baf412c8b7fdf6db078",
+          "chunk_index": 6,
+          "chunk_id": "38b4abab-c8d8-4745-8c13-746f061743a3",
+          "score": 0.0303,
+          "rerank_score": -0.2269
+        },
+        {
+          "rank": 4,
+          "source_name": "39_chinh_sach_giao_hang_va_dong_kiem.pdf",
+          "doc_id": "batch_7904b9bd98359baf412c8b7fdf6db078",
+          "chunk_index": 3,
+          "chunk_id": "66858165-e4d2-4110-8f9c-951b89213bc4",
+          "score": 0.0323,
+          "rerank_score": -1.0092
+        },
+        {
+          "rank": 5,
+          "source_name": "39_chinh_sach_giao_hang_va_dong_kiem.pdf",
+          "doc_id": "batch_7904b9bd98359baf412c8b7fdf6db078",
+          "chunk_index": 7,
+          "chunk_id": "2165146c-dc9c-4d3b-8d8b-5b59bf5adb09",
+          "score": 0.0313,
+          "rerank_score": -1.4266
+        },
+        {
+          "rank": 6,
+          "source_name": "04_thuc_pham_tuoi_song.pdf",
+          "doc_id": "batch_91e1c6784c905672931838d099810c94",
+          "chunk_index": 4,
+          "chunk_id": "9a3fbc9e-ded4-4d1d-b81d-c34ced5a5b49",
+          "score": 0.0244,
+          "rerank_score": -1.8324
+        },
+        {
+          "rank": 7,
+          "source_name": "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+          "doc_id": "batch_5344dcf7e1f472c89c18a0b0f33e7735",
+          "chunk_index": 4,
+          "chunk_id": "c0cb38f2-60d5-4aa3-b0a4-e4d6ffeaa8a7",
+          "score": 0.0296,
+          "rerank_score": -3.177
+        },
+        {
+          "rank": 8,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 5,
+          "chunk_id": "f13e7fb9-89d7-4637-80d2-6b85c3954f27",
+          "score": 0.0232,
+          "rerank_score": -3.3506
+        },
+        {
+          "rank": 9,
+          "source_name": "17_hang_quoc_te_cross_border.pdf",
+          "doc_id": "batch_a9ef1c07a12cccb30ff06490677af6fe",
+          "chunk_index": 9,
+          "chunk_id": "473f7380-5e5b-46c0-b926-0e5324ca4fe0",
+          "score": 0.0233,
+          "rerank_score": -3.6063
+        },
+        {
+          "rank": 10,
+          "source_name": "12_me_va_be_sua_ta.pdf",
+          "doc_id": "batch_c17579d61ade3e3c879884f73bb9546f",
+          "chunk_index": 5,
+          "chunk_id": "77f71a0c-5c33-47f4-8b8b-2edc3d026bc8",
+          "score": 0.0241,
+          "rerank_score": -3.6207
+        }
+      ],
+      "chunk_first_hit_rank": 1,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 0.5,
+      "missed_expected_chunks": [
+        "29_shopviet_phi_van_chuyen_hoan_tra_v1.pdf#2",
+        "29_shopviet_phi_van_chuyen_hoan_tra_v1.pdf#8"
+      ],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 0.5
+    },
+    {
+      "question_id": "Q61",
+      "category": "Cross-Cutting Policy",
+      "question": "Thẻ thanh toán ban đầu đã đóng, còn voucher đã dùng hết hạn. Tiền và ưu đãi được xử lý ra sao?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 5,
+          "chunk_id": "b3e4b1db-838f-4005-b8be-1f0c11e35743",
+          "score": 0.0328,
+          "rerank_score": -0.6048
+        },
+        {
+          "rank": 2,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 7,
+          "chunk_id": "e468c299-9313-427a-a000-bf0dbaf24aaa",
+          "score": 0.0282,
+          "rerank_score": -2.2572
+        },
+        {
+          "rank": 3,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 7,
+          "chunk_id": "406d7b1e-248c-4165-bce0-62c09c2f4daa",
+          "score": 0.0317,
+          "rerank_score": -2.7542
+        },
+        {
+          "rank": 4,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 8,
+          "chunk_id": "e9d2fba5-eb48-42c9-aa2f-8dd42a1b4687",
+          "score": 0.029,
+          "rerank_score": -2.9317
+        },
+        {
+          "rank": 5,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 2,
+          "chunk_id": "795e5bc5-f26e-419c-9224-f83f59988f67",
+          "score": 0.0318,
+          "rerank_score": -3.1004
+        },
+        {
+          "rank": 6,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 6,
+          "chunk_id": "63670c8b-146e-4f94-a5d0-b25a82299299",
+          "score": 0.0318,
+          "rerank_score": -3.1454
+        },
+        {
+          "rank": 7,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 3,
+          "chunk_id": "ed466865-5593-497a-9bbb-b4795b15a9d5",
+          "score": 0.0252,
+          "rerank_score": -3.1978
+        },
+        {
+          "rank": 8,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 5,
+          "chunk_id": "af8e8153-afe2-4f6c-8f34-b3a5ba9517e9",
+          "score": 0.0236,
+          "rerank_score": -3.5886
+        },
+        {
+          "rank": 9,
+          "source_name": "38_quy_dinh_su_dung_voucher_va_xu.pdf",
+          "doc_id": "batch_eefdb762e98ac6ce3f4f9d0103d1006d",
+          "chunk_index": 5,
+          "chunk_id": "6e1ba63c-7f44-40ef-b3c3-4aa77a39251f",
+          "score": 0.029,
+          "rerank_score": -3.6752
+        },
+        {
+          "rank": 10,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 4,
+          "chunk_id": "7e8ee559-028e-4cf6-80c8-02adaf3f282d",
+          "score": 0.0296,
+          "rerank_score": -3.8084
+        }
+      ],
+      "chunk_first_hit_rank": 1,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 0.5,
+      "missed_expected_chunks": [
+        "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf#6"
+      ],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q64",
+      "category": "Edge Case & Exception",
+      "question": "Người mua bị xác định đã gửi chứng cứ giả ba lần trong 12 tháng. Có thể bị hạn chế gì?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+          "doc_id": "batch_729bebfbf88bfbfb3607a46d729b9eac",
+          "chunk_index": 5,
+          "chunk_id": "dbe0051b-1fa9-4404-8d3a-478313565df7",
+          "score": 0.0328,
+          "rerank_score": 5.2009
+        },
+        {
+          "rank": 2,
+          "source_name": "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf",
+          "doc_id": "batch_dfbe8c24b644eca38b9b39993fc0cc0e",
+          "chunk_index": 6,
+          "chunk_id": "b9ffd829-4e6b-4411-8d00-9494e72c7a42",
+          "score": 0.0318,
+          "rerank_score": -0.8559
+        },
+        {
+          "rank": 3,
+          "source_name": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+          "doc_id": "batch_729bebfbf88bfbfb3607a46d729b9eac",
+          "chunk_index": 6,
+          "chunk_id": "1c614564-5c92-48da-ba87-8dcd28b13390",
+          "score": 0.0296,
+          "rerank_score": -2.9263
+        },
+        {
+          "rank": 4,
+          "source_name": "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf",
+          "doc_id": "batch_dfbe8c24b644eca38b9b39993fc0cc0e",
+          "chunk_index": 2,
+          "chunk_id": "f84a117b-39c2-42d8-b3b5-0be5ea254ca4",
+          "score": 0.0289,
+          "rerank_score": -3.2491
+        },
+        {
+          "rank": 5,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 5,
+          "chunk_id": "12eb1cd5-f74e-4d83-a95e-37cc1e2986c2",
+          "score": 0.026,
+          "rerank_score": -3.7881
+        },
+        {
+          "rank": 6,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 4,
+          "chunk_id": "ea50b881-d157-41ab-bb0e-cde5ddbd2f30",
+          "score": 0.0258,
+          "rerank_score": -4.1559
+        },
+        {
+          "rank": 7,
+          "source_name": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+          "doc_id": "batch_ffe0050c40a21c5382cf5a8a11c9779d",
+          "chunk_index": 8,
+          "chunk_id": "abb9eedb-d200-452a-a903-b2cf98240341",
+          "score": 0.0267,
+          "rerank_score": -4.7528
+        },
+        {
+          "rank": 8,
+          "source_name": "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf",
+          "doc_id": "batch_dfbe8c24b644eca38b9b39993fc0cc0e",
+          "chunk_index": 3,
+          "chunk_id": "4bd4443a-f476-4197-8060-7b03ce912569",
+          "score": 0.0315,
+          "rerank_score": -5.1
+        },
+        {
+          "rank": 9,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 3,
+          "chunk_id": "3eb41606-4848-4fca-97f1-30410c49cbae",
+          "score": 0.0211,
+          "rerank_score": -5.4728
+        },
+        {
+          "rank": 10,
+          "source_name": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+          "doc_id": "batch_729bebfbf88bfbfb3607a46d729b9eac",
+          "chunk_index": 3,
+          "chunk_id": "b41f6d8f-b749-4138-913f-e3b24855e452",
+          "score": 0.0262,
+          "rerank_score": -5.6152
+        }
+      ],
+      "chunk_first_hit_rank": 1,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 1.0,
+      "missed_expected_chunks": [],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q65",
+      "category": "Evidence & Approval Workflow",
+      "question": "Với hàng thông thường trên 2 triệu đồng, ảnh chụp màn hình lỗi có thay thế được video mở hàng và ảnh thật không?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 4,
+          "chunk_id": "ea50b881-d157-41ab-bb0e-cde5ddbd2f30",
+          "score": 0.0643,
+          "rerank_score": 1.8488
+        },
+        {
+          "rank": 2,
+          "source_name": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+          "doc_id": "batch_0f49a654170ed54bd0d4e9d7dd574369",
+          "chunk_index": 4,
+          "chunk_id": "c86e0ba1-ec3b-4223-ad37-02ceb59c9692",
+          "score": 0.0648,
+          "rerank_score": -0.0693
+        },
+        {
+          "rank": 3,
+          "source_name": "11_noi_that_hang_cong_kenh.pdf",
+          "doc_id": "batch_a9379d6c567e6bf83dd219859ea9ea7b",
+          "chunk_index": 4,
+          "chunk_id": "010f29e7-ef2d-4ba3-bee1-95129121fcc2",
+          "score": 0.0595,
+          "rerank_score": -1.5224
+        },
+        {
+          "rank": 4,
+          "source_name": "15_thiet_bi_y_te_va_tpcn.pdf",
+          "doc_id": "batch_8a9a2f85bd0a5cc7b773f61e11e61daf",
+          "chunk_index": 4,
+          "chunk_id": "5aad61f6-03d0-4c3c-a4a5-afa556296afa",
+          "score": 0.0618,
+          "rerank_score": -1.556
+        },
+        {
+          "rank": 5,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 4,
+          "chunk_id": "09f833e5-fbb8-4d6f-a688-d1aae9b9f264",
+          "score": 0.064,
+          "rerank_score": -1.9625
+        },
+        {
+          "rank": 6,
+          "source_name": "17_hang_quoc_te_cross_border.pdf",
+          "doc_id": "batch_a9ef1c07a12cccb30ff06490677af6fe",
+          "chunk_index": 4,
+          "chunk_id": "e055df73-a74a-4a2b-b44c-ddda6334238b",
+          "score": 0.0579,
+          "rerank_score": -2.2801
+        },
+        {
+          "rank": 7,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 10,
+          "chunk_id": "7e9f6c75-4ec0-484d-bad8-5b8bffb654e3",
+          "score": 0.0579,
+          "rerank_score": -2.4744
+        },
+        {
+          "rank": 8,
+          "source_name": "14_sach_van_phong_pham_suu_tam.pdf",
+          "doc_id": "batch_d5c22a4392b110921453ac4575e115d2",
+          "chunk_index": 4,
+          "chunk_id": "05051ee5-0f2f-4b4a-b29f-c09bcc1c11cd",
+          "score": 0.0603,
+          "rerank_score": -2.975
+        },
+        {
+          "rank": 9,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 7,
+          "chunk_id": "2e37b3f0-5947-4106-8ebc-cacae07bc4d9",
+          "score": 0.0507,
+          "rerank_score": -3.1362
+        },
+        {
+          "rank": 10,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 9,
+          "chunk_id": "067c1e94-2765-49d6-af85-d2ef6e89cc72",
+          "score": 0.0578,
+          "rerank_score": -3.8938
+        }
+      ],
+      "chunk_first_hit_rank": null,
+      "chunk_hit_at_max_k": false,
+      "chunk_recall_at_max_k": 0.0,
+      "missed_expected_chunks": [
+        "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf#2",
+        "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf#3"
+      ],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q69",
+      "category": "Numerical Calculation",
+      "question": "Đơn giao thành công có giá trị thực trả 600.000 VND thì được tích bao nhiêu Xu, và nếu mua đơn 500.000 thì tối đa dùng được bao nhiêu Xu?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "38_quy_dinh_su_dung_voucher_va_xu.pdf",
+          "doc_id": "batch_eefdb762e98ac6ce3f4f9d0103d1006d",
+          "chunk_index": 6,
+          "chunk_id": "48779a0a-e878-4dcc-9c66-e2f18df60791",
+          "score": 0.0325,
+          "rerank_score": 6.4746
+        },
+        {
+          "rank": 2,
+          "source_name": "38_quy_dinh_su_dung_voucher_va_xu.pdf",
+          "doc_id": "batch_eefdb762e98ac6ce3f4f9d0103d1006d",
+          "chunk_index": 3,
+          "chunk_id": "6bd59ba7-19b7-45d3-b17d-cfeb0b9171d7",
+          "score": 0.0325,
+          "rerank_score": 3.6853
+        },
+        {
+          "rank": 3,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 7,
+          "chunk_id": "406d7b1e-248c-4165-bce0-62c09c2f4daa",
+          "score": 0.0297,
+          "rerank_score": -1.0543
+        },
+        {
+          "rank": 4,
+          "source_name": "38_quy_dinh_su_dung_voucher_va_xu.pdf",
+          "doc_id": "batch_eefdb762e98ac6ce3f4f9d0103d1006d",
+          "chunk_index": 5,
+          "chunk_id": "6e1ba63c-7f44-40ef-b3c3-4aa77a39251f",
+          "score": 0.0312,
+          "rerank_score": -2.7517
+        },
+        {
+          "rank": 5,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 5,
+          "chunk_id": "b3e4b1db-838f-4005-b8be-1f0c11e35743",
+          "score": 0.0301,
+          "rerank_score": -2.7578
+        },
+        {
+          "rank": 6,
+          "source_name": "19_voucher_evoucher_ve_su_kien.pdf",
+          "doc_id": "batch_1fc254a8f12ab6a83a6c8a3c7fd256cb",
+          "chunk_index": 9,
+          "chunk_id": "0ee3eba2-c71d-4106-8bf0-519b4cb5906b",
+          "score": 0.0211,
+          "rerank_score": -3.2512
+        },
+        {
+          "rank": 7,
+          "source_name": "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+          "doc_id": "batch_5344dcf7e1f472c89c18a0b0f33e7735",
+          "chunk_index": 4,
+          "chunk_id": "c0cb38f2-60d5-4aa3-b0a4-e4d6ffeaa8a7",
+          "score": 0.0292,
+          "rerank_score": -4.4202
+        },
+        {
+          "rank": 8,
+          "source_name": "38_quy_dinh_su_dung_voucher_va_xu.pdf",
+          "doc_id": "batch_eefdb762e98ac6ce3f4f9d0103d1006d",
+          "chunk_index": 2,
+          "chunk_id": "293a5c2c-5e88-4b35-b014-ee6c76c4027d",
+          "score": 0.0317,
+          "rerank_score": -4.4372
+        },
+        {
+          "rank": 9,
+          "source_name": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+          "doc_id": "batch_ffe0050c40a21c5382cf5a8a11c9779d",
+          "chunk_index": 5,
+          "chunk_id": "ca4d727a-ca48-4271-a048-40fdf7913f63",
+          "score": 0.0249,
+          "rerank_score": -4.4692
+        },
+        {
+          "rank": 10,
+          "source_name": "18_hang_dat_truoc_va_custom.pdf",
+          "doc_id": "batch_3bcc701e3c1885c40e0d9d85ea4362ae",
+          "chunk_index": 9,
+          "chunk_id": "0a83fe6d-82ec-4465-a2e4-ba0461cf42ad",
+          "score": 0.0242,
+          "rerank_score": -4.4754
+        }
+      ],
+      "chunk_first_hit_rank": 1,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 1.0,
+      "missed_expected_chunks": [],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q75",
+      "category": "Cross-Cutting Policy",
+      "question": "Đơn đồ gia dụng lỗi trị giá 1.800.000 VND: cần những bằng chứng tối thiểu nào và gửi ở đâu?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 4,
+          "chunk_id": "ea50b881-d157-41ab-bb0e-cde5ddbd2f30",
+          "score": 0.0587,
+          "rerank_score": 1.0259
+        },
+        {
+          "rank": 2,
+          "source_name": "11_noi_that_hang_cong_kenh.pdf",
+          "doc_id": "batch_a9379d6c567e6bf83dd219859ea9ea7b",
+          "chunk_index": 4,
+          "chunk_id": "010f29e7-ef2d-4ba3-bee1-95129121fcc2",
+          "score": 0.0612,
+          "rerank_score": 0.95
+        },
+        {
+          "rank": 3,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 4,
+          "chunk_id": "09f833e5-fbb8-4d6f-a688-d1aae9b9f264",
+          "score": 0.0474,
+          "rerank_score": 0.0456
+        },
+        {
+          "rank": 4,
+          "source_name": "15_thiet_bi_y_te_va_tpcn.pdf",
+          "doc_id": "batch_8a9a2f85bd0a5cc7b773f61e11e61daf",
+          "chunk_index": 4,
+          "chunk_id": "5aad61f6-03d0-4c3c-a4a5-afa556296afa",
+          "score": 0.0599,
+          "rerank_score": -0.7007
+        },
+        {
+          "rank": 5,
+          "source_name": "12_me_va_be_sua_ta.pdf",
+          "doc_id": "batch_c17579d61ade3e3c879884f73bb9546f",
+          "chunk_index": 5,
+          "chunk_id": "77f71a0c-5c33-47f4-8b8b-2edc3d026bc8",
+          "score": 0.0533,
+          "rerank_score": -0.7988
+        },
+        {
+          "rank": 6,
+          "source_name": "12_me_va_be_sua_ta.pdf",
+          "doc_id": "batch_c17579d61ade3e3c879884f73bb9546f",
+          "chunk_index": 4,
+          "chunk_id": "bc185f9c-ca5b-4954-b7e9-82cab4020f96",
+          "score": 0.0423,
+          "rerank_score": -0.8361
+        },
+        {
+          "rank": 7,
+          "source_name": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+          "doc_id": "batch_0f49a654170ed54bd0d4e9d7dd574369",
+          "chunk_index": 4,
+          "chunk_id": "c86e0ba1-ec3b-4223-ad37-02ceb59c9692",
+          "score": 0.0476,
+          "rerank_score": -1.4068
+        },
+        {
+          "rank": 8,
+          "source_name": "14_sach_van_phong_pham_suu_tam.pdf",
+          "doc_id": "batch_d5c22a4392b110921453ac4575e115d2",
+          "chunk_index": 4,
+          "chunk_id": "05051ee5-0f2f-4b4a-b29f-c09bcc1c11cd",
+          "score": 0.0368,
+          "rerank_score": -1.9835
+        },
+        {
+          "rank": 9,
+          "source_name": "11_noi_that_hang_cong_kenh.pdf",
+          "doc_id": "batch_a9379d6c567e6bf83dd219859ea9ea7b",
+          "chunk_index": 5,
+          "chunk_id": "a56789a4-c5ba-47ba-bc7f-ad37488e67c2",
+          "score": 0.0511,
+          "rerank_score": -2.1295
+        },
+        {
+          "rank": 10,
+          "source_name": "12_me_va_be_sua_ta.pdf",
+          "doc_id": "batch_c17579d61ade3e3c879884f73bb9546f",
+          "chunk_index": 8,
+          "chunk_id": "a165e4d5-9fa9-48c8-b7a1-24a563cca6ed",
+          "score": 0.0487,
+          "rerank_score": -2.3078
+        }
+      ],
+      "chunk_first_hit_rank": 7,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 0.3333,
+      "missed_expected_chunks": [
+        "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf#2",
+        "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf#5"
+      ],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q77",
+      "category": "Condition & Threshold Logic",
+      "question": "Sau khi gửi máy về, nếu kỹ thuật viên xác định hỏng do người dùng thì kết quả và quy trình tiếp theo thế nào?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "02_do_dien_tu_cong_nghe.pdf",
+          "doc_id": "batch_bb30419d285449343a6d2e9df2465229",
+          "chunk_index": 3,
+          "chunk_id": "0d35faba-1e20-49c4-8fb8-ec9427a69eeb",
+          "score": 0.0625,
+          "rerank_score": 1.1651
+        },
+        {
+          "rank": 2,
+          "source_name": "02_do_dien_tu_cong_nghe.pdf",
+          "doc_id": "batch_bb30419d285449343a6d2e9df2465229",
+          "chunk_index": 5,
+          "chunk_id": "91f8cfce-7a72-42d2-94ba-fef4ebba47e3",
+          "score": 0.0524,
+          "rerank_score": -1.858
+        },
+        {
+          "rank": 3,
+          "source_name": "37_chinh_sach_bao_hanh_chinh_hang.pdf",
+          "doc_id": "batch_aeeca2b24f2bd1d604a5b8cd2f520e8d",
+          "chunk_index": 5,
+          "chunk_id": "260ad48f-c195-4fba-a304-d51b57b96903",
+          "score": 0.0651,
+          "rerank_score": -1.9156
+        },
+        {
+          "rank": 4,
+          "source_name": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+          "doc_id": "batch_729bebfbf88bfbfb3607a46d729b9eac",
+          "chunk_index": 6,
+          "chunk_id": "1c614564-5c92-48da-ba87-8dcd28b13390",
+          "score": 0.0374,
+          "rerank_score": -3.0613
+        },
+        {
+          "rank": 5,
+          "source_name": "37_chinh_sach_bao_hanh_chinh_hang.pdf",
+          "doc_id": "batch_aeeca2b24f2bd1d604a5b8cd2f520e8d",
+          "chunk_index": 4,
+          "chunk_id": "f29a45b9-6c93-4f30-9ef1-8a2dceab0d2a",
+          "score": 0.0613,
+          "rerank_score": -3.0752
+        },
+        {
+          "rank": 6,
+          "source_name": "15_thiet_bi_y_te_va_tpcn.pdf",
+          "doc_id": "batch_8a9a2f85bd0a5cc7b773f61e11e61daf",
+          "chunk_index": 9,
+          "chunk_id": "88158580-487b-4d90-bb60-8fbee5bf1714",
+          "score": 0.0426,
+          "rerank_score": -4.2797
+        },
+        {
+          "rank": 7,
+          "source_name": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+          "doc_id": "batch_729bebfbf88bfbfb3607a46d729b9eac",
+          "chunk_index": 2,
+          "chunk_id": "7d25003f-e344-4756-a68c-ef5d361eaebb",
+          "score": 0.0421,
+          "rerank_score": -4.6435
+        },
+        {
+          "rank": 8,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 2,
+          "chunk_id": "623b8dee-291c-47dc-8c6b-326e37038688",
+          "score": 0.0445,
+          "rerank_score": -4.7514
+        },
+        {
+          "rank": 9,
+          "source_name": "16_phu_tung_xe_phu_kien_oto.pdf",
+          "doc_id": "batch_e14004597f80f5e9ca725f2444e577a7",
+          "chunk_index": 5,
+          "chunk_id": "bc4ff541-6f6d-41d3-a572-4df7f90f46ee",
+          "score": 0.0342,
+          "rerank_score": -4.8166
+        },
+        {
+          "rank": 10,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 3,
+          "chunk_id": "20863c81-69b9-4d7c-b8ec-9e6be77fed48",
+          "score": 0.0345,
+          "rerank_score": -5.0391
+        }
+      ],
+      "chunk_first_hit_rank": 1,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 1.0,
+      "missed_expected_chunks": [],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q81",
+      "category": "Numerical Calculation",
+      "question": "Tôi bị gia hạn năm CloudDesk dù đã gửi yêu cầu hủy hợp lệ. Quyền hoàn và cách duyệt ra sao?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "07_thue_bao_saas.pdf",
+          "doc_id": "batch_c054c12ddfecd426b24d3806e1138f2d",
+          "chunk_index": 3,
+          "chunk_id": "7f499614-0f64-46f6-922e-8945c780a5d9",
+          "score": 0.0323,
+          "rerank_score": -0.4479
+        },
+        {
+          "rank": 2,
+          "source_name": "07_thue_bao_saas.pdf",
+          "doc_id": "batch_c054c12ddfecd426b24d3806e1138f2d",
+          "chunk_index": 5,
+          "chunk_id": "2cdf4387-3d58-4111-ab61-b66098da9e2e",
+          "score": 0.0315,
+          "rerank_score": -1.4215
+        },
+        {
+          "rank": 3,
+          "source_name": "18_hang_dat_truoc_va_custom.pdf",
+          "doc_id": "batch_3bcc701e3c1885c40e0d9d85ea4362ae",
+          "chunk_index": 8,
+          "chunk_id": "5da65c1d-95c6-4f75-b680-47009d95ec51",
+          "score": 0.0265,
+          "rerank_score": -2.0384
+        },
+        {
+          "rank": 4,
+          "source_name": "07_thue_bao_saas.pdf",
+          "doc_id": "batch_c054c12ddfecd426b24d3806e1138f2d",
+          "chunk_index": 0,
+          "chunk_id": "4fd9ab9c-d349-47d9-b3a2-1a49fee3bcb0",
+          "score": 0.0285,
+          "rerank_score": -2.8547
+        },
+        {
+          "rank": 5,
+          "source_name": "18_hang_dat_truoc_va_custom.pdf",
+          "doc_id": "batch_3bcc701e3c1885c40e0d9d85ea4362ae",
+          "chunk_index": 7,
+          "chunk_id": "a964f5c5-5868-46cd-8667-1a2963c3fb79",
+          "score": 0.0244,
+          "rerank_score": -2.9821
+        },
+        {
+          "rank": 6,
+          "source_name": "02_do_dien_tu_cong_nghe.pdf",
+          "doc_id": "batch_bb30419d285449343a6d2e9df2465229",
+          "chunk_index": 5,
+          "chunk_id": "91f8cfce-7a72-42d2-94ba-fef4ebba47e3",
+          "score": 0.0272,
+          "rerank_score": -2.986
+        },
+        {
+          "rank": 7,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 3,
+          "chunk_id": "3eb41606-4848-4fca-97f1-30410c49cbae",
+          "score": 0.0303,
+          "rerank_score": -3.1502
+        },
+        {
+          "rank": 8,
+          "source_name": "08_khoa_hoc_truc_tuyen.pdf",
+          "doc_id": "batch_01be28cde88c82d1024c1fc94b0511e8",
+          "chunk_index": 5,
+          "chunk_id": "0f3ce263-849f-4a3d-be1b-2ad965776f58",
+          "score": 0.0294,
+          "rerank_score": -3.533
+        },
+        {
+          "rank": 9,
+          "source_name": "14_sach_van_phong_pham_suu_tam.pdf",
+          "doc_id": "batch_d5c22a4392b110921453ac4575e115d2",
+          "chunk_index": 7,
+          "chunk_id": "c8e7246a-20e5-470b-8ae0-5e11deb93e8f",
+          "score": 0.0224,
+          "rerank_score": -3.8067
+        },
+        {
+          "rank": 10,
+          "source_name": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+          "doc_id": "batch_ffe0050c40a21c5382cf5a8a11c9779d",
+          "chunk_index": 8,
+          "chunk_id": "abb9eedb-d200-452a-a903-b2cf98240341",
+          "score": 0.0203,
+          "rerank_score": -3.9169
+        }
+      ],
+      "chunk_first_hit_rank": 1,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 0.6667,
+      "missed_expected_chunks": [
+        "07_thue_bao_saas.pdf#1"
+      ],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q83",
+      "category": "Multi-Chunk Synthesis",
+      "question": "Tài khoản có khiếu nại trên 30% trong 10 đơn gần nhất và món giao trễ 50 phút. Mức bồi hoàn và cách duyệt có thay đổi không?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "09_giao_do_an.pdf",
+          "doc_id": "batch_bed76977232dc2b6a6f8a0d0e2f918b8",
+          "chunk_index": 4,
+          "chunk_id": "e4c1ac96-46e0-4ed1-9cb9-9db8e5996a7c",
+          "score": 0.0489,
+          "rerank_score": 3.4036
+        },
+        {
+          "rank": 2,
+          "source_name": "09_giao_do_an.pdf",
+          "doc_id": "batch_bed76977232dc2b6a6f8a0d0e2f918b8",
+          "chunk_index": 5,
+          "chunk_id": "086da487-43cb-4a06-95bc-d5ed49217805",
+          "score": 0.0474,
+          "rerank_score": 0.0835
+        },
+        {
+          "rank": 3,
+          "source_name": "09_giao_do_an.pdf",
+          "doc_id": "batch_bed76977232dc2b6a6f8a0d0e2f918b8",
+          "chunk_index": 3,
+          "chunk_id": "e1136bc8-46f5-4bb0-a488-1888b7e578b2",
+          "score": 0.0481,
+          "rerank_score": -0.0862
+        },
+        {
+          "rank": 4,
+          "source_name": "18_hang_dat_truoc_va_custom.pdf",
+          "doc_id": "batch_3bcc701e3c1885c40e0d9d85ea4362ae",
+          "chunk_index": 8,
+          "chunk_id": "5da65c1d-95c6-4f75-b680-47009d95ec51",
+          "score": 0.0348,
+          "rerank_score": -1.3567
+        },
+        {
+          "rank": 5,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 10,
+          "chunk_id": "7e9f6c75-4ec0-484d-bad8-5b8bffb654e3",
+          "score": 0.044,
+          "rerank_score": -2.1002
+        },
+        {
+          "rank": 6,
+          "source_name": "04_thuc_pham_tuoi_song.pdf",
+          "doc_id": "batch_91e1c6784c905672931838d099810c94",
+          "chunk_index": 5,
+          "chunk_id": "f3a65aca-1b75-49dc-8d12-d1563be42ae1",
+          "score": 0.0395,
+          "rerank_score": -2.1622
+        },
+        {
+          "rank": 7,
+          "source_name": "09_giao_do_an.pdf",
+          "doc_id": "batch_bed76977232dc2b6a6f8a0d0e2f918b8",
+          "chunk_index": 2,
+          "chunk_id": "a5c25d60-f65b-4aab-a87e-90b6b761dc74",
+          "score": 0.0474,
+          "rerank_score": -2.1846
+        },
+        {
+          "rank": 8,
+          "source_name": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+          "doc_id": "batch_0f49a654170ed54bd0d4e9d7dd574369",
+          "chunk_index": 6,
+          "chunk_id": "3fa05ea0-590e-41f2-852d-76db56850f7c",
+          "score": 0.0389,
+          "rerank_score": -2.5166
+        },
+        {
+          "rank": 9,
+          "source_name": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+          "doc_id": "batch_ffe0050c40a21c5382cf5a8a11c9779d",
+          "chunk_index": 7,
+          "chunk_id": "a5a2eb46-1f3e-4678-9a3a-1cac2cef2f6b",
+          "score": 0.0241,
+          "rerank_score": -2.5849
+        },
+        {
+          "rank": 10,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 7,
+          "chunk_id": "2e37b3f0-5947-4106-8ebc-cacae07bc4d9",
+          "score": 0.0364,
+          "rerank_score": -2.6585
+        }
+      ],
+      "chunk_first_hit_rank": 1,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 1.0,
+      "missed_expected_chunks": [],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q84",
+      "category": "Condition & Threshold Logic",
+      "question": "Hai lần thanh toán PayViet cùng số tiền, cùng người nhận, cách nhau 4 phút có được xem là giao dịch trùng?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "10_vi_dien_tu_giao_dich_loi.pdf",
+          "doc_id": "batch_9e1352792318b2520b1f47f059901dde",
+          "chunk_index": 2,
+          "chunk_id": "cd6b15e2-2ecd-451d-8627-37f43b29f11f",
+          "score": 0.0656,
+          "rerank_score": 6.5694
+        },
+        {
+          "rank": 2,
+          "source_name": "10_vi_dien_tu_giao_dich_loi.pdf",
+          "doc_id": "batch_9e1352792318b2520b1f47f059901dde",
+          "chunk_index": 0,
+          "chunk_id": "54ded8e3-0497-459d-9df6-b11fea36e482",
+          "score": 0.0603,
+          "rerank_score": -1.2158
+        },
+        {
+          "rank": 3,
+          "source_name": "10_vi_dien_tu_giao_dich_loi.pdf",
+          "doc_id": "batch_9e1352792318b2520b1f47f059901dde",
+          "chunk_index": 6,
+          "chunk_id": "4d23b5b0-ffdd-4a40-bdbb-77367de37be4",
+          "score": 0.055,
+          "rerank_score": -2.2634
+        },
+        {
+          "rank": 4,
+          "source_name": "07_thue_bao_saas.pdf",
+          "doc_id": "batch_c054c12ddfecd426b24d3806e1138f2d",
+          "chunk_index": 3,
+          "chunk_id": "7f499614-0f64-46f6-922e-8945c780a5d9",
+          "score": 0.0578,
+          "rerank_score": -2.8911
+        },
+        {
+          "rank": 5,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 3,
+          "chunk_id": "ed466865-5593-497a-9bbb-b4795b15a9d5",
+          "score": 0.0593,
+          "rerank_score": -3.1112
+        },
+        {
+          "rank": 6,
+          "source_name": "10_vi_dien_tu_giao_dich_loi.pdf",
+          "doc_id": "batch_9e1352792318b2520b1f47f059901dde",
+          "chunk_index": 3,
+          "chunk_id": "7ffaac57-9b2f-4470-9b96-4c2faafaad47",
+          "score": 0.064,
+          "rerank_score": -4.137
+        },
+        {
+          "rank": 7,
+          "source_name": "07_thue_bao_saas.pdf",
+          "doc_id": "batch_c054c12ddfecd426b24d3806e1138f2d",
+          "chunk_index": 5,
+          "chunk_id": "2cdf4387-3d58-4111-ab61-b66098da9e2e",
+          "score": 0.0211,
+          "rerank_score": -4.4042
+        },
+        {
+          "rank": 8,
+          "source_name": "39_chinh_sach_giao_hang_va_dong_kiem.pdf",
+          "doc_id": "batch_7904b9bd98359baf412c8b7fdf6db078",
+          "chunk_index": 3,
+          "chunk_id": "66858165-e4d2-4110-8f9c-951b89213bc4",
+          "score": 0.038,
+          "rerank_score": -5.7577
+        },
+        {
+          "rank": 9,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 6,
+          "chunk_id": "905f4707-49bc-4a67-a52e-748e593cf7dd",
+          "score": 0.0598,
+          "rerank_score": -6.1209
+        },
+        {
+          "rank": 10,
+          "source_name": "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+          "doc_id": "batch_5344dcf7e1f472c89c18a0b0f33e7735",
+          "chunk_index": 7,
+          "chunk_id": "d048baf1-27a9-4312-8b29-4ba95d88fbac",
+          "score": 0.0515,
+          "rerank_score": -6.1388
+        }
+      ],
+      "chunk_first_hit_rank": 1,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 0.3333,
+      "missed_expected_chunks": [
+        "10_vi_dien_tu_giao_dich_loi.pdf#1",
+        "10_vi_dien_tu_giao_dich_loi.pdf#5"
+      ],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q93",
+      "category": "Multi-Doc Comparison",
+      "question": "So sánh thời hạn gửi yêu cầu của hàng hóa thông thường v2, hàng cross-border và hàng xa xỉ khi đổi ý.",
+      "status_worthy": [
+        "GraphRag",
+        "MultiDoc"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "17_hang_quoc_te_cross_border.pdf",
+          "doc_id": "batch_a9ef1c07a12cccb30ff06490677af6fe",
+          "chunk_index": 2,
+          "chunk_id": "e6a88b1f-7043-48ee-9beb-807e9466dada",
+          "score": 0.0328,
+          "rerank_score": 0.0045
+        },
+        {
+          "rank": 2,
+          "source_name": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+          "doc_id": "batch_ffe0050c40a21c5382cf5a8a11c9779d",
+          "chunk_index": 2,
+          "chunk_id": "bdeee236-8862-4ca8-b200-a2677fbb8b97",
+          "score": 0.0318,
+          "rerank_score": -0.2968
+        },
+        {
+          "rank": 3,
+          "source_name": "17_hang_quoc_te_cross_border.pdf",
+          "doc_id": "batch_a9ef1c07a12cccb30ff06490677af6fe",
+          "chunk_index": 8,
+          "chunk_id": "03b03e12-1f57-4a86-8ccc-75a145d088ef",
+          "score": 0.028,
+          "rerank_score": -0.7395
+        },
+        {
+          "rank": 4,
+          "source_name": "17_hang_quoc_te_cross_border.pdf",
+          "doc_id": "batch_a9ef1c07a12cccb30ff06490677af6fe",
+          "chunk_index": 5,
+          "chunk_id": "0f2c5f94-04bf-40ee-b8e4-50d0a36d8205",
+          "score": 0.0285,
+          "rerank_score": -0.9883
+        },
+        {
+          "rank": 5,
+          "source_name": "39_chinh_sach_giao_hang_va_dong_kiem.pdf",
+          "doc_id": "batch_7904b9bd98359baf412c8b7fdf6db078",
+          "chunk_index": 2,
+          "chunk_id": "f1910a00-2271-4daa-b605-584686c2cd98",
+          "score": 0.0299,
+          "rerank_score": -1.9465
+        },
+        {
+          "rank": 6,
+          "source_name": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+          "doc_id": "batch_ffe0050c40a21c5382cf5a8a11c9779d",
+          "chunk_index": 5,
+          "chunk_id": "ca4d727a-ca48-4271-a048-40fdf7913f63",
+          "score": 0.0245,
+          "rerank_score": -2.0198
+        },
+        {
+          "rank": 7,
+          "source_name": "11_noi_that_hang_cong_kenh.pdf",
+          "doc_id": "batch_a9379d6c567e6bf83dd219859ea9ea7b",
+          "chunk_index": 2,
+          "chunk_id": "19410d7f-bd88-4399-bde4-af48646580f6",
+          "score": 0.0275,
+          "rerank_score": -2.3469
+        },
+        {
+          "rank": 8,
+          "source_name": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+          "doc_id": "batch_ffe0050c40a21c5382cf5a8a11c9779d",
+          "chunk_index": 9,
+          "chunk_id": "ca57ec91-1e6f-4210-98e7-c7db75105b71",
+          "score": 0.0206,
+          "rerank_score": -2.546
+        },
+        {
+          "rank": 9,
+          "source_name": "28_shopviet_hang_hoa_v2.pdf",
+          "doc_id": "batch_9e73f063ebfc788c43d72ae30ba7ebd0",
+          "chunk_index": 5,
+          "chunk_id": "f13e7fb9-89d7-4637-80d2-6b85c3954f27",
+          "score": 0.0248,
+          "rerank_score": -2.7567
+        },
+        {
+          "rank": 10,
+          "source_name": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+          "doc_id": "batch_03a6fc889328b39cff4b23262a3205db",
+          "chunk_index": 2,
+          "chunk_id": "99b9ba43-b115-464d-b549-8a57154c76f1",
+          "score": 0.028,
+          "rerank_score": -2.8063
+        }
+      ],
+      "chunk_first_hit_rank": 1,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 0.6667,
+      "missed_expected_chunks": [
+        "28_shopviet_hang_hoa_v2.pdf#2"
+      ],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    },
+    {
+      "question_id": "Q95",
+      "category": "Evidence & Approval Workflow",
+      "question": "Nếu cửa hàng nói chứng cứ hoàn trả giả, kênh nào được chấp nhận và có thể kháng nghị kết quả không?",
+      "status_worthy": [
+        "GraphRag"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 5,
+          "chunk_id": "12eb1cd5-f74e-4d83-a95e-37cc1e2986c2",
+          "score": 0.0551,
+          "rerank_score": 2.814
+        },
+        {
+          "rank": 2,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 2,
+          "chunk_id": "6142de08-d0bf-44a3-8865-0cdd05c0e7cd",
+          "score": 0.0526,
+          "rerank_score": 0.6563
+        },
+        {
+          "rank": 3,
+          "source_name": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+          "doc_id": "batch_729bebfbf88bfbfb3607a46d729b9eac",
+          "chunk_index": 5,
+          "chunk_id": "dbe0051b-1fa9-4404-8d3a-478313565df7",
+          "score": 0.0617,
+          "rerank_score": -0.6218
+        },
+        {
+          "rank": 4,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 6,
+          "chunk_id": "5f7d8677-d022-42cd-8f92-286cb609e4c5",
+          "score": 0.0437,
+          "rerank_score": -0.7792
+        },
+        {
+          "rank": 5,
+          "source_name": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+          "doc_id": "batch_729bebfbf88bfbfb3607a46d729b9eac",
+          "chunk_index": 4,
+          "chunk_id": "3171d7da-48a0-45eb-90a4-def56596f0a2",
+          "score": 0.0413,
+          "rerank_score": -1.6558
+        },
+        {
+          "rank": 6,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 1,
+          "chunk_id": "37a410e7-c8c2-4d93-9a06-4c6db2641b3a",
+          "score": 0.0271,
+          "rerank_score": -1.8474
+        },
+        {
+          "rank": 7,
+          "source_name": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+          "doc_id": "batch_729bebfbf88bfbfb3607a46d729b9eac",
+          "chunk_index": 2,
+          "chunk_id": "7d25003f-e344-4756-a68c-ef5d361eaebb",
+          "score": 0.046,
+          "rerank_score": -2.5215
+        },
+        {
+          "rank": 8,
+          "source_name": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+          "doc_id": "batch_729bebfbf88bfbfb3607a46d729b9eac",
+          "chunk_index": 3,
+          "chunk_id": "b41f6d8f-b749-4138-913f-e3b24855e452",
+          "score": 0.0507,
+          "rerank_score": -2.5974
+        },
+        {
+          "rank": 9,
+          "source_name": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+          "doc_id": "batch_b312b378ece781183e94f19d086a9e87",
+          "chunk_index": 3,
+          "chunk_id": "3eb41606-4848-4fca-97f1-30410c49cbae",
+          "score": 0.0524,
+          "rerank_score": -3.4448
+        },
+        {
+          "rank": 10,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 6,
+          "chunk_id": "905f4707-49bc-4a67-a52e-748e593cf7dd",
+          "score": 0.0456,
+          "rerank_score": -3.5369
+        }
+      ],
+      "chunk_first_hit_rank": 4,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 0.6667,
+      "missed_expected_chunks": [
+        "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf#2"
+      ],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 0.6667
+    },
+    {
+      "question_id": "Q100",
+      "category": "Cross-Cutting Policy",
+      "question": "Phí tự gửi hàng hoàn theo CS-28 phiên bản 2 có thể nhận dưới dạng Xu không, và Xu đó dùng được như thế nào?",
+      "status_worthy": [
+        "MultiDoc"
+      ],
+      "retrieved_count": 10,
+      "reranker_fallback": false,
+      "retrieved_top": [
+        {
+          "rank": 1,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 5,
+          "chunk_id": "b3e4b1db-838f-4005-b8be-1f0c11e35743",
+          "score": 0.0272,
+          "rerank_score": 0.6657
+        },
+        {
+          "rank": 2,
+          "source_name": "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+          "doc_id": "batch_5344dcf7e1f472c89c18a0b0f33e7735",
+          "chunk_index": 8,
+          "chunk_id": "c2774c5b-ea37-46c4-a6cd-639c0a51ff43",
+          "score": 0.03,
+          "rerank_score": -0.3925
+        },
+        {
+          "rank": 3,
+          "source_name": "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+          "doc_id": "batch_5344dcf7e1f472c89c18a0b0f33e7735",
+          "chunk_index": 4,
+          "chunk_id": "c0cb38f2-60d5-4aa3-b0a4-e4d6ffeaa8a7",
+          "score": 0.0323,
+          "rerank_score": -0.9124
+        },
+        {
+          "rank": 4,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 3,
+          "chunk_id": "ed466865-5593-497a-9bbb-b4795b15a9d5",
+          "score": 0.0174,
+          "rerank_score": -1.3456
+        },
+        {
+          "rank": 5,
+          "source_name": "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+          "doc_id": "batch_5344dcf7e1f472c89c18a0b0f33e7735",
+          "chunk_index": 0,
+          "chunk_id": "64971b1f-9772-4018-961d-ea9f753ff234",
+          "score": 0.031,
+          "rerank_score": -2.3008
+        },
+        {
+          "rank": 6,
+          "source_name": "38_quy_dinh_su_dung_voucher_va_xu.pdf",
+          "doc_id": "batch_eefdb762e98ac6ce3f4f9d0103d1006d",
+          "chunk_index": 4,
+          "chunk_id": "ef558298-1edc-4f75-bba6-4c1d7ee01d3e",
+          "score": 0.0263,
+          "rerank_score": -2.9056
+        },
+        {
+          "rank": 7,
+          "source_name": "38_quy_dinh_su_dung_voucher_va_xu.pdf",
+          "doc_id": "batch_eefdb762e98ac6ce3f4f9d0103d1006d",
+          "chunk_index": 3,
+          "chunk_id": "6bd59ba7-19b7-45d3-b17d-cfeb0b9171d7",
+          "score": 0.0261,
+          "rerank_score": -3.766
+        },
+        {
+          "rank": 8,
+          "source_name": "38_quy_dinh_su_dung_voucher_va_xu.pdf",
+          "doc_id": "batch_eefdb762e98ac6ce3f4f9d0103d1006d",
+          "chunk_index": 6,
+          "chunk_id": "48779a0a-e878-4dcc-9c66-e2f18df60791",
+          "score": 0.0173,
+          "rerank_score": -3.7672
+        },
+        {
+          "rank": 9,
+          "source_name": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+          "doc_id": "batch_aac7637f9877dcaa6c9d73730a066ff2",
+          "chunk_index": 4,
+          "chunk_id": "7e8ee559-028e-4cf6-80c8-02adaf3f282d",
+          "score": 0.0243,
+          "rerank_score": -3.9974
+        },
+        {
+          "rank": 10,
+          "source_name": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+          "doc_id": "batch_729bebfbf88bfbfb3607a46d729b9eac",
+          "chunk_index": 6,
+          "chunk_id": "1c614564-5c92-48da-ba87-8dcd28b13390",
+          "score": 0.0189,
+          "rerank_score": -4.6077
+        }
+      ],
+      "chunk_first_hit_rank": 3,
+      "chunk_hit_at_max_k": true,
+      "chunk_recall_at_max_k": 0.6667,
+      "missed_expected_chunks": [
+        "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf#2"
+      ],
+      "doc_first_hit_rank": 1,
+      "doc_hit_at_max_k": true,
+      "doc_recall_at_max_k": 1.0
+    }
+  ],
+  "config": {
+    "merchant_id": "shopviet_default",
+    "limit": 10,
+    "embedding_model": "BAAI/bge-m3",
+    "llm_provider": "genai",
+    "llm_model": "gemini-3.5-flash-lite",
+    "query_classification": true,
+    "query_rewriting": true,
+    "hyde": true,
+    "reranker": true,
+    "max_chunks_per_doc": 3,
+    "graph_rag": true,
+    "answer_generation": false,
+    "dataset": "evaluation/rag/golden_dataset_mini.json"
+  }
+}

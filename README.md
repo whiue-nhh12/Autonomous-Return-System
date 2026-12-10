@@ -1,6 +1,25 @@
 # Automous Return System
 
-Hệ thống cung cấp các thành phần để thu thập chính sách trả hàng/hoàn tiền, nạp tài liệu vào RAG, tìm kiếm nội dung liên quan và tùy chọn trích xuất tri thức dạng đồ thị. Các thành phần hiện được tổ chức dưới dạng module Python; repository chưa có API hoặc giao diện người dùng tích hợp toàn bộ luồng thành một ứng dụng chạy độc lập.
+Hệ thống có backend API cho nghiệp vụ trả hàng/hoàn tiền, giao diện Return Desk và các module để thu thập, nạp, tìm kiếm chính sách RAG. Backend được lắp ráp và khởi chạy từ `backend/main.py`; tra cứu chính sách qua RAG là tùy chọn.
+
+## Chạy backend đổi trả
+
+Từ thư mục gốc repository, cài dependency rồi chạy:
+
+```powershell
+pip install -r requirements.txt
+python -m backend.main
+```
+
+Hoặc chạy chế độ reload khi phát triển:
+
+```powershell
+uvicorn backend.main:app --reload
+```
+
+Backend mặc định lắng nghe tại `http://127.0.0.1:8000`; endpoint kiểm tra liveness là `GET /health`. Cấu hình được đọc từ biến môi trường và file `.env` ở thư mục gốc. Các API nghiệp vụ cần `DATABASE_URL` cùng cấu hình xác thực `AUTH_JWKS_URL`, `AUTH_JWT_ISSUER`, `AUTH_JWT_AUDIENCE`. Token do identity provider ký cần có claim merchant (mặc định `merchant_id`, có thể đổi tên bằng `AUTH_MERCHANT_ID_CLAIM`); API không nhận merchant từ body. Luồng tra cứu đơn hàng còn cần `ORDER_READ_DATABASE_URL`; tài khoản này nên chỉ có quyền SELECT, chỉ trong môi trường local mới nên dùng cùng URL với DB nghiệp vụ. Backend không tự tạo bảng khi khởi động; hãy áp dụng migration trước khi dùng schema đổi trả hoặc RAG.
+
+Tra cứu chính sách qua RAG là tùy chọn. Đặt `ENABLE_POLICY_RETRIEVAL=true` để bật; khi đó cần cấu hình `POSTGRESQL_URL` (hoặc `STORAGE_SETTINGS__POSTGRES_URL`), Qdrant (`QDRANT_URL`, tùy chọn `QDRANT_COLLECTION`) và Elasticsearch (`STORAGE_SETTINGS__ELASTICSEARCH_URL`, tùy chọn `STORAGE_SETTINGS__ELASTICSEARCH_INDEX`). Nếu tắt, backend vẫn khởi động nhưng agent không tra cứu được tài liệu chính sách.
 
 ## Tổng quan kiến trúc
 
@@ -87,7 +106,7 @@ File local hoặc URL
   → đánh dấu READY rồi publish phiên bản
 ```
 
-`IngestionPipeline` hiện chỉ thực hiện validation → parse → VLM và trả về `ParsedDocument`. Cleaning, chunking, embedding và lưu trữ là các module riêng; ứng dụng tích hợp cần gọi chúng trong callback xử lý của `DocumentVersionService`. Service tạo phiên bản mới, bỏ qua nội dung không đổi theo content hash, chỉ publish sau khi xử lý và ghi chỉ mục thành công; nếu xử lý thất bại, phiên bản bị đánh dấu lỗi và dữ liệu chỉ mục tương ứng được dọn dẹp. PostgreSQL là nơi lưu trạng thái và phiên bản tài liệu; manifest `published_versions.json` là cache giúp retrieval lọc đúng phiên bản hiện hành.
+`IngestionPipeline` hiện chỉ thực hiện validation → parse → VLM và trả về `ParsedDocument`. Cleaning, chunking, embedding và lưu trữ là các module riêng; ứng dụng tích hợp cần gọi chúng trong callback xử lý của `DocumentVersionService`. Service tạo phiên bản mới, bỏ qua nội dung không đổi theo content hash, chỉ publish sau khi xử lý và ghi chỉ mục thành công; nếu xử lý thất bại, phiên bản bị đánh dấu lỗi và dữ liệu chỉ mục tương ứng được dọn dẹp. PostgreSQL là nơi lưu trạng thái và phiên bản tài liệu; manifest `data/published_versions.json` là cache giúp retrieval lọc đúng phiên bản hiện hành.
 
 ### 3. Tìm kiếm nội dung
 
@@ -138,7 +157,7 @@ Thư mục dữ liệu có:
 - `manifest.json`: một **JSON array** ghi lịch sử crawl, gồm `platform`, `tool`, `title`, `url`, `crawled_at` và `markdown_path`. Các crawler thêm bản ghi mới vào cuối danh sách nếu manifest đã tồn tại.
 - Giá trị `tool` cho biết nguồn tạo tài liệu: `firecrawl` hoặc `beautifulsoup`.
 
-Manifest crawl này **khác** với `published_versions.json`: manifest crawl mô tả các file chính sách đã tải; `published_versions.json` là cache ánh xạ `doc_id` sang phiên bản đã publish để retrieval lọc đúng phiên bản. Không dùng hai file thay thế cho nhau.
+Manifest crawl này **khác** với `data/published_versions.json`: manifest crawl mô tả các file chính sách đã tải; `data/published_versions.json` là cache ánh xạ `doc_id` sang phiên bản đã publish để retrieval lọc đúng phiên bản. Không dùng hai file thay thế cho nhau.
 
 Chạy từ thư mục gốc repository:
 
@@ -167,32 +186,34 @@ python -m rag.data.tool.crawl_tiktokshop --output-dir .\data\return_refund
 - **Versioning** (`rag/document_store/document/service.py`): PostgreSQL lưu tài liệu và các phiên bản; chỉ publish phiên bản đã xử lý thành công. Khi cập nhật nội dung giống phiên bản hiện tại, service trả về no-op.
 - **Chỉ mục truy vấn**: Qdrant lưu vector; Elasticsearch phục vụ tìm kiếm từ khóa. Các adapter hỗ trợ ghi và xóa theo phiên bản.
 
-`IngestionPipeline` điều phối Validation → Docling parse → VLM và trả về `ParsedDocument`. Script [`scripts/ingest_to_storage.py`](./scripts/ingest_to_storage.py) nối pipeline này với cleaning, chunking, embedding, versioning PostgreSQL và các index Qdrant/Elasticsearch cho file local.
+`IngestionPipeline` điều phối Validation → Docling parse → VLM và trả về `ParsedDocument`. Script [`scripts/ingest_to_storage.py`](./scripts/ingest_to_storage.py) nối pipeline này với cleaning, chunking, embedding, versioning PostgreSQL và các index Qdrant/Elasticsearch cho file local. Mỗi lần nạp phải truyền merchant scope đã được hệ thống xác định.
 
 Có thể chạy pipeline tích hợp cho một file local từ thư mục gốc repository:
 
 ```powershell
-python -m scripts.ingest_to_storage .\rag\data\tool\return_refund
+python -m scripts.ingest_to_storage .\rag\data\tool\return_refund --merchant-id shop-123
 ```
 
-Khi truyền thư mục, script tìm đệ quy các file có định dạng được hỗ trợ, bỏ qua `manifest.json`, xử lý từng file và tiếp tục nếu một file lỗi; kết quả cuối cùng trả mã lỗi nếu có file thất bại. ID tài liệu được tạo ổn định theo đường dẫn tương đối trong thư mục, nên chạy lại sẽ cập nhật phiên bản của từng file thay vì tạo bản ghi mới. Cũng có thể truyền một file riêng; khi đó `--doc-id` dùng để cập nhật tài liệu đã có. Script tạo schema PostgreSQL nếu chưa có, nạp vector 1024 chiều vào Qdrant và chunk vào Elasticsearch, sau đó publish phiên bản. Nếu Qdrant đã có collection cũ với vector 768 chiều, cần xóa và tạo lại collection đó trước khi chạy lại; script sẽ báo lỗi cấu hình dimension ngay khi khởi động thay vì đợi đến lúc upload. Cần cài `sentence-transformers`, chạy các dịch vụ trong Docker Compose và cấu hình khóa VLM nếu tài liệu có ảnh cần trích xuất. `QDRANT_URL` có thể dùng để thay đổi URL Qdrant mặc định.
+Khi truyền thư mục, script tìm đệ quy các file có định dạng được hỗ trợ, bỏ qua `manifest.json`, xử lý từng file và tiếp tục nếu một file lỗi; kết quả cuối cùng trả mã lỗi nếu có file thất bại. ID tài liệu được tạo ổn định theo merchant và đường dẫn tương đối trong thư mục, nên chạy lại sẽ cập nhật phiên bản của từng file thay vì tạo bản ghi mới. Cũng có thể truyền một file riêng; khi đó `--doc-id` dùng để cập nhật tài liệu đã có và service sẽ từ chối nếu tài liệu thuộc merchant khác hoặc chưa được gán merchant. Script tạo schema PostgreSQL nếu chưa có, nạp vector 1024 chiều vào Qdrant và chunk vào Elasticsearch, sau đó publish phiên bản. Nếu Qdrant đã có collection cũ với vector 768 chiều, cần xóa và tạo lại collection đó trước khi chạy lại; script sẽ báo lỗi cấu hình dimension ngay khi khởi động thay vì đợi đến lúc upload. Cần cài `sentence-transformers`, chạy các dịch vụ trong Docker Compose và cấu hình khóa VLM nếu tài liệu có ảnh cần trích xuất. `QDRANT_URL` có thể dùng để thay đổi URL Qdrant mặc định.
+
+Trước khi triển khai bản này lên cơ sở dữ liệu đã có, chạy migration [`20261127_merchant_scope.sql`](./rag/document_store/migrations/20261127_merchant_scope.sql). Migration giữ `merchant_id` cũ ở trạng thái NULL vì hệ thống không thể tự suy ra chủ sở hữu tài liệu. Các tài liệu/chunk chưa được gán merchant bị loại khỏi truy vấn; cần đối chiếu nguồn dữ liệu và nạp lại để chúng xuất hiện. GraphRAG cũ cũng chỉ được truy vấn sau khi được nạp lại với merchant scope. Identity provider cần phát hành claim merchant đã xác thực; nếu claim thiếu, tra cứu policy sẽ thất bại đóng.
 
 ### Truy vấn RAG
 
 `RetrievalPipeline` nhận câu hỏi và:
 
-1. Đọc các phiên bản đã publish (ưu tiên manifest phiên bản; nếu không đọc được thì có thể tải lại từ PostgreSQL).
+1. Đọc từ PostgreSQL các phiên bản đã publish của đúng merchant.
 2. Tạo query embedding và đồng thời tìm kiếm từ khóa/vector qua Elasticsearch và Qdrant.
-3. Kết hợp thứ hạng bằng Reciprocal Rank Fusion (RRF), chỉ giữ kết quả thuộc phiên bản đang publish.
+3. Lọc merchant tại từng backend trước khi lấy top kết quả; sau đó kết hợp thứ hạng bằng Reciprocal Rank Fusion (RRF) và kiểm tra merchant lần nữa trước khi trả kết quả.
 4. Tùy chọn áp dụng query rewriting, HyDE và reranker. Các tính năng này tắt mặc định và bật qua retrieval settings.
 5. Trả danh sách các đoạn liên quan cùng điểm số; API/giao diện hội thoại hoàn chỉnh chưa được nối vào repository.
 
-Chạy thử một câu hỏi end-to-end bằng `python -m scripts.query "Câu hỏi của bạn"`. Kết quả console hiển thị thời gian khởi tạo, chuẩn bị query, retrieval, dựng context và sinh câu trả lời; `--json` trả các số liệu tổng hợp trong trường `timings_ms` và breakdown các bước retrieval trong `retrieval_timings_ms`. Tổng thời gian được tính từ lúc bắt đầu khởi tạo đến khi sinh xong câu trả lời, không bao gồm đóng kết nối.
+Chạy thử một câu hỏi end-to-end bằng `python -m scripts.query --merchant-id shop-123 "Câu hỏi của bạn"`. Kết quả console hiển thị thời gian khởi tạo, chuẩn bị query, retrieval, dựng context và sinh câu trả lời; `--json` trả các số liệu tổng hợp trong trường `timings_ms` và breakdown các bước retrieval trong `retrieval_timings_ms`. Tổng thời gian được tính từ lúc bắt đầu khởi tạo đến khi sinh xong câu trả lời, không bao gồm đóng kết nối.
 
 Đo chi tiết thời gian từ input đến output theo giai đoạn, module và từng hàm Python (bao gồm các hàm tìm kiếm chạy song song):
 
 ```powershell
-python -m scripts.measure "Câu hỏi của bạn" --limit 5
+python -m scripts.measure --merchant-id shop-123 "Câu hỏi của bạn" --limit 5
 ```
 
 Embedding model được nạp trước khi bắt đầu đo; nếu bật reranker, model reranker cũng được nạp trước. Thời gian inference, truy xuất và sinh câu trả lời vẫn được tính. Script tách riêng embedding, Elasticsearch, Qdrant, RRF, rewrite, HyDE, reranker và GraphRAG nếu các thành phần đó được bật; các bước được sắp theo thời gian giảm dần. Elasticsearch và Qdrant chạy song song nên thời gian hai backend có thể chồng lấp, không cộng chúng để tính wall time. Mặc định hiển thị toàn bộ hàm; dùng `--top 50` để giới hạn số dòng. Thời gian function từ các thread song song được cộng theo thread nên có thể lớn hơn tổng wall-clock.
@@ -225,7 +246,7 @@ DATABASE_URL=postgresql+psycopg://rag:rag@localhost:5432/rag
 
 ## Agent state
 
-`agent/agents/policy/graph.py` triển khai agent bằng LangGraph; worker retrieval và state cũng nằm trong `agent/agents/policy/`. Luồng hiện tại là `classify → retrieve_policy → answer_with_evidence`, nhánh truy xuất lỗi/không có kết quả đi qua `no_evidence`, còn câu hỏi ngoài phạm vi đi qua `clarify`. Node retrieval dùng `RetrievalPipeline`, áp dụng bộ lọc `doc_ids`, `policy_version` và `as_of_date` khi metadata có ngày hiệu lực/ngày publish. Node trả lời trích đoạn kèm nguồn; graph không tự phê duyệt hay từ chối yêu cầu trả hàng. Tạo graph bằng `PolicyAgentGraph(retrieval_pipeline)` rồi gọi `invoke("Tôi có thể đổi trả sản phẩm không?")`. Cài dependency từ `requirements.txt`. Pipeline hiện chỉ truy xuất phiên bản đã publish, nên yêu cầu `published_only=False` trả trạng thái `failed`.
+`agent/agents/policy/graph.py` triển khai agent bằng LangGraph; worker retrieval và state cũng nằm trong `agent/agents/policy/`. Luồng hiện tại là `classify → retrieve_policy → answer_with_evidence`, nhánh truy xuất lỗi/không có kết quả đi qua `no_evidence`, còn câu hỏi ngoài phạm vi đi qua `clarify`. Node retrieval dùng `RetrievalPipeline`, áp dụng merchant scope cùng bộ lọc `doc_ids`, `policy_version` và `as_of_date` khi metadata có ngày hiệu lực/ngày publish. Node trả lời trích đoạn kèm nguồn; graph không tự phê duyệt hay từ chối yêu cầu trả hàng. Tạo graph bằng `PolicyAgentGraph(retrieval_pipeline)` rồi gọi `invoke("Tôi có thể đổi trả sản phẩm không?", merchant_id="shop-123")`. Cài dependency từ `requirements.txt`. Pipeline chỉ truy xuất phiên bản đã publish, nên yêu cầu `published_only=False` trả trạng thái `failed`.
 
 Node `clarify` kết thúc request hiện tại. Khi người dùng gửi câu trả lời, gọi `invoke()` lần nữa với message mới và cùng `conversation_id`; graph chạy lại từ `START` với `request_id` mới. Không nối cạnh `clarify → START`, vì graph sẽ lặp lại mà chưa có input mới.
 

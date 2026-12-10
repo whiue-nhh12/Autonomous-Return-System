@@ -1,1 +1,12 @@
 .env
+logs/runtime.jsonl
+logs/runtime.jsonl.*
+__pycache__/
+*.py[cod]
+
+# Cross-model orchestration runtime handoff artifacts
+.agent/handoff/SPEC.md
+.agent/handoff/execution.log
+.agent/handoff/last-message.md
+.agent/handoff/handoff-state.json
+.agent/handoff/*.tmp

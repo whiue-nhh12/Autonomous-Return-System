@@ -7,7 +7,7 @@ from typing import Any
 
 from agent.agents.order.graph import OrderAgentGraph
 from agent.agents.order.state.result import OrderAgentRequest
-from agent.core.state.shared import ChildAgentResult
+from shared.state import ChildAgentResult
 from agent.orchestration.state import ManagerGraphState
 
 _LOGGER = logging.getLogger(__name__)

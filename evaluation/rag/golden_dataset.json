@@ -1,0 +1,1156 @@
+[
+  {
+    "id": "Q01",
+    "category": "Single-Doc Retrieval",
+    "source_doc": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+    "question": "Tôi mua mỹ phẩm thuộc nhóm hàng hoá thương mại điện tử và đã mở nắp dùng thử 1 lần nhưng không thích. Tôi có được yêu cầu hoàn trả trong vòng 7 ngày không?",
+    "sample_answer": "Không. Theo mục 2 của CS-01, mỹ phẩm đã mở nắp hoặc qua sử dụng không được hoàn trả, trừ khi sản phẩm bị lỗi.",
+    "expected_chunks": [
+      "01_thuong_mai_dien_tu_hang_hoa.pdf#2"
+    ]
+  },
+  {
+    "id": "Q02",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+    "question": "Tôi mua một đơn hàng đồ gia dụng trị giá 2.500.000 VND thuộc nhóm hàng hoá thương mại điện tử và muốn trả hàng do bị móp vỡ. Yêu cầu chứng cứ bắt buộc là gì và thủ tục duyệt như thế nào?",
+    "sample_answer": "Đối với đơn hàng trên 2.000.000 VND, chứng cứ bắt buộc phải có video mở hàng cùng ảnh/video sản phẩm và bao bì (tối thiểu 2 ảnh). Yêu cầu này sẽ được duyệt thủ công (chỉ các đơn lỗi có chứng cứ từ 2 triệu VND trở xuống mới duyệt tự động).",
+    "expected_chunks": [
+      "01_thuong_mai_dien_tu_hang_hoa.pdf#4",
+      "01_thuong_mai_dien_tu_hang_hoa.pdf#6"
+    ]
+  },
+  {
+    "id": "Q03",
+    "category": "Numerical Calculation",
+    "source_doc": "02_do_dien_tu_cong_nghe.pdf",
+    "question": "Tôi mua một chiếc điện thoại giá 10.000.000 VND. Sau 5 ngày sử dụng, máy vẫn bình thường nhưng tôi muốn đổi ý trả lại. Tôi sẽ nhận lại được bao nhiêu tiền?",
+    "sample_answer": "Theo CS-02, đổi ý trong vòng 7 ngày đối với thiết bị điện tử áp dụng phí khấu hao từ 10% đến 20% giá trị. Do đó, bạn sẽ nhận lại từ 8.000.000 VND đến 9.000.000 VND sau khi máy đạt kiểm định kỹ thuật (thời gian xử lý 7 ngày làm việc).",
+    "expected_chunks": [
+      "02_do_dien_tu_cong_nghe.pdf#1",
+      "02_do_dien_tu_cong_nghe.pdf#5"
+    ]
+  },
+  {
+    "id": "Q04",
+    "category": "Account & Security Rules",
+    "source_doc": "02_do_dien_tu_cong_nghe.pdf",
+    "question": "Trước khi gửi trả lại một chiếc iPad, người mua cần hoàn tất các điều kiện kỹ thuật bắt buộc nào trên thiết bị?",
+    "sample_answer": "Người mua phải: 1. Đảm bảo đầy đủ hộp, phụ kiện, phiếu bảo hành; 2. Số IMEI/Serial trùng khớp đơn hàng; 3. Đã đăng xuất tài khoản iCloud/Google/Samsung và khôi phục cài đặt gốc; 4. Không có dấu hiệu rơi vỡ, vào nước hoặc can thiệp phần cứng.",
+    "expected_chunks": [
+      "02_do_dien_tu_cong_nghe.pdf#2"
+    ]
+  },
+  {
+    "id": "Q05",
+    "category": "Discount & Policy Exclusion",
+    "source_doc": "03_thoi_trang.pdf",
+    "question": "Tôi mua một chiếc áo sơ mi giảm giá 50% nhưng bị rộng. Tôi có được hoàn tiền không và phí vận chuyển gửi trả tính thế nào?",
+    "sample_answer": "Theo CS-03, hàng khuyến mãi từ 50% trở lên chỉ được đổi size và từ chối hoàn tiền. Khi đổi size không vừa, khách hàng chịu phí gửi trả 30.000 VND.",
+    "expected_chunks": [
+      "03_thoi_trang.pdf#1",
+      "03_thoi_trang.pdf#4",
+      "03_thoi_trang.pdf#5"
+    ]
+  },
+  {
+    "id": "Q06",
+    "category": "Time Boundary & Exclusions",
+    "source_doc": "04_thuc_pham_tuoi_song.pdf",
+    "question": "Tôi mua thực phẩm tươi sống giao lúc 8:00 sáng. Đến 11:00 sáng cùng ngày tôi phát hiện cá bị ôi thiu và chụp ảnh khiếu nại. Tôi có được hoàn tiền không?",
+    "sample_answer": "Không. Thời hạn khiếu nại đối với hàng tươi sống theo CS-04 là trong vòng 2 giờ kể từ khi nhận hàng. Việc khiếu nại sau 3 giờ sẽ bị hệ thống từ chối tự động (hoàn 0%).",
+    "expected_chunks": [
+      "04_thuc_pham_tuoi_song.pdf#1",
+      "04_thuc_pham_tuoi_song.pdf#5"
+    ]
+  },
+  {
+    "id": "Q07",
+    "category": "Abuse Prevention Rules",
+    "source_doc": "04_thuc_pham_tuoi_song.pdf",
+    "question": "Tài khoản của tôi đã yêu cầu hoàn tiền thành công 3 lần trong tháng này cho mặt hàng rau củ. Nếu lần thứ 4 tôi nhận rau bị dập, quy trình xử lý sẽ khác gì?",
+    "sample_answer": "Theo CS-04, mỗi tài khoản được hoàn tiền tự động tối đa 3 lần/tháng. Lần thứ 4 sẽ không được hoàn tiền tự động tức thì mà chuyển sang bộ phận duyệt thủ công (thời gian xử lý 3 ngày làm việc).",
+    "expected_chunks": [
+      "04_thuc_pham_tuoi_song.pdf#4",
+      "04_thuc_pham_tuoi_song.pdf#5"
+    ]
+  },
+  {
+    "id": "Q08",
+    "category": "Conditional Matrix Logic",
+    "source_doc": "05_ve_may_bay.pdf",
+    "question": "Khách hàng mua vé máy bay hạng Standard. Nếu hủy vé trước giờ bay 30 tiếng thì mức hoàn là bao nhiêu? Nếu hãng tự hủy chuyến thì sao?",
+    "sample_answer": "Theo CS-05: Hủy trước 24-72 giờ (30 tiếng) đối với hạng Standard được hoàn 60% tiền vé. Trường hợp hãng tự hủy chuyến, khách hàng được hoàn 100% tiền vé.",
+    "expected_chunks": [
+      "05_ve_may_bay.pdf#3",
+      "05_ve_may_bay.pdf#5"
+    ]
+  },
+  {
+    "id": "Q09",
+    "category": "Exception Cases",
+    "source_doc": "06_khach_san_dat_phong.pdf",
+    "question": "Tôi đặt phòng khách sạn theo dạng 'Giá không hoàn hủy'. Tuy nhiên do có bão lớn chính phủ ra lệnh cấm du lịch, tôi có được hoàn tiền không?",
+    "sample_answer": "Có. Theo CS-06, trường hợp bất khả kháng (thiên tai, dịch bệnh, lệnh cấm đi lại của cơ quan nhà nước) sẽ được hoàn 100% tiền phòng hoặc đổi ngày không mất phí, bất kể loại giá phòng.",
+    "expected_chunks": [
+      "06_khach_san_dat_phong.pdf#1",
+      "06_khach_san_dat_phong.pdf#3"
+    ]
+  },
+  {
+    "id": "Q10",
+    "category": "Multi-Doc Policy Logic",
+    "source_doc": "07_thue_bao_saas.pdf",
+    "question": "Tôi đăng ký gói SaaS CloudDesk theo năm. Sau 20 ngày sử dụng tôi muốn hủy gói thì chính sách hoàn tiền được tính ra sao?",
+    "sample_answer": "Do đã quá 14 ngày đầu, bạn sẽ được hoàn tiền theo tỷ lệ thời gian chưa sử dụng còn lại của năm trừ đi phí xử lý 5%. Yêu cầu được duyệt thủ công trong 5 ngày làm việc.",
+    "expected_chunks": [
+      "07_thue_bao_saas.pdf#1",
+      "07_thue_bao_saas.pdf#5"
+    ]
+  },
+  {
+    "id": "Q11",
+    "category": "Condition & Progress Check",
+    "source_doc": "08_khoa_hoc_truc_tuyen.pdf",
+    "question": "Tôi mua khóa học video EduViet được 5 ngày và đã xem hết 25% tổng số bài giảng. Tôi có đủ điều kiện hoàn 100% học phí không?",
+    "sample_answer": "Không. Mặc dù còn trong thời hạn 7 ngày, tiến độ học của bạn đã đạt 25% (ngưỡng tối đa cho phép là dưới 20%). Tỷ lệ hoàn tiền là 0% và bị từ chối tự động.",
+    "expected_chunks": [
+      "08_khoa_hoc_truc_tuyen.pdf#1",
+      "08_khoa_hoc_truc_tuyen.pdf#5"
+    ]
+  },
+  {
+    "id": "Q12",
+    "category": "Time & Status Logic",
+    "source_doc": "09_giao_do_an.pdf",
+    "question": "Đơn hàng FoodGo của tôi bị giao trễ 50 phút so với dự kiến. Tôi được bồi thường những gì và cần làm gì?",
+    "sample_answer": "Bạn được hoàn 100% phí giao hàng và nhận thêm 1 voucher 20.000 VND. Bạn phải gửi khiếu nại trên ứng dụng trong vòng 60 phút kể từ lúc giao hàng thành công.",
+    "expected_chunks": [
+      "09_giao_do_an.pdf#2",
+      "09_giao_do_an.pdf#3"
+    ]
+  },
+  {
+    "id": "Q13",
+    "category": "Fraud & Security Logic",
+    "source_doc": "10_vi_dien_tu_giao_dich_loi.pdf",
+    "question": "Tài khoản PayViet của tôi bị phát sinh giao dịch lạ 5.000.000 VND. Tôi đã vô tình cung cấp mã OTP cho một trang web giả mạo trước đó. PayViet có hoàn tiền cho tôi không?",
+    "sample_answer": "Không. Theo mục 4 của CS-10, giao dịch thất thoát do người dùng tự chia sẻ mã OTP/mật khẩu cho bên thứ ba sẽ không đủ điều kiện hoàn tiền.",
+    "expected_chunks": [
+      "10_vi_dien_tu_giao_dich_loi.pdf#4"
+    ]
+  },
+  {
+    "id": "Q14",
+    "category": "High Value Escalation Logic",
+    "source_doc": "10_vi_dien_tu_giao_dich_loi.pdf",
+    "question": "Giao dịch thanh toán trên PayViet bị lỗi trừ tiền nhưng đơn hàng thất bại với số tiền 25.000.000 VND. Thời gian và quy trình hoàn tiền diễn ra như thế nào?",
+    "sample_answer": "Do số tiền lỗi vượt quá 20.000.000 VND, giao dịch không hoàn tự động trong 24 giờ mà bắt buộc chuyển duyệt thủ công bởi bộ phận kiểm soát. Thời gian xử lý là 5 ngày làm việc.",
+    "expected_chunks": [
+      "10_vi_dien_tu_giao_dich_loi.pdf#5",
+      "10_vi_dien_tu_giao_dich_loi.pdf#6"
+    ]
+  },
+  {
+    "id": "Q15",
+    "category": "Multi-Doc Comparison",
+    "source_doc": "01_thuong_mai_dien_tu_hang_hoa.pdf, 03_thoi_trang.pdf, 08_khoa_hoc_truc_tuyen.pdf",
+    "question": "Thời hạn tiêu chuẩn để yêu cầu đổi trả/hoàn tiền giữa các ngành hàng: Hàng hoá thương mại điện tử, Thời trang, và Khóa học video khác nhau như thế nào?",
+    "sample_answer": "1. Hàng hóa thông thường (CS-01): 7 ngày kể từ khi nhận hàng.\n2. Thời trang & phụ kiện (CS-03): 14 ngày kể từ khi nhận hàng.\n3. Khóa học video (CS-08): 7 ngày kể từ khi đăng ký (điều kiện học dưới 20% nội dung).",
+    "expected_chunks": [
+      "01_thuong_mai_dien_tu_hang_hoa.pdf#1",
+      "03_thoi_trang.pdf#1",
+      "08_khoa_hoc_truc_tuyen.pdf#1"
+    ]
+  },
+  {
+    "id": "Q16",
+    "category": "Fee Structure Logic",
+    "source_doc": "01_thuong_mai_dien_tu_hang_hoa.pdf",
+    "question": "Tôi mua một sản phẩm gia dụng thuộc nhóm hàng hoá thương mại điện tử giá 400.000 VND. Sản phẩm còn nguyên vẹn nhưng tôi muốn đổi ý trả lại. Theo bảng tóm tắt quy tắc hoàn trả hàng hoá thương mại điện tử, tôi có bị trừ phí vận chuyển không, thời gian xử lý và cách duyệt ra sao?",
+    "sample_answer": "Bạn được hoàn 100% giá trị sản phẩm nhưng phải chịu phí vận chuyển gửi trả. Do giá trị đơn hàng dưới 500.000 VND, yêu cầu này sẽ được hệ thống duyệt tự động trong 5 ngày làm việc.",
+    "expected_chunks": [
+      "01_thuong_mai_dien_tu_hang_hoa.pdf#6"
+    ]
+  },
+  {
+    "id": "Q17",
+    "category": "Single-Doc Retrieval",
+    "source_doc": "02_do_dien_tu_cong_nghe.pdf",
+    "question": "Tôi mua tai nghe bluetooth bị lỗi do nhà sản xuất ở ngày thứ 12 sau khi nhận hàng. Theo quy định, tôi sẽ được xử lý đổi trả thế nào?",
+    "sample_answer": "Theo CS-02, lỗi NSX từ ngày 8 đến ngày 30 sẽ được hoàn tiền 100% hoặc đổi máy mới. Quy trình xử lý là 7 ngày làm việc và được duyệt thủ công.",
+    "expected_chunks": [
+      "02_do_dien_tu_cong_nghe.pdf#1",
+      "02_do_dien_tu_cong_nghe.pdf#5"
+    ]
+  },
+  {
+    "id": "Q18",
+    "category": "Exclusions Logic",
+    "source_doc": "03_thoi_trang.pdf",
+    "question": "Tôi mua một bộ đồ bơi và trang sức bấm tai tại cửa hàng thời trang. Sản phẩm còn nguyên tem mác nhưng không vừa, tôi có được trả hàng hoàn tiền không?",
+    "sample_answer": "Không. Theo mục 2 của CS-03, đồ lót, đồ bơi, khẩu trang và trang sức bấm tai không được hoàn trả vì lý do vệ sinh.",
+    "expected_chunks": [
+      "03_thoi_trang.pdf#2"
+    ]
+  },
+  {
+    "id": "Q19",
+    "category": "Single-Doc Retrieval",
+    "source_doc": "04_thuc_pham_tuoi_song.pdf",
+    "question": "Khi nhận sản phẩm thực phẩm đóng gói bị rách bao bì, tôi có cần phải đóng gói trả lại sản phẩm hỏng cho đơn vị giao hàng để nhận hoàn tiền không?",
+    "sample_answer": "Không. Theo mục 3 của CS-04, chính sách không yêu cầu trả lại hàng hỏng. Khách hàng chỉ cần cung cấp ảnh chụp sản phẩm lỗi kèm nhãn/hạn sử dụng để hệ thống hoàn tiền trực tiếp.",
+    "expected_chunks": [
+      "04_thuc_pham_tuoi_song.pdf#3"
+    ]
+  },
+  {
+    "id": "Q20",
+    "category": "Matrix Table Lookup",
+    "source_doc": "05_ve_may_bay.pdf",
+    "question": "Tôi mua vé máy bay hạng Saver (tiết kiệm) của TravelViet nhưng muốn hủy vé trước 5 ngày khởi hành. Tôi nhận lại được gì?",
+    "sample_answer": "Theo CS-05, hạng Saver không được hoàn tiền vé khi khách tự hủy, bất kể hủy trước bao lâu. Bạn chỉ được hoàn lại khoản thuế và phí sân bay.",
+    "expected_chunks": [
+      "05_ve_may_bay.pdf#1",
+      "05_ve_may_bay.pdf#5"
+    ]
+  },
+  {
+    "id": "Q21",
+    "category": "Single-Doc Retrieval",
+    "source_doc": "06_khach_san_dat_phong.pdf",
+    "question": "Tôi đặt phòng khách sạn dạng 'Giá linh hoạt'. Nếu tôi hủy phòng trước giờ nhận phòng 24 tiếng (mốc chuẩn 14:00) thì sẽ bị phạt thế nào?",
+    "sample_answer": "Hủy dưới 48 giờ đối với 'Giá linh hoạt' sẽ bị mất 100% tiền phòng của đêm đầu tiên (chỉ hủy trước 48 giờ mới được hoàn 100%).",
+    "expected_chunks": [
+      "06_khach_san_dat_phong.pdf#1",
+      "06_khach_san_dat_phong.pdf#2",
+      "06_khach_san_dat_phong.pdf#5"
+    ]
+  },
+  {
+    "id": "Q22",
+    "category": "Policy Exception",
+    "source_doc": "06_khach_san_dat_phong.pdf",
+    "question": "Khách sạn bị Overbooking (quá tải phòng) khiến tôi không thể nhận phòng đã đặt. StayViet xử lý bồi hoàn cho tôi như thế nào?",
+    "sample_answer": "StayViet sẽ hoàn 100% tiền phòng cho bạn và đồng thời hỗ trợ tìm phòng thay thế.",
+    "expected_chunks": [
+      "06_khach_san_dat_phong.pdf#3"
+    ]
+  },
+  {
+    "id": "Q23",
+    "category": "Duplicate Payment Logic",
+    "source_doc": "07_thue_bao_saas.pdf",
+    "question": "Tôi lỡ bấm thanh toán 2 lần cho cùng 1 tháng sử dụng phần mềm CloudDesk. Khoản thanh toán trùng có được hoàn trả không và mất bao lâu?",
+    "sample_answer": "Có. Theo CS-07, giao dịch thanh toán trùng một kỳ sẽ được hoàn 100% khoản trùng bất kể thời gian. Thời gian xử lý tự động từ 1 đến 3 ngày làm việc.",
+    "expected_chunks": [
+      "07_thue_bao_saas.pdf#3",
+      "07_thue_bao_saas.pdf#5"
+    ]
+  },
+  {
+    "id": "Q24",
+    "category": "Course Live Policy",
+    "source_doc": "08_khoa_hoc_truc_tuyen.pdf",
+    "question": "Tôi đăng ký khóa học Zoom trực tiếp nhưng báo hủy trước ngày khai giảng 1 ngày. Mức hoàn tiền được tính thế nào?",
+    "sample_answer": "Theo CS-08, hủy trong vòng 3 ngày trước khai giảng sẽ được hoàn theo số buổi chưa học nhưng trừ đi 10% phí. Thời gian duyệt thủ công trong 7 ngày làm việc.",
+    "expected_chunks": [
+      "08_khoa_hoc_truc_tuyen.pdf#2",
+      "08_khoa_hoc_truc_tuyen.pdf#5"
+    ]
+  },
+  {
+    "id": "Q25",
+    "category": "Order Cancellation Logic",
+    "source_doc": "09_giao_do_an.pdf",
+    "question": "Tôi đặt đồ ăn trên FoodGo nhưng tài xế đã đến quán và lấy hàng đi giao. Lúc này tôi bấm hủy đơn thì có được hoàn tiền không?",
+    "sample_answer": "Không. Theo mục 1 của CS-09, một khi quán đã chế biến hoặc tài xế đã lấy hàng thì đơn hàng không thể hủy và không được hoàn tiền.",
+    "expected_chunks": [
+      "09_giao_do_an.pdf#1"
+    ]
+  },
+  {
+    "id": "Q26",
+    "category": "Money Transfer Error",
+    "source_doc": "10_vi_dien_tu_giao_dich_loi.pdf",
+    "question": "Tôi dùng ví PayViet chuyển nhầm tiền cho người lạ. PayViet có tự động thu hồi và hoàn lại tiền cho tôi không?",
+    "sample_answer": "Không. PayViet không hoàn tiền tự động cho giao dịch chuyển nhầm. PayViet chỉ hỗ trợ liên hệ người nhận, việc hoàn trả phụ thuộc hoàn toàn vào sự đồng ý của người nhận.",
+    "expected_chunks": [
+      "10_vi_dien_tu_giao_dich_loi.pdf#3"
+    ]
+  },
+  {
+    "id": "Q27",
+    "category": "Multi-Doc Comparison",
+    "source_doc": "02_do_dien_tu_cong_nghe.pdf, 06_khach_san_dat_phong.pdf",
+    "question": "So sánh cách xử lý khi khách hàng 'đổi ý/hủy phòng' giữa mua thiết bị điện tử (CS-02) và đặt phòng khách sạn giá linh hoạt (CS-06) trong khung thời gian tiêu chuẩn?",
+    "sample_answer": "1. Thiết bị điện tử (CS-02): Đổi ý trong 7 ngày được trả hàng nhưng trừ phí khấu hao 10%-20%.\n2. Khách sạn giá linh hoạt (CS-06): Hủy trước 48 giờ được hoàn 100% tiền (không bị trừ phí), nếu hủy dưới 48 giờ thì mất tiền 1 đêm đầu.",
+    "expected_chunks": [
+      "02_do_dien_tu_cong_nghe.pdf#1",
+      "06_khach_san_dat_phong.pdf#1",
+      "06_khach_san_dat_phong.pdf#5"
+    ]
+  },
+  {
+    "id": "Q28",
+    "category": "Cross-category Exclusions",
+    "source_doc": "01_thuong_mai_dien_tu_hang_hoa.pdf, 02_do_dien_tu_cong_nghe.pdf, 05_ve_may_bay.pdf",
+    "question": "Liệt kê các trường hợp ngoại lệ bị từ chối hoàn tiền hoàn toàn (hoàn 0%) đối với: Hàng hóa E-commerce, Thiết bị điện tử, và Vé máy bay?",
+    "sample_answer": "1. E-commerce (CS-01): Sản phẩm đặt theo yêu cầu riêng, mã quà tặng, hàng thanh lý ghi 'không đổi trả'.\n2. Thiết bị điện tử (CS-02): Phần mềm, thẻ cào, key bản quyền đã kích hoạt hoặc máy bị khóa tài khoản/khóa mạng do khách.\n3. Vé máy bay (CS-05): Hủy sau giờ khởi hành (no-show) hoặc vé hạng Saver (chỉ hoàn thuế/phí).",
+    "expected_chunks": [
+      "01_thuong_mai_dien_tu_hang_hoa.pdf#5",
+      "02_do_dien_tu_cong_nghe.pdf#4",
+      "05_ve_may_bay.pdf#1",
+      "05_ve_may_bay.pdf#2"
+    ]
+  },
+  {
+    "id": "Q29",
+    "category": "Time Boundary & SLA Comparison",
+    "source_doc": "04_thuc_pham_tuoi_song.pdf, 09_giao_do_an.pdf, 10_vi_dien_tu_giao_dich_loi.pdf",
+    "question": "Khung thời gian tối đa để người dùng gửi khiếu nại/báo cáo lỗi đối với: Thực phẩm tươi sống, Dịch vụ giao đồ ăn, và Giao dịch gian lận ví điện tử là bao lâu?",
+    "sample_answer": "1. Thực phẩm tươi sống (CS-04): Trong vòng 2 giờ kể từ khi nhận.\n2. Giao đồ ăn FoodGo (CS-09): Trong vòng 60 phút kể từ lúc giao thành công.\n3. Giao dịch gian lận PayViet (CS-10): Trong vòng 48 giờ kể từ thời điểm phát sinh giao dịch.",
+    "expected_chunks": [
+      "04_thuc_pham_tuoi_song.pdf#1",
+      "09_giao_do_an.pdf#2",
+      "10_vi_dien_tu_giao_dich_loi.pdf#4"
+    ]
+  },
+  {
+    "id": "Q30",
+    "category": "Edge Case & Automated Approval",
+    "source_doc": "01_thuong_mai_dien_tu_hang_hoa.pdf, 07_thue_bao_saas.pdf, 09_giao_do_an.pdf",
+    "question": "Theo chính sách hoàn trả hàng hoá thương mại điện tử, thuê bao SaaS và giao đồ ăn, những trường hợp nào được hệ thống xử lý duyệt hoàn tiền tự động mà không cần qua nhân viên duyệt thủ công?",
+    "sample_answer": "Các trường hợp được duyệt tự động gồm:\n1. CS-01: Đơn hàng lỗi/giao sai có chứng cứ trị giá <= 2.000.000 VND, hoặc đơn đổi ý hàng nguyên vẹn <= 500.000 VND.\n2. CS-07: Hủy gói tháng trong 7 ngày, gói năm trong 14 ngày đầu, hoặc thanh toán trùng/gia hạn sau khi đã hủy.\n3. CS-09: Hủy đơn trước khi quán xác nhận, thiếu/sai món có ảnh chứng cứ, hoặc giao trễ > 45 phút.",
+    "expected_chunks": [
+      "01_thuong_mai_dien_tu_hang_hoa.pdf#6",
+      "07_thue_bao_saas.pdf#3",
+      "07_thue_bao_saas.pdf#5",
+      "09_giao_do_an.pdf#3",
+      "09_giao_do_an.pdf#5"
+    ]
+  },
+  {
+    "id": "Q31",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "11_noi_that_hang_cong_kenh.pdf",
+    "expected_chunks": [
+      "11_noi_that_hang_cong_kenh.pdf#2",
+      "11_noi_that_hang_cong_kenh.pdf#4"
+    ],
+    "question": "Một chiếc tủ còn nguyên kiện nhưng tôi mới nhận cách đây 6 ngày. Mốc nào quyết định thời hạn đổi ý và cần chuẩn bị loại ảnh nào?",
+    "sample_answer": "Có thể yêu cầu trong 7 ngày tính từ bàn giao hoặc lắp đặt thành công theo biên bản. Cần ảnh toàn cảnh, ảnh cận cảnh lỗi (nếu có), tối thiểu 3 ảnh và ảnh nhãn kiện hàng."
+  },
+  {
+    "id": "Q32",
+    "category": "Numerical Calculation",
+    "source_doc": "11_noi_that_hang_cong_kenh.pdf",
+    "expected_chunks": [
+      "11_noi_that_hang_cong_kenh.pdf#5",
+      "11_noi_that_hang_cong_kenh.pdf#8"
+    ],
+    "question": "Tủ nguyên kiện giá 4.200.000 VND giao ở Hà Nội, tôi đổi ý sau 3 ngày thì dự kiến nhận lại bao nhiêu và ai duyệt?",
+    "sample_answer": "Trừ phí vận chuyển chiều về nội thành 150.000 VND, số tiền nhận là 4.050.000 VND. Yêu cầu đổi ý được duyệt thủ công, ví dụ chính sách nêu thời gian 7 ngày làm việc."
+  },
+  {
+    "id": "Q33",
+    "category": "Evidence & Approval Workflow",
+    "source_doc": "12_me_va_be_sua_ta.pdf",
+    "expected_chunks": [
+      "12_me_va_be_sua_ta.pdf#2",
+      "12_me_va_be_sua_ta.pdf#4"
+    ],
+    "question": "Tôi khiếu nại lon sữa có vón cục thì cần giữ lại gì, và số lô phải đối chiếu với đâu?",
+    "sample_answer": "Cần giữ nguyên lon và mẫu để nhân viên kiểm tra trong 48 giờ; số lô trên sản phẩm phải trùng số lô trên phiếu giao hàng. Đơn từ 1.500.000 VND cần video mở hộp."
+  },
+  {
+    "id": "Q34",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "12_me_va_be_sua_ta.pdf",
+    "expected_chunks": [
+      "12_me_va_be_sua_ta.pdf#3",
+      "12_me_va_be_sua_ta.pdf#5"
+    ],
+    "question": "Đơn sữa 1.380.000 VND được giao khi hạn dùng còn 2 tháng. Nếu ảnh nhãn và số lô hợp lệ thì hoàn thế nào?",
+    "sample_answer": "Được hoàn 100% giá trị và phí vận chuyển. Vì đơn không quá 1.500.000 VND, yêu cầu có chứng cứ được duyệt tự động trong 3 ngày làm việc."
+  },
+  {
+    "id": "Q35",
+    "category": "Evidence & Approval Workflow",
+    "source_doc": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+    "expected_chunks": [
+      "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf#2",
+      "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf#4"
+    ],
+    "question": "Serum gây kích ứng sau khi mở nắp; tôi có 10 ngày để gửi yêu cầu và giấy khám phải đáp ứng mốc nào?",
+    "sample_answer": "Yêu cầu cần gửi trong 10 ngày kể từ khi nhận hàng và kèm giấy khám da liễu có ngày khám nằm trong 10 ngày kể từ ngày nhận. Cần ảnh sản phẩm, bao bì, số lô và tem chống hàng giả."
+  },
+  {
+    "id": "Q36",
+    "category": "Numerical Calculation",
+    "source_doc": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+    "expected_chunks": [
+      "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf#3",
+      "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf#5",
+      "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf#9"
+    ],
+    "question": "Máy rửa mặt giá 2.400.000 VND đã kích hoạt bảo hành, tôi đổi ý ngày thứ 5. Tính tiền hoàn sau khấu hao và thời gian duyệt?",
+    "sample_answer": "Khấu hao 15% tương đương 360.000 VND, nên hoàn 2.040.000 VND. Theo ví dụ, duyệt thủ công trong 7 ngày làm việc."
+  },
+  {
+    "id": "Q37",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "14_sach_van_phong_pham_suu_tam.pdf",
+    "expected_chunks": [
+      "14_sach_van_phong_pham_suu_tam.pdf#2",
+      "14_sach_van_phong_pham_suu_tam.pdf#3"
+    ],
+    "question": "Blind box đã bóc seal thì còn được đổi ý trong 3 ngày không? Còn sách bị in thiếu trang thì sao?",
+    "sample_answer": "Blind box phải còn nguyên seal hoặc màng co và yêu cầu trong 3 ngày, nên đã bóc seal không đủ điều kiện đổi ý. Sách lỗi in như thiếu trang có thể yêu cầu trong 15 ngày."
+  },
+  {
+    "id": "Q38",
+    "category": "Evidence & Approval Workflow",
+    "source_doc": "14_sach_van_phong_pham_suu_tam.pdf",
+    "expected_chunks": [
+      "14_sach_van_phong_pham_suu_tam.pdf#4",
+      "14_sach_van_phong_pham_suu_tam.pdf#5"
+    ],
+    "question": "Nếu một đơn sách bị lỗi in, tôi cần cung cấp chứng cứ gì và trường hợp nào phải chuyển kiểm tra thủ công?",
+    "sample_answer": "Cần ảnh trang lỗi và ảnh mã ISBN. Đơn có giá trị trên 1.000.000 VND được duyệt thủ công trong 5 ngày làm việc; thấp hơn hoặc bằng ngưỡng được duyệt tự động trong 3 ngày."
+  },
+  {
+    "id": "Q39",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "15_thiet_bi_y_te_va_tpcn.pdf",
+    "expected_chunks": [
+      "15_thiet_bi_y_te_va_tpcn.pdf#2",
+      "15_thiet_bi_y_te_va_tpcn.pdf#6"
+    ],
+    "question": "Tôi đã bóc seal hộp thực phẩm chức năng rồi đổi ý, dù mới nhận 2 ngày. Chính sách có nhận trả không?",
+    "sample_answer": "Không nhận đổi ý với thực phẩm chức năng đã bóc seal. Ngoại lệ được nêu cho trường hợp phát hiện dị vật hoặc hết hạn."
+  },
+  {
+    "id": "Q40",
+    "category": "Evidence & Approval Workflow",
+    "source_doc": "15_thiet_bi_y_te_va_tpcn.pdf",
+    "expected_chunks": [
+      "15_thiet_bi_y_te_va_tpcn.pdf#3",
+      "15_thiet_bi_y_te_va_tpcn.pdf#4",
+      "15_thiet_bi_y_te_va_tpcn.pdf#5"
+    ],
+    "question": "Máy đo huyết áp báo sai số và đơn giá 2.600.000 VND. Cần chứng cứ nào và hồ sơ được xử lý tự động hay thủ công?",
+    "sample_answer": "Cần video thao tác đo thử ít nhất 2 lần; đơn từ 2.000.000 VND còn cần video mở hộp. Lỗi trên 2.500.000 VND được duyệt thủ công trong 7 ngày làm việc."
+  },
+  {
+    "id": "Q41",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "16_phu_tung_xe_phu_kien_oto.pdf",
+    "expected_chunks": [
+      "16_phu_tung_xe_phu_kien_oto.pdf#2",
+      "16_phu_tung_xe_phu_kien_oto.pdf#4"
+    ],
+    "question": "Tôi đã lắp phụ tùng lên xe rồi mới phát hiện không tương thích. Có thể gửi yêu cầu bằng ảnh tự chụp không?",
+    "sample_answer": "Nếu đã lắp, chỉ được xét khi có biên bản gara xác nhận lỗi; cần biên bản có đóng dấu và ảnh phụ tùng sau khi tháo. Thiếu biên bản sẽ thuộc trường hợp ngoại lệ."
+  },
+  {
+    "id": "Q42",
+    "category": "Numerical Calculation",
+    "source_doc": "16_phu_tung_xe_phu_kien_oto.pdf",
+    "expected_chunks": [
+      "16_phu_tung_xe_phu_kien_oto.pdf#3",
+      "16_phu_tung_xe_phu_kien_oto.pdf#5",
+      "16_phu_tung_xe_phu_kien_oto.pdf#9"
+    ],
+    "question": "Tôi chọn nhầm đời xe với camera hành trình giá 2.800.000 VND, trả ngày thứ 5. Sau phí kiểm định và vận chuyển 40.000 VND còn lại bao nhiêu?",
+    "sample_answer": "Hoàn 2.800.000 trừ phí kiểm định 150.000 và vận chuyển 40.000, còn 2.610.000 VND; duyệt thủ công."
+  },
+  {
+    "id": "Q43",
+    "category": "Edge Case & Exception",
+    "source_doc": "17_hang_quoc_te_cross_border.pdf",
+    "expected_chunks": [
+      "17_hang_quoc_te_cross_border.pdf#2",
+      "17_hang_quoc_te_cross_border.pdf#3",
+      "17_hang_quoc_te_cross_border.pdf#5"
+    ],
+    "question": "Đơn quốc tế chưa tới sau 46 ngày từ lúc đặt. Tôi có phải gửi hàng về không và các khoản nào được hoàn?",
+    "sample_answer": "Có thể yêu cầu hoàn tiền khi chưa nhận hàng sau 45 ngày mà không cần gửi trả. Chính sách quy định hoàn 100% toàn đơn gồm phí vận chuyển; đơn cross-border được duyệt thủ công trong 10-15 ngày làm việc."
+  },
+  {
+    "id": "Q44",
+    "category": "Numerical Calculation",
+    "source_doc": "17_hang_quoc_te_cross_border.pdf",
+    "expected_chunks": [
+      "17_hang_quoc_te_cross_border.pdf#3",
+      "17_hang_quoc_te_cross_border.pdf#5",
+      "17_hang_quoc_te_cross_border.pdf#9"
+    ],
+    "question": "Áo khoác quốc tế giá 1.500.000 VND, thuế và thông quan 180.000, phí vận chuyển quốc tế 220.000. Tôi đổi ý ngày thứ 6, số tiền ròng theo ví dụ là bao nhiêu?",
+    "sample_answer": "Theo ví dụ, hoàn giá sản phẩm 1.500.000 trừ phí gửi trả nội địa 60.000, nhận 1.440.000 VND. Thuế, phí thông quan và phí vận chuyển quốc tế không hoàn khi đổi ý."
+  },
+  {
+    "id": "Q45",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "18_hang_dat_truoc_va_custom.pdf",
+    "expected_chunks": [
+      "18_hang_dat_truoc_va_custom.pdf#2",
+      "18_hang_dat_truoc_va_custom.pdf#5"
+    ],
+    "question": "Tôi đặt trước hàng 5 triệu đồng, cọc 30%, rồi hủy sau khi bắt đầu sản xuất khi còn 20 ngày đến lịch giao. Tiền cọc mất và được trả bao nhiêu?",
+    "sample_answer": "Tiền cọc là 1.500.000 VND. Hủy ở mốc này bị phạt 30% cọc (450.000 VND), hoàn 1.050.000 VND; ví dụ nêu duyệt tự động trong 5 ngày làm việc."
+  },
+  {
+    "id": "Q46",
+    "category": "Evidence & Approval Workflow",
+    "source_doc": "18_hang_dat_truoc_va_custom.pdf",
+    "expected_chunks": [
+      "18_hang_dat_truoc_va_custom.pdf#3",
+      "18_hang_dat_truoc_va_custom.pdf#4",
+      "18_hang_dat_truoc_va_custom.pdf#6"
+    ],
+    "question": "Người bán giao trễ 8 ngày so với cam kết và sản phẩm gia công khác thông số đã chốt. Bằng cách nào chứng minh thông số thỏa thuận?",
+    "sample_answer": "Giao trễ quá 7 ngày cho phép hủy và hoàn 100%; sản phẩm khác thông số được hoàn 100% hoặc sản xuất lại miễn phí. Thông số và mọi thay đổi cần được xác nhận qua chat ShopViet; lưu ảnh đối chiếu thiết kế và ảnh chụp xác nhận đơn."
+  },
+  {
+    "id": "Q47",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "19_voucher_evoucher_ve_su_kien.pdf",
+    "expected_chunks": [
+      "19_voucher_evoucher_ve_su_kien.pdf#2",
+      "19_voucher_evoucher_ve_su_kien.pdf#5"
+    ],
+    "question": "E-voucher chưa dùng, mua cách đây 5 ngày nhưng chỉ còn hiệu lực 20 ngày. Có đáp ứng điều kiện hoàn không?",
+    "sample_answer": "Không. E-voucher chưa quy đổi chỉ được hoàn trong 7 ngày nếu còn ít nhất 30 ngày hiệu lực; trường hợp này chỉ còn 20 ngày."
+  },
+  {
+    "id": "Q48",
+    "category": "Numerical Calculation",
+    "source_doc": "19_voucher_evoucher_ve_su_kien.pdf",
+    "expected_chunks": [
+      "19_voucher_evoucher_ve_su_kien.pdf#3",
+      "19_voucher_evoucher_ve_su_kien.pdf#5",
+      "19_voucher_evoucher_ve_su_kien.pdf#9"
+    ],
+    "question": "Hai vé hòa nhạc giá 1.200.000 VND mỗi vé được hủy khi còn 20 ngày. Sau phí xử lý, tổng tiền nhận là bao nhiêu?",
+    "sample_answer": "Mỗi vé hoàn 80%, tức 960.000 VND, trừ phí 20.000 VND còn 940.000 VND. Hai vé nhận tổng cộng 1.880.000 VND."
+  },
+  {
+    "id": "Q49",
+    "category": "Evidence & Approval Workflow",
+    "source_doc": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+    "expected_chunks": [
+      "20_hang_xa_xi_trang_suc_dong_ho.pdf#2",
+      "20_hang_xa_xi_trang_suc_dong_ho.pdf#4",
+      "20_hang_xa_xi_trang_suc_dong_ho.pdf#5"
+    ],
+    "question": "Đồng hồ 25 triệu còn nguyên tem và hộp, tôi muốn đổi ý ngày thứ 2. Video mở kiện cần thể hiện gì và đơn đi qua bước duyệt nào?",
+    "sample_answer": "Cần video mở hộp 360 độ liền mạch, không cắt ghép, thể hiện mã vận đơn, niêm phong và tem kiểm định; kèm ảnh số seri, thẻ bảo hành và hóa đơn. Mọi đơn hàng xa xỉ được kiểm định độc lập và duyệt thủ công trong 7-10 ngày làm việc."
+  },
+  {
+    "id": "Q50",
+    "category": "Edge Case & Exception",
+    "source_doc": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+    "expected_chunks": [
+      "20_hang_xa_xi_trang_suc_dong_ho.pdf#3",
+      "20_hang_xa_xi_trang_suc_dong_ho.pdf#5",
+      "20_hang_xa_xi_trang_suc_dong_ho.pdf#6"
+    ],
+    "question": "Tôi trả túi xa xỉ vì đổi ý vào ngày thứ 5, dù chưa dùng. Có được hoàn một phần không?",
+    "sample_answer": "Không. Đổi ý chỉ được chấp nhận trong 3 ngày; yêu cầu ngày thứ 5 bị từ chối. Sản phẩm đã đeo hoặc dùng cũng không được hoàn."
+  },
+  {
+    "id": "Q51",
+    "category": "Versioned Policy Logic",
+    "source_doc": "27_shopviet_hang_hoa_v1.pdf, 28_shopviet_hang_hoa_v2.pdf",
+    "expected_chunks": [
+      "27_shopviet_hang_hoa_v1.pdf#2",
+      "28_shopviet_hang_hoa_v2.pdf#2",
+      "27_shopviet_hang_hoa_v1.pdf#5",
+      "28_shopviet_hang_hoa_v2.pdf#5"
+    ],
+    "question": "Đơn hàng hóa thông thường ngày thứ 10 còn nguyên trạng: so với bản v1, bản v2 thay đổi điều gì về hạn trả?",
+    "sample_answer": "Bản v1 cho yêu cầu trong 7 ngày, còn v2 kéo dài thành 15 ngày kể từ khi nhận hàng. Ngày thứ 10 nằm trong hạn của v2 nhưng quá hạn v1."
+  },
+  {
+    "id": "Q52",
+    "category": "Versioned Policy Logic",
+    "source_doc": "27_shopviet_hang_hoa_v1.pdf, 28_shopviet_hang_hoa_v2.pdf",
+    "expected_chunks": [
+      "27_shopviet_hang_hoa_v1.pdf#4",
+      "27_shopviet_hang_hoa_v1.pdf#5",
+      "28_shopviet_hang_hoa_v2.pdf#4",
+      "28_shopviet_hang_hoa_v2.pdf#5"
+    ],
+    "question": "Với hàng hóa lỗi giá 2.500.000 VND, tại sao cùng loại hồ sơ có thể cần video nhưng cách duyệt khác giữa v1 và v2?",
+    "sample_answer": "Ở v1, video mở hàng bắt buộc trên 2.000.000 VND và ngưỡng duyệt tự động là tối đa 2.000.000, nên 2,5 triệu cần video và duyệt thủ công. V2 yêu cầu video trên 1.000.000 nhưng cho lỗi có chứng cứ tối đa 3.000.000 duyệt tự động."
+  },
+  {
+    "id": "Q53",
+    "category": "Versioned Policy Logic",
+    "source_doc": "29_shopviet_phi_van_chuyen_hoan_tra_v1.pdf, 30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+    "expected_chunks": [
+      "29_shopviet_phi_van_chuyen_hoan_tra_v1.pdf#4",
+      "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf#4",
+      "29_shopviet_phi_van_chuyen_hoan_tra_v1.pdf#8",
+      "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf#9"
+    ],
+    "question": "Tôi tự gửi hàng trả khác tỉnh với phí 55.000 VND. Đối chiếu chính sách phí phiên bản 1 và 2: được hỗ trợ bao nhiêu, nhận ở đâu?",
+    "sample_answer": "V1 hỗ trợ 40.000 Xu, hạn 3 tháng. V2 hỗ trợ 50.000 VND, nhận qua Ví PayViet hoặc ShopViet Xu; Xu hạn 2 tháng."
+  },
+  {
+    "id": "Q54",
+    "category": "Versioned Policy Logic",
+    "source_doc": "29_shopviet_phi_van_chuyen_hoan_tra_v1.pdf, 30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+    "expected_chunks": [
+      "29_shopviet_phi_van_chuyen_hoan_tra_v1.pdf#2",
+      "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf#2",
+      "29_shopviet_phi_van_chuyen_hoan_tra_v1.pdf#8",
+      "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf#9"
+    ],
+    "question": "Nếu shipper đã lỡ hẹn lấy hàng, số lần lấy lại tối đa trong chính sách phí trả hàng hiện hành là bao nhiêu và v1 cho phép mấy lần?",
+    "sample_answer": "V1 hỗ trợ tối đa 2 lần lấy trong 3 ngày; v2 hiện hành tăng lên tối đa 3 lần trong 3 ngày."
+  },
+  {
+    "id": "Q55",
+    "category": "Multi-Doc Comparison",
+    "source_doc": "27_shopviet_hang_hoa_v1.pdf, 28_shopviet_hang_hoa_v2.pdf",
+    "expected_chunks": [
+      "27_shopviet_hang_hoa_v1.pdf#5",
+      "28_shopviet_hang_hoa_v2.pdf#5",
+      "28_shopviet_hang_hoa_v2.pdf#10"
+    ],
+    "question": "Với hàng lỗi 2,5 triệu, hãy so sánh ngưỡng duyệt tự động và thời gian xử lý giữa CS-27 phiên bản cũ và mới.",
+    "sample_answer": "V1 duyệt tự động tối đa 2 triệu nên đơn 2,5 triệu phải duyệt thủ công; xử lý lỗi/giao sai trong 5 ngày làm việc. V2 nâng ngưỡng tự động lên 3 triệu và rút thời gian xử lý còn 3 ngày."
+  },
+  {
+    "id": "Q56",
+    "category": "Multi-Doc Comparison",
+    "source_doc": "29_shopviet_phi_van_chuyen_hoan_tra_v1.pdf, 30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+    "expected_chunks": [
+      "29_shopviet_phi_van_chuyen_hoan_tra_v1.pdf#4",
+      "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf#4",
+      "29_shopviet_phi_van_chuyen_hoan_tra_v1.pdf#5",
+      "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf#5"
+    ],
+    "question": "Chính sách phiên bản 2 có thay đổi gì về chứng từ cần có để nhận hỗ trợ phí tự gửi hàng so với phiên bản 1?",
+    "sample_answer": "Điều kiện chính vẫn gồm yêu cầu được chấp nhận hoàn tiền, mã vận đơn hợp lệ có trạng thái giao thành công và đơn ban đầu không do người bán tự vận chuyển. Mức hỗ trợ/đầu nhận thay đổi: v1 hoàn Xu, v2 cho chọn ví hoặc Xu."
+  },
+  {
+    "id": "Q57",
+    "category": "Versioned Policy Logic",
+    "source_doc": "27_shopviet_hang_hoa_v1.pdf, 28_shopviet_hang_hoa_v2.pdf",
+    "expected_chunks": [
+      "27_shopviet_hang_hoa_v1.pdf#2",
+      "28_shopviet_hang_hoa_v2.pdf#2",
+      "27_shopviet_hang_hoa_v1.pdf#9",
+      "28_shopviet_hang_hoa_v2.pdf#9"
+    ],
+    "question": "Tôi đổi ý trả hộp đồ chơi ở ngày thứ 10. Kết quả theo ví dụ của bản cũ và bản hiện hành khác nhau ra sao?",
+    "sample_answer": "Bản v1 từ chối vì quá hạn 7 ngày. Bản v2 chấp nhận trong hạn 15 ngày nếu hàng đáp ứng điều kiện; ví dụ của v2 cho phép trả hộp đồ chơi 400.000 VND ở ngày thứ 10."
+  },
+  {
+    "id": "Q58",
+    "category": "Versioned Policy Logic",
+    "source_doc": "29_shopviet_phi_van_chuyen_hoan_tra_v1.pdf, 30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+    "expected_chunks": [
+      "29_shopviet_phi_van_chuyen_hoan_tra_v1.pdf#3",
+      "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf#3",
+      "29_shopviet_phi_van_chuyen_hoan_tra_v1.pdf#6",
+      "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf#6"
+    ],
+    "question": "Tôi chỉ trả một món trong đơn và tự thu xếp gửi. Phí vận chuyển ban đầu có được hoàn theo cả hai bản CS-28 không?",
+    "sample_answer": "Không. Cả hai phiên bản quy định phí vận chuyển ban đầu chỉ được hoàn khi trả toàn bộ đơn và được hoàn đủ giá trị đã thanh toán; trả một phần thì phí ban đầu không được hoàn."
+  },
+  {
+    "id": "Q59",
+    "category": "Cross-Cutting Policy",
+    "source_doc": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+    "expected_chunks": [
+      "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf#2",
+      "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf#3"
+    ],
+    "question": "Khi tiền hoàn đã được chấp nhận, tôi có thể yêu cầu chuyển sang tài khoản khác và ngày nghỉ có tính vào thời gian hoàn không?",
+    "sample_answer": "Tiền hoàn về kênh thanh toán gốc, trừ ngoại lệ ở mục 6. Thời gian được tính từ lúc chấp nhận, không tính thứ Bảy, Chủ nhật và ngày lễ."
+  },
+  {
+    "id": "Q60",
+    "category": "Numerical Calculation",
+    "source_doc": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+    "expected_chunks": [
+      "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf#4",
+      "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf#7"
+    ],
+    "question": "Đơn có món A 600.000 và món B 400.000 VND, dùng voucher 100.000. Nếu chỉ trả A thì hoàn bao nhiêu và phí ship ban đầu có về không?",
+    "sample_answer": "Voucher phân bổ theo tỷ lệ 60:40, nên A chịu 60.000 VND giảm giá. Hoàn 540.000 VND; phí vận chuyển ban đầu không hoàn khi chỉ trả một phần đơn."
+  },
+  {
+    "id": "Q61",
+    "category": "Cross-Cutting Policy",
+    "source_doc": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+    "expected_chunks": [
+      "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf#5",
+      "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf#6"
+    ],
+    "question": "Thẻ thanh toán ban đầu đã đóng, còn voucher đã dùng hết hạn. Tiền và ưu đãi được xử lý ra sao?",
+    "sample_answer": "Sau khi xác minh danh tính, tiền có thể hoàn về Ví PayViet nếu không còn tài khoản ngân hàng hoặc thẻ gốc. Voucher gốc hết hạn được hoàn lại dưới dạng voucher mới hạn 30 ngày; Xu đã dùng được hoàn lại dưới dạng Xu, hạn 2 tháng."
+  },
+  {
+    "id": "Q62",
+    "category": "Evidence & Approval Workflow",
+    "source_doc": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+    "expected_chunks": [
+      "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf#2",
+      "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf#3"
+    ],
+    "question": "Người bán muốn khiếu nại tình trạng hàng trả về thì có bao nhiêu thời gian và cần gửi gì?",
+    "sample_answer": "Người bán có 48 giờ từ khi nhận hàng hoàn trả để khiếu nại, kèm ảnh hoặc video đối chiếu tình trạng hàng lúc nhận lại với lúc giao đi. Khiếu nại muộn không được tiếp nhận."
+  },
+  {
+    "id": "Q63",
+    "category": "Cross-Cutting Policy",
+    "source_doc": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf, 33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+    "expected_chunks": [
+      "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf#4",
+      "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf#3",
+      "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf#6"
+    ],
+    "question": "Sau phán quyết tranh chấp, ai quyết định mức khấu hao và tiền hoàn sẽ về đâu?",
+    "sample_answer": "Điều kiện và mức hoàn theo chính sách ngành hàng liên quan; kênh nhận tiền và thời gian theo bảng CS-33. Nếu thẻ/tài khoản gốc không còn, có thể hoàn về Ví PayViet sau xác minh."
+  },
+  {
+    "id": "Q64",
+    "category": "Edge Case & Exception",
+    "source_doc": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf, 40_chinh_sach_bao_mat_va_chong_lam_dung.pdf",
+    "expected_chunks": [
+      "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf#5",
+      "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf#3"
+    ],
+    "question": "Người mua bị xác định đã gửi chứng cứ giả ba lần trong 12 tháng. Có thể bị hạn chế gì?",
+    "sample_answer": "Yêu cầu dùng chứng cứ giả bị từ chối và ghi nhận vi phạm. Ba vi phạm trong 12 tháng dẫn đến tạm khóa quyền gửi yêu cầu hoàn trả 90 ngày; CS-40 cũng nêu cấp 3 có thể khóa quyền này 90 ngày, vi phạm nghiêm trọng có thể khóa tài khoản vĩnh viễn."
+  },
+  {
+    "id": "Q65",
+    "category": "Evidence & Approval Workflow",
+    "source_doc": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+    "expected_chunks": [
+      "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf#4"
+    ],
+    "question": "Với hàng thông thường trên 2 triệu đồng, ảnh chụp màn hình lỗi có thay thế được video mở hàng và ảnh thật không?",
+    "sample_answer": "Không. Hàng thông thường cần tối thiểu 2 ảnh sản phẩm và bao bì; đơn trên 2.000.000 VND cần video mở hàng. Ảnh lỗi chụp từ màn hình là chứng cứ không hợp lệ."
+  },
+  {
+    "id": "Q66",
+    "category": "Evidence & Approval Workflow",
+    "source_doc": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+    "expected_chunks": [
+      "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf#5",
+      "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf#6"
+    ],
+    "question": "Tôi gửi chứng cứ cho nhân viên qua mạng xã hội, yêu cầu tự động bị từ chối thì có quyền đề nghị xem lại không?",
+    "sample_answer": "Chứng cứ phải gửi qua ứng dụng ShopViet; gửi ngoài kênh không được chấp nhận. Từ chối tự động có thể kháng nghị theo CS-34, và quyết định duyệt thủ công phải ghi lý do cùng điều khoản áp dụng."
+  },
+  {
+    "id": "Q67",
+    "category": "Cross-Cutting Policy",
+    "source_doc": "37_chinh_sach_bao_hanh_chinh_hang.pdf",
+    "expected_chunks": [
+      "37_chinh_sach_bao_hanh_chinh_hang.pdf#2",
+      "37_chinh_sach_bao_hanh_chinh_hang.pdf#4"
+    ],
+    "question": "Laptop gặp lỗi do nhà sản xuất ở tháng thứ 20, thời hạn bảo hành còn không và sửa tối đa bao lâu?",
+    "sample_answer": "Laptop được bảo hành 24 tháng tính từ ngày kích hoạt theo serial. Thời gian sửa chữa tối đa 15 ngày làm việc; quá hạn có thể được cấp máy mượn nếu trung tâm có sẵn."
+  },
+  {
+    "id": "Q68",
+    "category": "Edge Case & Exception",
+    "source_doc": "37_chinh_sach_bao_hanh_chinh_hang.pdf",
+    "expected_chunks": [
+      "37_chinh_sach_bao_hanh_chinh_hang.pdf#3",
+      "37_chinh_sach_bao_hanh_chinh_hang.pdf#5"
+    ],
+    "question": "Điện thoại còn hạn nhưng bị vào nước. Có được sửa miễn phí theo bảo hành chính hãng không, và có thể xin hoàn đơn tại đây không?",
+    "sample_answer": "Hư hỏng do vào nước không đủ điều kiện bảo hành miễn phí; khách thanh toán theo báo giá và chịu phí vận chuyển hai chiều nếu không đủ điều kiện. Tài liệu bảo hành không xử lý hoàn tiền hoặc đổi trả đơn hàng."
+  },
+  {
+    "id": "Q69",
+    "category": "Numerical Calculation",
+    "source_doc": "38_quy_dinh_su_dung_voucher_va_xu.pdf",
+    "expected_chunks": [
+      "38_quy_dinh_su_dung_voucher_va_xu.pdf#2",
+      "38_quy_dinh_su_dung_voucher_va_xu.pdf#3",
+      "38_quy_dinh_su_dung_voucher_va_xu.pdf#6"
+    ],
+    "question": "Đơn giao thành công có giá trị thực trả 600.000 VND thì được tích bao nhiêu Xu, và nếu mua đơn 500.000 thì tối đa dùng được bao nhiêu Xu?",
+    "sample_answer": "Tích 1% giá trị thực trả là 6.000 Xu. Khi thanh toán đơn 500.000 VND, tối đa dùng Xu cho 50% giá trị đơn, tức 250.000 Xu."
+  },
+  {
+    "id": "Q70",
+    "category": "Cross-Cutting Policy",
+    "source_doc": "38_quy_dinh_su_dung_voucher_va_xu.pdf",
+    "expected_chunks": [
+      "38_quy_dinh_su_dung_voucher_va_xu.pdf#3",
+      "38_quy_dinh_su_dung_voucher_va_xu.pdf#4",
+      "38_quy_dinh_su_dung_voucher_va_xu.pdf#5"
+    ],
+    "question": "ShopViet Xu có thể chuyển cho người thân hoặc đổi ra tiền mặt không? Bao lâu thì Xu hết hạn?",
+    "sample_answer": "Không thể chuyển nhượng hoặc quy đổi Xu thành tiền mặt. Xu có hạn 2 tháng kể từ ngày cấp, sau đó bị thu hồi tự động."
+  },
+  {
+    "id": "Q71",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "39_chinh_sach_giao_hang_va_dong_kiem.pdf",
+    "expected_chunks": [
+      "39_chinh_sach_giao_hang_va_dong_kiem.pdf#2",
+      "39_chinh_sach_giao_hang_va_dong_kiem.pdf#3"
+    ],
+    "question": "Đơn liên tỉnh thường giao trong bao lâu; nếu ba lần giao không thành công thì điều gì xảy ra?",
+    "sample_answer": "Thời gian dự kiến là 3-5 ngày làm việc. Đơn vị vận chuyển giao tối đa 3 lần, mỗi lần cách nhau ít nhất 1 ngày; sau đó đơn được chuyển hoàn người bán."
+  },
+  {
+    "id": "Q72",
+    "category": "Evidence & Approval Workflow",
+    "source_doc": "39_chinh_sach_giao_hang_va_dong_kiem.pdf",
+    "expected_chunks": [
+      "39_chinh_sach_giao_hang_va_dong_kiem.pdf#4",
+      "39_chinh_sach_giao_hang_va_dong_kiem.pdf#5",
+      "39_chinh_sach_giao_hang_va_dong_kiem.pdf#7"
+    ],
+    "question": "Khi đồng kiểm tôi thấy sai mẫu. Tôi được mở dùng thử không, có thể từ chối nhận và phí giao lại là bao nhiêu?",
+    "sample_answer": "Được kiểm tra số lượng và ngoại quan nhưng không dùng thử, bóc seal hoặc kích hoạt. Có thể từ chối nếu sai sản phẩm và nhân viên lập biên bản tại chỗ. Phí giao lại do khách không nghe máy là 15.000 VND mỗi lần."
+  },
+  {
+    "id": "Q73",
+    "category": "Edge Case & Exception",
+    "source_doc": "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf",
+    "expected_chunks": [
+      "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf#2",
+      "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf#3",
+      "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf#6"
+    ],
+    "question": "Tài khoản từ chối nhận 6 đơn COD trong 20 ngày thì bị áp dụng mức nào?",
+    "sample_answer": "Đây là hành vi bom hàng (từ 5 đơn COD bị từ chối trong 30 ngày), dẫn đến hạn chế thanh toán khi nhận hàng trong 30 ngày, tương ứng cảnh báo cấp 2."
+  },
+  {
+    "id": "Q74",
+    "category": "Cross-Cutting Policy",
+    "source_doc": "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf",
+    "expected_chunks": [
+      "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf#4",
+      "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf#5",
+      "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf#7"
+    ],
+    "question": "Tôi nghi có đăng nhập lạ và muốn xóa dữ liệu cá nhân. Trong bao lâu cần báo, và khi nào xử lý yêu cầu xóa?",
+    "sample_answer": "Cần báo ShopViet về đăng nhập lạ trong vòng 24 giờ. Yêu cầu xem, sửa hoặc xóa dữ liệu được xử lý trong 7 ngày làm việc, trừ dữ liệu phải lưu theo luật; dữ liệu giao dịch được lưu 24 tháng."
+  },
+  {
+    "id": "Q75",
+    "category": "Cross-Cutting Policy",
+    "source_doc": "01_thuong_mai_dien_tu_hang_hoa.pdf, 35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+    "expected_chunks": [
+      "01_thuong_mai_dien_tu_hang_hoa.pdf#4",
+      "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf#4",
+      "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf#5"
+    ],
+    "question": "Đơn đồ gia dụng lỗi trị giá 1.800.000 VND: cần những bằng chứng tối thiểu nào và gửi ở đâu?",
+    "sample_answer": "Cần ít nhất 2 ảnh sản phẩm và bao bì; chứng cứ phải gửi qua ứng dụng ShopViet. Mốc bắt buộc video mở hàng của chính sách hàng hóa bản v1 là đơn trên 2.000.000 VND, nên đơn này chưa chạm ngưỡng đó."
+  },
+  {
+    "id": "Q76",
+    "category": "Multi-Doc Comparison",
+    "source_doc": "01_thuong_mai_dien_tu_hang_hoa.pdf, 28_shopviet_hang_hoa_v2.pdf, 03_thoi_trang.pdf, 08_khoa_hoc_truc_tuyen.pdf",
+    "expected_chunks": [
+      "01_thuong_mai_dien_tu_hang_hoa.pdf#1",
+      "28_shopviet_hang_hoa_v2.pdf#2",
+      "03_thoi_trang.pdf#1",
+      "08_khoa_hoc_truc_tuyen.pdf#1"
+    ],
+    "question": "Thời hạn yêu cầu của hàng hóa v2, thời trang và khóa học video tính từ mốc nào và dài bao lâu?",
+    "sample_answer": "Hàng hóa v2: 15 ngày từ khi nhận hàng; thời trang: 14 ngày từ khi nhận hàng; khóa học video: 7 ngày và cần tiến độ học dưới 20%."
+  },
+  {
+    "id": "Q77",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "02_do_dien_tu_cong_nghe.pdf",
+    "expected_chunks": [
+      "02_do_dien_tu_cong_nghe.pdf#3",
+      "02_do_dien_tu_cong_nghe.pdf#5"
+    ],
+    "question": "Sau khi gửi máy về, nếu kỹ thuật viên xác định hỏng do người dùng thì kết quả và quy trình tiếp theo thế nào?",
+    "sample_answer": "Yêu cầu bị từ chối và thiết bị được gửi trả khách. Kiểm tra kỹ thuật diễn ra trong 2 ngày làm việc sau khi nhận lại máy."
+  },
+  {
+    "id": "Q78",
+    "category": "Cross-Cutting Policy",
+    "source_doc": "04_thuc_pham_tuoi_song.pdf, 35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+    "expected_chunks": [
+      "04_thuc_pham_tuoi_song.pdf#1",
+      "04_thuc_pham_tuoi_song.pdf#3",
+      "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf#4"
+    ],
+    "question": "Khiếu nại thực phẩm đóng gói bị rách bao bì cần nộp trong hạn nào, cần gửi ảnh gì, có phải gửi trả món hàng không?",
+    "sample_answer": "Báo trong 24 giờ hoặc trước hạn sử dụng, mốc nào đến trước. Gửi ảnh sản phẩm lỗi kèm nhãn/hạn sử dụng; không cần trả lại hàng hỏng."
+  },
+  {
+    "id": "Q79",
+    "category": "Numerical Calculation",
+    "source_doc": "05_ve_may_bay.pdf",
+    "expected_chunks": [
+      "05_ve_may_bay.pdf#5",
+      "05_ve_may_bay.pdf#4"
+    ],
+    "question": "Vé hạng Flex bị hủy trước giờ bay 30 tiếng thì hoàn bao nhiêu phần trăm, tiền về trong khoảng bao lâu?",
+    "sample_answer": "Hủy trong khoảng 24-72 giờ, vé Flex được hoàn 85%. Tiền hoàn về phương thức thanh toán gốc trong 7-15 ngày làm việc tùy hãng và ngân hàng."
+  },
+  {
+    "id": "Q80",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "06_khach_san_dat_phong.pdf",
+    "expected_chunks": [
+      "06_khach_san_dat_phong.pdf#1",
+      "06_khach_san_dat_phong.pdf#3",
+      "06_khach_san_dat_phong.pdf#5"
+    ],
+    "question": "Khách sạn giá không hoàn hủy nhưng có lệnh cấm đi lại của cơ quan nhà nước. Kết quả khác gì so với trả phòng sớm?",
+    "sample_answer": "Lệnh cấm đi lại là bất khả kháng, được hoàn 100% hoặc đổi ngày không phí kể cả giá không hoàn hủy. Trả phòng sớm thì không hoàn các đêm chưa ở, trừ khi chủ cơ sở đồng ý bằng văn bản."
+  },
+  {
+    "id": "Q81",
+    "category": "Numerical Calculation",
+    "source_doc": "07_thue_bao_saas.pdf",
+    "expected_chunks": [
+      "07_thue_bao_saas.pdf#1",
+      "07_thue_bao_saas.pdf#3",
+      "07_thue_bao_saas.pdf#5"
+    ],
+    "question": "Tôi bị gia hạn năm CloudDesk dù đã gửi yêu cầu hủy hợp lệ. Quyền hoàn và cách duyệt ra sao?",
+    "sample_answer": "Gia hạn sau yêu cầu hủy hợp lệ được hoàn 100%. Giao dịch này thuộc nhóm thanh toán nhầm/trùng; bảng tóm tắt cho hoàn tự động trong 1-3 ngày làm việc."
+  },
+  {
+    "id": "Q82",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "08_khoa_hoc_truc_tuyen.pdf",
+    "expected_chunks": [
+      "08_khoa_hoc_truc_tuyen.pdf#2",
+      "08_khoa_hoc_truc_tuyen.pdf#3"
+    ],
+    "question": "Trung tâm dời lớp Zoom 16 ngày và tôi không thể tham gia lịch mới. Có phải chỉ được tính theo các buổi chưa học?",
+    "sample_answer": "Không. Nếu trung tâm dời lịch quá 14 ngày, học viên được hoàn 100% hoặc chuyển lớp."
+  },
+  {
+    "id": "Q83",
+    "category": "Multi-Chunk Synthesis",
+    "source_doc": "09_giao_do_an.pdf",
+    "expected_chunks": [
+      "09_giao_do_an.pdf#2",
+      "09_giao_do_an.pdf#3",
+      "09_giao_do_an.pdf#4"
+    ],
+    "question": "Tài khoản có khiếu nại trên 30% trong 10 đơn gần nhất và món giao trễ 50 phút. Mức bồi hoàn và cách duyệt có thay đổi không?",
+    "sample_answer": "Giao trễ hơn 45 phút được hoàn phí giao hàng và tặng voucher 20.000 VND. Tuy nhiên tỷ lệ khiếu nại trên 30% trong 10 đơn gần nhất khiến yêu cầu chuyển sang duyệt thủ công."
+  },
+  {
+    "id": "Q84",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "10_vi_dien_tu_giao_dich_loi.pdf",
+    "expected_chunks": [
+      "10_vi_dien_tu_giao_dich_loi.pdf#1",
+      "10_vi_dien_tu_giao_dich_loi.pdf#2",
+      "10_vi_dien_tu_giao_dich_loi.pdf#5"
+    ],
+    "question": "Hai lần thanh toán PayViet cùng số tiền, cùng người nhận, cách nhau 4 phút có được xem là giao dịch trùng?",
+    "sample_answer": "Có, hai giao dịch cùng số tiền và người nhận cách nhau dưới 5 phút được xem là nghi trùng. Khoản trùng được hoàn tự động sau khi đối soát với đối tác."
+  },
+  {
+    "id": "Q85",
+    "category": "Multi-Doc Comparison",
+    "source_doc": "12_me_va_be_sua_ta.pdf, 15_thiet_bi_y_te_va_tpcn.pdf, 01_thuong_mai_dien_tu_hang_hoa.pdf",
+    "expected_chunks": [
+      "12_me_va_be_sua_ta.pdf#5",
+      "15_thiet_bi_y_te_va_tpcn.pdf#5",
+      "01_thuong_mai_dien_tu_hang_hoa.pdf#6"
+    ],
+    "question": "So sánh ngưỡng tự động với đơn lỗi có chứng cứ của mẹ và bé, thiết bị y tế và hàng hóa CS-01.",
+    "sample_answer": "Mẹ và bé: tự động đến 1.500.000 VND; thiết bị y tế: đến 2.500.000 VND; hàng lỗi CS-01: tự động khi đơn không quá 2.000.000 VND. Mỗi chính sách có thời hạn xử lý riêng."
+  },
+  {
+    "id": "Q86",
+    "category": "Edge Case & Exception",
+    "source_doc": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf, 01_thuong_mai_dien_tu_hang_hoa.pdf",
+    "expected_chunks": [
+      "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf#6",
+      "01_thuong_mai_dien_tu_hang_hoa.pdf#2"
+    ],
+    "question": "Nước hoa đã xịt và mỹ phẩm đã mở nắp nhưng không có lỗi có được trả vì đổi ý không?",
+    "sample_answer": "Không. Nước hoa đã xịt không được hoàn theo chính sách mỹ phẩm cao cấp; mỹ phẩm đã mở nắp hoặc qua sử dụng cũng không được trả nếu không có lỗi."
+  },
+  {
+    "id": "Q87",
+    "category": "Numerical Calculation",
+    "source_doc": "14_sach_van_phong_pham_suu_tam.pdf",
+    "expected_chunks": [
+      "14_sach_van_phong_pham_suu_tam.pdf#2",
+      "14_sach_van_phong_pham_suu_tam.pdf#3",
+      "14_sach_van_phong_pham_suu_tam.pdf#5"
+    ],
+    "question": "Tôi phát hiện sách bị rách gáy vào ngày thứ 12. Còn thời hạn khiếu nại không và mốc duyệt tự động là gì?",
+    "sample_answer": "Còn trong hạn 15 ngày dành cho sách lỗi in. Theo bảng chính sách, hồ sơ hợp lệ giá trị không quá 1.000.000 VND được duyệt tự động trong 3 ngày làm việc; trên mức này duyệt thủ công."
+  },
+  {
+    "id": "Q88",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "16_phu_tung_xe_phu_kien_oto.pdf",
+    "expected_chunks": [
+      "16_phu_tung_xe_phu_kien_oto.pdf#3",
+      "16_phu_tung_xe_phu_kien_oto.pdf#5",
+      "16_phu_tung_xe_phu_kien_oto.pdf#6"
+    ],
+    "question": "Tôi tự chọn nhầm dòng xe nhưng phụ tùng còn nguyên. Khoản nào có thể bị trừ, và dấu hiệu nào khiến bị từ chối?",
+    "sample_answer": "Được trả hàng nhưng trừ phí kiểm định 150.000 VND và khách chịu phí vận chuyển chiều về. Có vết dầu mỡ, trầy ốc vít, vết mài hoặc cắt gọt thì bị từ chối."
+  },
+  {
+    "id": "Q89",
+    "category": "Cross-Cutting Policy",
+    "source_doc": "17_hang_quoc_te_cross_border.pdf",
+    "expected_chunks": [
+      "17_hang_quoc_te_cross_border.pdf#4",
+      "17_hang_quoc_te_cross_border.pdf#5",
+      "17_hang_quoc_te_cross_border.pdf#9"
+    ],
+    "question": "Khoản hoàn đơn quốc tế tính theo tỷ giá lúc gửi yêu cầu hay lúc mua hàng?",
+    "sample_answer": "Tính theo tỷ giá tại thời điểm thanh toán đơn hàng, không theo tỷ giá lúc hoàn tiền; mọi đơn cross-border được duyệt thủ công trong 10-15 ngày làm việc."
+  },
+  {
+    "id": "Q90",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "18_hang_dat_truoc_va_custom.pdf",
+    "expected_chunks": [
+      "18_hang_dat_truoc_va_custom.pdf#2",
+      "18_hang_dat_truoc_va_custom.pdf#6",
+      "18_hang_dat_truoc_va_custom.pdf#9"
+    ],
+    "question": "Tôi hủy hàng đặt trước khi chỉ còn 4 ngày đến lịch giao. Tiền cọc được xử lý thế nào?",
+    "sample_answer": "Hủy trong vòng 7 ngày trước ngày giao dự kiến bị mất 100% tiền cọc. Ví dụ chính sách xác nhận hủy khi còn 4 ngày cũng mất toàn bộ cọc."
+  },
+  {
+    "id": "Q91",
+    "category": "Evidence & Approval Workflow",
+    "source_doc": "19_voucher_evoucher_ve_su_kien.pdf",
+    "expected_chunks": [
+      "19_voucher_evoucher_ve_su_kien.pdf#4",
+      "19_voucher_evoucher_ve_su_kien.pdf#3",
+      "19_voucher_evoucher_ve_su_kien.pdf#5"
+    ],
+    "question": "Ban tổ chức báo dời lịch sự kiện. Cần chứng cứ gì và ShopViet hoàn trong bao lâu?",
+    "sample_answer": "Cần thông báo chính thức của ban tổ chức. Trường hợp ban tổ chức hủy/dời lịch được hoàn 100% tự động về Ví PayViet trong 24 giờ."
+  },
+  {
+    "id": "Q92",
+    "category": "Numerical Calculation",
+    "source_doc": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+    "expected_chunks": [
+      "20_hang_xa_xi_trang_suc_dong_ho.pdf#3",
+      "20_hang_xa_xi_trang_suc_dong_ho.pdf#5",
+      "20_hang_xa_xi_trang_suc_dong_ho.pdf#9"
+    ],
+    "question": "Đồng hồ 25 triệu được trả vì đổi ý đúng ngày thứ 2. Sau mức hoàn 90% và phí bảo hiểm 1%, khách nhận theo ví dụ bao nhiêu?",
+    "sample_answer": "Hoàn 90% là 22.500.000 VND, trừ bảo hiểm 1% giá trị đơn (250.000 VND), còn 22.250.000 VND; ví dụ nêu xử lý 10 ngày làm việc."
+  },
+  {
+    "id": "Q93",
+    "category": "Multi-Doc Comparison",
+    "source_doc": "28_shopviet_hang_hoa_v2.pdf, 17_hang_quoc_te_cross_border.pdf, 20_hang_xa_xi_trang_suc_dong_ho.pdf",
+    "expected_chunks": [
+      "28_shopviet_hang_hoa_v2.pdf#2",
+      "17_hang_quoc_te_cross_border.pdf#2",
+      "20_hang_xa_xi_trang_suc_dong_ho.pdf#2"
+    ],
+    "question": "So sánh thời hạn gửi yêu cầu của hàng hóa thông thường v2, hàng cross-border và hàng xa xỉ khi đổi ý.",
+    "sample_answer": "Hàng hóa thông thường v2: 15 ngày; cross-border: 15 ngày; hàng xa xỉ: 3 ngày khi còn nguyên tem, hộp, thẻ bảo hành và chưa đeo."
+  },
+  {
+    "id": "Q94",
+    "category": "Cross-Cutting Policy",
+    "source_doc": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf, 38_quy_dinh_su_dung_voucher_va_xu.pdf",
+    "expected_chunks": [
+      "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf#4",
+      "38_quy_dinh_su_dung_voucher_va_xu.pdf#3",
+      "38_quy_dinh_su_dung_voucher_va_xu.pdf#4"
+    ],
+    "question": "Nếu dùng ShopViet Xu mua đơn rồi trả một sản phẩm, Xu được quy đổi tiền mặt không và phần hoàn tính ra sao?",
+    "sample_answer": "Xu không quy đổi thành tiền mặt; Xu đã dùng được hoàn lại dưới dạng Xu theo quy định CS-33. Tiền hoàn phần hàng trả được tính theo giá trị sản phẩm trừ phần giảm giá phân bổ theo tỷ lệ, còn Xu có hạn sử dụng 2 tháng theo CS-38/CS-33."
+  },
+  {
+    "id": "Q95",
+    "category": "Evidence & Approval Workflow",
+    "source_doc": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf, 35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf, 40_chinh_sach_bao_mat_va_chong_lam_dung.pdf",
+    "expected_chunks": [
+      "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf#3",
+      "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf#5",
+      "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf#6",
+      "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf#2"
+    ],
+    "question": "Nếu cửa hàng nói chứng cứ hoàn trả giả, kênh nào được chấp nhận và có thể kháng nghị kết quả không?",
+    "sample_answer": "Chứng cứ phải nộp trong ứng dụng; quyết định tự động từ chối có thể kháng nghị theo CS-34. Cung cấp chứng cứ giả có thể bị ghi nhận vi phạm và dẫn đến chế tài tài khoản."
+  },
+  {
+    "id": "Q96",
+    "category": "Cross-Cutting Policy",
+    "source_doc": "37_chinh_sach_bao_hanh_chinh_hang.pdf, 39_chinh_sach_giao_hang_va_dong_kiem.pdf",
+    "expected_chunks": [
+      "37_chinh_sach_bao_hanh_chinh_hang.pdf#4",
+      "39_chinh_sach_giao_hang_va_dong_kiem.pdf#4",
+      "39_chinh_sach_giao_hang_va_dong_kiem.pdf#1"
+    ],
+    "question": "Đồng kiểm khác yêu cầu trả hàng sau khi nhận ra sao, và nếu hàng hỏng sau đó thì bảo hành có thay cho hoàn tiền không?",
+    "sample_answer": "Đồng kiểm là mở gói xem ngoại quan trước mặt nhân viên giao hàng, không phải dùng thử hay trả hàng sau nhận. Bảo hành là sửa chữa/thay linh kiện, không phải trả hàng hoặc hoàn tiền."
+  },
+  {
+    "id": "Q97",
+    "category": "Condition & Threshold Logic",
+    "source_doc": "39_chinh_sach_giao_hang_va_dong_kiem.pdf",
+    "expected_chunks": [
+      "39_chinh_sach_giao_hang_va_dong_kiem.pdf#2",
+      "39_chinh_sach_giao_hang_va_dong_kiem.pdf#5",
+      "39_chinh_sach_giao_hang_va_dong_kiem.pdf#6"
+    ],
+    "question": "Đơn nội thành trị giá 280.000 VND có được miễn phí giao không, và vùng xa thường mất bao lâu?",
+    "sample_answer": "Đơn nội thành chỉ miễn phí giao từ 300.000 VND nên đơn 280.000 vẫn tính phí. Vùng sâu, vùng xa dự kiến giao trong 5-8 ngày làm việc."
+  },
+  {
+    "id": "Q98",
+    "category": "Edge Case & Exception",
+    "source_doc": "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf, 34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+    "expected_chunks": [
+      "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf#2",
+      "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf#3",
+      "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf#5"
+    ],
+    "question": "Tạo tài khoản ảo để nhận ưu đãi và gửi chứng cứ giả nhiều lần có thể dẫn đến những biện pháp nào?",
+    "sample_answer": "Tạo tài khoản ảo và giả mạo chứng cứ là hành vi lạm dụng. Có thể bị hạn chế tính năng; cấp 3 tạm khóa quyền gửi yêu cầu hoàn trả 90 ngày, vi phạm nghiêm trọng có thể khóa tài khoản vĩnh viễn."
+  },
+  {
+    "id": "Q99",
+    "category": "Multi-Doc Comparison",
+    "source_doc": "01_thuong_mai_dien_tu_hang_hoa.pdf, 28_shopviet_hang_hoa_v2.pdf, 35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+    "expected_chunks": [
+      "01_thuong_mai_dien_tu_hang_hoa.pdf#6",
+      "28_shopviet_hang_hoa_v2.pdf#5",
+      "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf#6"
+    ],
+    "question": "Một đơn hàng lỗi trị giá 2,8 triệu VND theo v1 và v2 có khác biệt gì về xét duyệt, đồng thời kết quả duyệt thủ công có kháng nghị được không?",
+    "sample_answer": "V1 có ngưỡng tự động 2 triệu nên 2,8 triệu chuyển duyệt thủ công; v2 tự động đến 3 triệu nếu có chứng cứ. Kết quả duyệt thủ công có thể kháng nghị theo CS-34."
+  },
+  {
+    "id": "Q100",
+    "category": "Cross-Cutting Policy",
+    "source_doc": "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf, 33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf, 38_quy_dinh_su_dung_voucher_va_xu.pdf",
+    "expected_chunks": [
+      "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf#4",
+      "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf#2",
+      "38_quy_dinh_su_dung_voucher_va_xu.pdf#3"
+    ],
+    "question": "Phí tự gửi hàng hoàn theo CS-28 phiên bản 2 có thể nhận dưới dạng Xu không, và Xu đó dùng được như thế nào?",
+    "sample_answer": "Có thể chọn nhận hỗ trợ qua Ví PayViet hoặc ShopViet Xu; Xu hạn 2 tháng, tỷ lệ 1 Xu = 1 VND khi thanh toán và tối đa 50% giá trị đơn hàng được thanh toán bằng Xu."
+  }
+]

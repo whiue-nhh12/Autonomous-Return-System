@@ -21,6 +21,7 @@ from rag.core.schemas.graphrag_schemas import (
     ReturnReason,
     ShippingFeePayer,
 )
+from rag.ingestion.policy_metadata import normalize_policy_code, normalize_version_label
 
 
 class GraphLogger(Protocol):
@@ -167,25 +168,32 @@ class GraphExtractor:
         return extraction
 
     def extract_query(self, query: str) -> QueryUnderstanding:
-        """Convert a user query into canonical filters for graph retrieval."""
+        """Convert a user query into multi-value canonical filters for graph retrieval."""
+        rule_types = self._enum_values("rule_type", [item.value for item in PolicyRuleType])
+        return_reasons = self._enum_values("return_reason", [item.value for item in ReturnReason])
         product_categories = self._enum_values(
             "product_category", [item.value for item in ProductCategory]
         )
         item_conditions = self._enum_values(
             "item_condition", [item.value for item in ItemCondition]
         )
-        alias_prompt = self._format_aliases("product_category", "item_condition")
+        alias_prompt = self._format_aliases("product_category", "item_condition", "return_reason")
         prompt = (
-            "Convert the user question into filters for a policy graph. Return JSON only with fields "
-            "product, product_category, item_conditions, condition, "
-            "customer_type, purchase_age_days, action. "
-            "Use null for any scalar field not explicitly present; do not infer missing values. "
-            f"product_category must be one of {product_categories} or null. "
-            f"item_conditions must be an array using only {item_conditions}; "
-            "use an empty array when no item condition is stated. "
+            "Convert the user question into structured filters for a policy graph. Return JSON only with fields: "
+            "products, product_categories, item_conditions, conditions, rule_types, return_reasons, "
+            "include_exclusions, policy_codes, version_hint, customer_type, purchase_age_days, action. "
+            "Use empty arrays [] for list fields not present and null for absent scalar fields; do not invent facts. "
+            "If the question mentions multiple products, categories, conditions, or versions, include ALL of them in the arrays. "
+            f"product_categories must contain only values from [{product_categories}]. "
+            f"item_conditions must contain only values from [{item_conditions}]. "
+            f"rule_types must contain only values from [{rule_types}]. "
+            f"return_reasons must contain only values from [{return_reasons}]. "
+            "include_exclusions is true if the question asks about exceptions, rejections, or 0% refund cases. "
+            "policy_codes lists any explicit codes like CS-01 or CS-27. "
+            "version_hint is 'v1' or 'v2' if explicitly requested, else null. "
             "Use these alias mappings to map query wording to canonical values:\n"
             f"{alias_prompt}\n"
-            "Preserve literal product/condition wording in product and condition. "
+            "Preserve concise Vietnamese wording for each item in products and conditions. "
             "purchase_age_days must be a non-negative integer or null.\n"
             f"QUESTION:\n{query}"
         )
@@ -194,7 +202,54 @@ class GraphExtractor:
             max_tokens=self.max_tokens,
             timeout_seconds=self.timeout_seconds,
         )
-        return QueryUnderstanding.model_validate(self._parse_json(response))
+        payload = self._sanitize_query_payload(self._parse_json(response), raw_query=query)
+        return QueryUnderstanding.model_validate(payload)
+
+    @classmethod
+    def _sanitize_query_payload(cls, raw_payload: dict, *, raw_query: str) -> dict:
+        if not isinstance(raw_payload, dict):
+            raise TypeError("LLM query filter response must be a JSON object")
+        payload = dict(raw_payload)
+        for singular_key, plural_key in (
+            ("product", "products"),
+            ("product_category", "product_categories"),
+            ("condition", "conditions"),
+        ):
+            singular_val = payload.pop(singular_key, None)
+            if singular_val is not None:
+                existing = payload.get(plural_key)
+                items = list(existing) if isinstance(existing, list) else ([existing] if existing else [])
+                payload[plural_key] = [singular_val, *items]
+        cls._normalize_list_fields(
+            payload,
+            "products",
+            "product_categories",
+            "item_conditions",
+            "conditions",
+            "rule_types",
+            "return_reasons",
+            "policy_codes",
+        )
+        enum_filters: tuple[tuple[str, set[str]], ...] = (
+            ("product_categories", {item.value for item in ProductCategory}),
+            ("item_conditions", {item.value for item in ItemCondition}),
+            ("rule_types", {item.value for item in PolicyRuleType}),
+            ("return_reasons", {item.value for item in ReturnReason}),
+        )
+        for field_name, allowed in enum_filters:
+            payload[field_name] = [
+                val for val in payload.get(field_name, []) if isinstance(val, str) and val in allowed
+            ]
+        payload["policy_codes"] = [
+            normalized
+            for code in payload.get("policy_codes", [])
+            if isinstance(code, str) and (normalized := normalize_policy_code(code))
+        ]
+        if payload.get("version_hint"):
+            payload["version_hint"] = normalize_version_label(str(payload["version_hint"]))
+        payload["include_exclusions"] = bool(payload.get("include_exclusions", False))
+        payload["raw_query"] = raw_query
+        return payload
 
     @staticmethod
     def _load_aliases() -> dict:

@@ -1,0 +1,302 @@
+[
+  {
+    "file": "11_noi_that_hang_cong_kenh.pdf",
+    "code": "CS-11",
+    "title": "Chính sách hoàn trả - Nội thất và hàng cồng kềnh",
+    "merchant_id": "shopviet_default",
+    "group": "core",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "12_me_va_be_sua_ta.pdf",
+    "code": "CS-12",
+    "title": "Chính sách hoàn trả - Mẹ và bé (sữa, tã bỉm, đồ sơ sinh)",
+    "merchant_id": "shopviet_default",
+    "group": "core",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "13_my_pham_cao_cap_thiet_bi_lam_dep.pdf",
+    "code": "CS-13",
+    "title": "Chính sách hoàn trả - Mỹ phẩm cao cấp và thiết bị làm đẹp",
+    "merchant_id": "shopviet_default",
+    "group": "core",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "14_sach_van_phong_pham_suu_tam.pdf",
+    "code": "CS-14",
+    "title": "Chính sách hoàn trả - Sách, blind box và mô hình sưu tầm",
+    "merchant_id": "shopviet_default",
+    "group": "core",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "15_thiet_bi_y_te_va_tpcn.pdf",
+    "code": "CS-15",
+    "title": "Chính sách hoàn trả - Thiết bị y tế gia đình và thực phẩm chức năng",
+    "merchant_id": "shopviet_default",
+    "group": "core",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "16_phu_tung_xe_phu_kien_oto.pdf",
+    "code": "CS-16",
+    "title": "Chính sách hoàn trả - Phụ tùng xe máy và phụ kiện ô tô",
+    "merchant_id": "shopviet_default",
+    "group": "core",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "17_hang_quoc_te_cross_border.pdf",
+    "code": "CS-17",
+    "title": "Chính sách hoàn trả - Hàng quốc tế (cross-border)",
+    "merchant_id": "shopviet_default",
+    "group": "core",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "18_hang_dat_truoc_va_custom.pdf",
+    "code": "CS-18",
+    "title": "Chính sách hủy và hoàn cọc - Hàng đặt trước và gia công theo yêu cầu",
+    "merchant_id": "shopviet_default",
+    "group": "core",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "19_voucher_evoucher_ve_su_kien.pdf",
+    "code": "CS-19",
+    "title": "Chính sách hoàn tiền - E-voucher, thẻ quà tặng và vé sự kiện",
+    "merchant_id": "shopviet_default",
+    "group": "core",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "20_hang_xa_xi_trang_suc_dong_ho.pdf",
+    "code": "CS-20",
+    "title": "Chính sách hoàn trả - Hàng xa xỉ, trang sức và đồng hồ",
+    "merchant_id": "shopviet_default",
+    "group": "core",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "21_merchant_techzone_dien_tu.pdf",
+    "code": "CS-21",
+    "title": "Chính sách hoàn trả gian hàng TechZone - Thiết bị điện tử và công nghệ",
+    "merchant_id": "techzone_vn",
+    "group": "multi_merchant",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "22_merchant_digimall_dien_tu.pdf",
+    "code": "CS-22",
+    "title": "Chính sách hoàn trả gian hàng DigiMall - Thiết bị điện tử và công nghệ",
+    "merchant_id": "digimall_vn",
+    "group": "multi_merchant",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "23_merchant_glowlab_my_pham.pdf",
+    "code": "CS-23",
+    "title": "Chính sách hoàn trả gian hàng GlowLab - Mỹ phẩm",
+    "merchant_id": "glowlab_vn",
+    "group": "multi_merchant",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "24_merchant_beautystore_my_pham.pdf",
+    "code": "CS-24",
+    "title": "Chính sách hoàn trả gian hàng BeautyStore - Mỹ phẩm",
+    "merchant_id": "beautystore_vn",
+    "group": "multi_merchant",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "25_merchant_urbanwear_thoi_trang.pdf",
+    "code": "CS-25",
+    "title": "Chính sách đổi trả gian hàng UrbanWear - Thời trang",
+    "merchant_id": "urbanwear_vn",
+    "group": "multi_merchant",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "26_merchant_faststyle_thoi_trang.pdf",
+    "code": "CS-26",
+    "title": "Chính sách đổi trả gian hàng FastStyle - Thời trang",
+    "merchant_id": "faststyle_vn",
+    "group": "multi_merchant",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "27_shopviet_hang_hoa_v1.pdf",
+    "code": "CS-27",
+    "title": "Chính sách hoàn trả hàng hóa ShopViet",
+    "merchant_id": "shopviet_default",
+    "group": "versioning",
+    "version": "1.0",
+    "effective_from": "01/01/2025",
+    "status": "Hết hiệu lực từ 01/06/2026 (đã được thay thế bởi phiên bản 2.0)"
+  },
+  {
+    "file": "28_shopviet_hang_hoa_v2.pdf",
+    "code": "CS-27",
+    "title": "Chính sách hoàn trả hàng hóa ShopViet",
+    "merchant_id": "shopviet_default",
+    "group": "versioning",
+    "version": "2.0",
+    "effective_from": "01/06/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "29_shopviet_phi_van_chuyen_hoan_tra_v1.pdf",
+    "code": "CS-28",
+    "title": "Chính sách phí vận chuyển và hỗ trợ phí trả hàng ShopViet",
+    "merchant_id": "shopviet_default",
+    "group": "versioning",
+    "version": "1.0",
+    "effective_from": "01/01/2025",
+    "status": "Hết hiệu lực từ 01/06/2026 (đã được thay thế bởi phiên bản 2.0)"
+  },
+  {
+    "file": "30_shopviet_phi_van_chuyen_hoan_tra_v2.pdf",
+    "code": "CS-28",
+    "title": "Chính sách phí vận chuyển và hỗ trợ phí trả hàng ShopViet",
+    "merchant_id": "shopviet_default",
+    "group": "versioning",
+    "version": "2.0",
+    "effective_from": "01/06/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "31_payviet_hoan_tien_tra_gop_v1.pdf",
+    "code": "CS-29",
+    "title": "Chính sách hoàn tiền giao dịch trả góp PayViet PayLater",
+    "merchant_id": "payviet_default",
+    "group": "versioning",
+    "version": "1.0",
+    "effective_from": "01/01/2025",
+    "status": "Hết hiệu lực từ 01/06/2026 (đã được thay thế bởi phiên bản 2.0)"
+  },
+  {
+    "file": "32_payviet_hoan_tien_tra_gop_v2.pdf",
+    "code": "CS-29",
+    "title": "Chính sách hoàn tiền giao dịch trả góp PayViet PayLater",
+    "merchant_id": "payviet_default",
+    "group": "versioning",
+    "version": "2.0",
+    "effective_from": "01/06/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "33_chinh_sach_kenh_hoan_tien_va_hoan_tung_phan.pdf",
+    "code": "CS-33",
+    "title": "Chính sách kênh hoàn tiền và hoàn tiền một phần",
+    "merchant_id": "shopviet_default",
+    "group": "complex_multimodal",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "34_quy_trinh_khieu_nai_tranh_chap_va_trong_tai.pdf",
+    "code": "CS-34",
+    "title": "Quy trình khiếu nại, tranh chấp và trọng tài hoàn trả",
+    "merchant_id": "shopviet_default",
+    "group": "complex_multimodal",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "35_quy_dinh_chung_cu_va_luong_duyet_hoan_tra.pdf",
+    "code": "CS-35",
+    "title": "Quy định chung về luồng duyệt và tiêu chuẩn chứng cứ hoàn trả",
+    "merchant_id": "shopviet_default",
+    "group": "complex_multimodal",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "36_chinh_sach_hang_gia_hang_nhai_va_boi_thuong.pdf",
+    "code": "CS-36",
+    "title": "Chính sách hàng giả, hàng nhái và bồi thường 200%",
+    "merchant_id": "shopviet_mall",
+    "group": "complex_multimodal",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "37_chinh_sach_bao_hanh_chinh_hang.pdf",
+    "code": "CS-37",
+    "title": "Chính sách bảo hành chính hãng",
+    "merchant_id": "shopviet_default",
+    "group": "distractor",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "38_quy_dinh_su_dung_voucher_va_xu.pdf",
+    "code": "CS-38",
+    "title": "Quy định sử dụng voucher và ShopViet Xu",
+    "merchant_id": "shopviet_default",
+    "group": "distractor",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "39_chinh_sach_giao_hang_va_dong_kiem.pdf",
+    "code": "CS-39",
+    "title": "Chính sách giao hàng và đồng kiểm",
+    "merchant_id": "shopviet_default",
+    "group": "distractor",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  },
+  {
+    "file": "40_chinh_sach_bao_mat_va_chong_lam_dung.pdf",
+    "code": "CS-40",
+    "title": "Chính sách bảo mật dữ liệu và chống lạm dụng tài khoản",
+    "merchant_id": "shopviet_default",
+    "group": "distractor",
+    "version": "1.0",
+    "effective_from": "01/01/2026",
+    "status": "Đang áp dụng"
+  }
+]

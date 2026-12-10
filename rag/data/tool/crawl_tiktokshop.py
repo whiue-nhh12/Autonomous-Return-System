@@ -1,4 +1,4 @@
-"""Fetch and extract the official TikTok Shop return/refund policy."""
+﻿"""Fetch and extract the official TikTok Shop return/refund policy."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import logging
+from observability.config import configure_logging
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -156,7 +157,7 @@ def main() -> int:
 	parser.add_argument("--output-dir", type=Path, default=_DEFAULT_OUTPUT_DIR)
 	args = parser.parse_args()
 
-	logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+	configure_logging()
 	output_path = fetch_tiktokshop_policy(output_dir=args.output_dir)
 	print(f"Saved TikTok Shop policy to {output_path}")
 	return 0
@@ -164,3 +165,5 @@ def main() -> int:
 
 if __name__ == "__main__":
 	raise SystemExit(main())
+
+

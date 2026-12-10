@@ -1,0 +1,53 @@
+flowchart TD
+    IN(["Query + limit + merchant_id"]) --> RETRIEVE["RetrievalPipeline.retrieve"]
+    RETRIEVE --> PREP["prepare_query: QueryClassifier + VietnameseTokenizer"]
+    PREP --> CHECK_GRAPH{"GraphRag in status_worthy\nand graph_repository != None?"}
+
+    CHECK_GRAPH -->|Yes: song song _graph_executor| G_EXT["GraphExtractor.extract_query"]
+    G_EXT --> G_NEO[("Neo4j query_policy_rules\nfilter merchant_id")]
+    G_NEO -->|fallback empty on error| G_RES["graph_results: PolicyRule + evidence"]
+
+    CHECK_GRAPH -->|Main thread| VER["_load_published_versions\nPostgres / manifest"]
+    VER -->|empty| EMPTY(["Return RetrieveResult empty"])
+    VER -->|ok| CAP_CALC["candidate_count & MultiDoc cap check"]
+
+    CAP_CALC --> RW{"enable_query_rewriting?"}
+    RW -->|Yes| RW_LLM["QueryRewriter.rewrite"]
+    RW -->|No| HY_BASE["queries = query_text"]
+    RW_LLM --> HY_BASE
+
+    HY_BASE --> ENC_HYB["QueryEncoder + HybridSearch\nQdrantDB.search + Elasticsearch BM25\nweight = 1.0"]
+
+    HY_BASE --> HYDE_CHK{"enable_hyde or HYPE?"}
+    HYDE_CHK -->|Yes| HYDE["LLMHyDEGenerator + QueryEncoder\n+ QdrantDB.search\nweight = 1.0"]
+    HYDE_CHK -->|No| JOIN_G
+    ENC_HYB --> JOIN_G["Wait graph_future.result"]
+    HYDE --> JOIN_G
+    G_RES --> JOIN_G
+
+    JOIN_G --> FUSE_CHK{"enable_graph_chunk_fusion\nand graph_results?"}
+    FUSE_CHK -->|Yes| G_IDS["_extract_graph_chunk_ids\nsource_chunks + source_chunk_id"]
+    G_IDS --> G_FETCH["_build_graph_ranked_results\nreuse hits or QdrantDB.get_by_chunk_ids\nweight = graph_rrf_weight 0.75"]
+    G_FETCH --> RRF
+    FUSE_CHK -->|No| RRF
+
+    RRF["_fuse_candidates\n3-way Weighted RRF -> candidate_count"] --> RERANK_CHK{"enable_reranker?"}
+    RERANK_CHK -->|Yes| RERANK["CrossEncoderReranker\n_score_with_timeout, fallback RRF"]
+    RERANK_CHK -->|No| DIV_CAP
+    RERANK --> DIV_CAP["_apply_doc_diversity_cap\ncap per doc_id if MultiDoc + backfill"]
+
+    DIV_CAP --> RAG_DOC["rag_results: Top-K text chunks"]
+    RAG_DOC --> OUT(["RetrieveResult\nrag_doc + graph_doc + score"])
+    G_RES --> OUT
+
+    OUT --> CTX["_retrieval_context -> LLM\nreads both RAG-i text and GRAPH-i rules"]
+
+    classDef entry fill:#e7f0ff,stroke:#4d75a5,color:#20334d
+    classDef textBranch fill:#eefaf0,stroke:#4e8a5c,color:#1d3b24
+    classDef graphBranch fill:#eee8ff,stroke:#7656a6,color:#30214b
+    classDef fusion fill:#fff4e5,stroke:#c27820,color:#4a2b07
+
+    class IN,RETRIEVE,PREP,OUT,CTX,EMPTY entry
+    class VER,CAP_CALC,RW,RW_LLM,HY_BASE,ENC_HYB,HYDE_CHK,HYDE,DIV_CAP,RAG_DOC textBranch
+    class CHECK_GRAPH,G_EXT,G_NEO,G_RES,G_IDS,G_FETCH graphBranch
+    class JOIN_G,FUSE_CHK,RRF,RERANK_CHK,RERANK fusion

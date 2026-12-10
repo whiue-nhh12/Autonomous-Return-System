@@ -6,7 +6,7 @@ import re
 import unicodedata
 
 from agent.agents.return_decision.state.result import ReturnClaimFacts
-from agent.core.state.shared import OrderLookupData
+from shared.state import OrderLookupData
 from agent.orchestration.understanding import AgentUnderstanding
 
 

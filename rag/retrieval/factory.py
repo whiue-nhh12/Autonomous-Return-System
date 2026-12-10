@@ -1,19 +1,24 @@
 """Factories for configured retrieval strategies."""
 
-from rag.document_store.document.repository import PostgresDocumentRepository
 from rag.core.config import StorageSettings
 from rag.core.llm.text_generation import (
     GeminiTextGenerator,
+    GroqTextGenerator,
     OpenAITextGenerator,
     TextGenerator,
 )
+from rag.document_store.document.repository import PostgresDocumentRepository
 from rag.graph.extractor import GraphExtractor
-from rag.retrieval.config import RetrievalSettings, get_retrieval_settings
+from rag.retrieval.config import (
+    RetrievalLLMStage,
+    RetrievalSettings,
+    get_retrieval_settings,
+)
 from rag.retrieval.hybrid_search import HybridSearch, VectorSearchBackend
 from rag.retrieval.hyde import HyDEGenerator, LLMHyDEGenerator
 from rag.retrieval.pipeline import RetrievalPipeline
-from rag.retrieval.query_encoder import QueryEncoder, SentenceTransformerQueryEncoder
 from rag.retrieval.query_classifier import QueryClassifier
+from rag.retrieval.query_encoder import QueryEncoder, SentenceTransformerQueryEncoder
 from rag.retrieval.query_rewriter import LLMQueryRewriter, QueryRewriter
 from rag.retrieval.reranker import CrossEncoderReranker, Reranker
 from rag.search.base_keyword_search import BaseKeywordSearch
@@ -51,16 +56,22 @@ def create_retrieval_pipeline(
             tokenizer=tokenizer,
         )
 
-    needs_text_generator = (
-        (retrieval_settings.enable_query_rewriting and query_rewriter is None)
-        or (retrieval_settings.enable_hyde and hyde_generator is None)
-        or (graph_repository is not None and graph_extractor is None)
-    )
-    if needs_text_generator and text_generator is None:
-        text_generator = _create_text_generator(
-            retrieval_settings,
-            timeout_seconds=retrieval_settings.generation_timeout_seconds,
-        )
+    stage_generators: dict[tuple[str, str, str, str | None, bool], TextGenerator] = {}
+
+    def _get_stage_generator(stage: RetrievalLLMStage, *, json_mode: bool = False) -> TextGenerator:
+        if text_generator is not None and not retrieval_settings.has_stage_override(stage):
+            return text_generator
+        resolved = (*retrieval_settings.resolve_llm_config(stage), json_mode)
+        generator = stage_generators.get(resolved)
+        if generator is None:
+            generator = _create_text_generator(
+                retrieval_settings,
+                stage=stage,
+                timeout_seconds=retrieval_settings.generation_timeout_seconds,
+                json_mode=json_mode,
+            )
+            stage_generators[resolved] = generator
+        return generator
 
     cache_options = {
         "cache_ttl_seconds": retrieval_settings.augmentation_cache_ttl_seconds,
@@ -68,33 +79,28 @@ def create_retrieval_pipeline(
     }
     if retrieval_settings.enable_query_rewriting and query_rewriter is None:
         query_rewriter = LLMQueryRewriter(
-            text_generator,
+            _get_stage_generator("query_rewriter"),
             max_tokens=retrieval_settings.generation_max_tokens,
             timeout_seconds=retrieval_settings.generation_timeout_seconds,
             **cache_options,
         )
     query_classifier = None
     if retrieval_settings.enable_query_classification:
-        classifier_generator = text_generator or _create_text_generator(
-            retrieval_settings,
-            timeout_seconds=retrieval_settings.generation_timeout_seconds,
-            model_name=retrieval_settings.query_classifier_model,
-        )
         query_classifier = QueryClassifier(
-            classifier_generator,
+            _get_stage_generator("query_classifier", json_mode=True),
             max_tokens=retrieval_settings.generation_max_tokens,
             timeout_seconds=retrieval_settings.generation_timeout_seconds,
         )
     if graph_repository is not None and graph_extractor is None:
         graph_extractor = GraphExtractor(
-            generator=text_generator,
-            max_tokens=retrieval_settings.generation_max_tokens,
+            generator=_get_stage_generator("graph_extractor", json_mode=True),
+            max_tokens=max(retrieval_settings.generation_max_tokens, 1024),
             timeout_seconds=retrieval_settings.generation_timeout_seconds,
             aliases=aliases,
         )
     if retrieval_settings.enable_hyde and hyde_generator is None:
         hyde_generator = LLMHyDEGenerator(
-            text_generator,
+            _get_stage_generator("hyde"),
             max_tokens=retrieval_settings.generation_max_tokens,
             timeout_seconds=retrieval_settings.generation_timeout_seconds,
             **cache_options,
@@ -131,27 +137,47 @@ def create_retrieval_pipeline(
         max_rewrites=retrieval_settings.max_rewrites,
         rerank_candidate_count=retrieval_settings.rerank_candidate_count,
         reranker_timeout_seconds=retrieval_settings.reranker_timeout_seconds,
+        max_chunks_per_doc=retrieval_settings.max_chunks_per_doc,
+        enable_graph_chunk_fusion=retrieval_settings.enable_graph_chunk_fusion,
+        graph_rrf_weight=retrieval_settings.graph_rrf_weight,
+        graph_min_score=retrieval_settings.graph_min_score,
+        enable_neighbor_expansion=retrieval_settings.enable_neighbor_expansion,
     )
 
 
 def _create_text_generator(
     settings: RetrievalSettings,
     *,
+    stage: RetrievalLLMStage,
     timeout_seconds: float,
-    model_name: str | None = None,
+    json_mode: bool = False,
 ) -> TextGenerator:
-    api_key = settings.llm_api_key.get_secret_value() if settings.llm_api_key else ""
+    provider, model, api_key, base_url = settings.resolve_llm_config(stage)
     if not api_key:
-        raise ValueError("Query classification, rewriting, HyDE, or graph retrieval requires RETRIEVAL_LLM_API_KEY")
-    if settings.llm_provider == "openai":
+        stage_env = f"RETRIEVAL_{stage.upper()}_API_KEY"
+        raise ValueError(
+            f"Retrieval stage '{stage}' requires {stage_env} or RETRIEVAL_LLM_API_KEY"
+        )
+    response_format = {"type": "json_object"} if json_mode else None
+    if provider == "openai":
         return OpenAITextGenerator(
-            model=model_name or settings.llm_model,
+            model=model,
             api_key=api_key,
-            base_url=settings.llm_base_url or None,
+            base_url=base_url,
+            response_format=response_format,
+        )
+    if provider == "groq":
+        return GroqTextGenerator(
+            model=model,
+            api_key=api_key,
+            base_url=base_url,
+            timeout_seconds=timeout_seconds,
+            response_format=response_format,
         )
     return GeminiTextGenerator(
-        model=model_name or settings.llm_model,
+        model=model,
         api_key=api_key,
-        base_url=settings.llm_base_url or None,
+        base_url=base_url,
         timeout_seconds=timeout_seconds,
+        response_mime_type="application/json" if json_mode else None,
     )

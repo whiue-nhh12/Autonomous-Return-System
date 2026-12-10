@@ -2,7 +2,7 @@
 
 from agent.agents.return_decision.claims import extract_return_claim
 from agent.agents.return_decision.state.result import ReturnClaimFacts
-from agent.core.state.shared import (
+from shared.state import (
     AgentSharedState,
     ClassificationState,
     ReturnIntent,

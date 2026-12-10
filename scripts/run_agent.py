@@ -18,9 +18,14 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import json
+from pathlib import Path
 import sys
 from typing import Any
 from uuid import UUID, uuid4
+
+from dotenv import load_dotenv
+
+from observability.config import configure_logging
 
 from agent.agents.order.graph import OrderAgentGraph
 from agent.agents.policy.graph import PolicyAgentGraph
@@ -28,11 +33,14 @@ from agent.agents.return_decision.agent import ReturnDecisionAgent
 from agent.agents.return_decision.claims import extract_return_claim
 from agent.agents.return_decision.graph import ReturnDecisionAgentGraph
 from agent.agents.return_decision.rules import ReturnPolicyRuleSet
-from agent.core.state.shared import ReturnIntent
+from shared.state import ReturnIntent
 from agent.orchestration.graph import ManagerAgentGraph
 from backend.models.enums import OrderStatus
 from backend.models.order import Order, OrderItem
 from backend.repositories.order_read import OrderReadBundle, OrderReadPage
+
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 
 @dataclass
@@ -62,6 +70,7 @@ class DemoPolicySearch:
         query: str,
         *,
         limit: int,
+        merchant_id: str,
         history: list[str] | None = None,
     ) -> list[DemoSearchResult]:
         self.queries.append(query)
@@ -81,6 +90,7 @@ class DemoPolicySearch:
                     metadata={
                         "source_title": "Return policy",
                         "source_url": "https://example.com/return-policy",
+                        "merchant_id": merchant_id,
                     },
                 ),
                 score=0.94,
@@ -93,7 +103,7 @@ class DemoPolicySearch:
                     text=(
                         "Refunds are processed after the returned item is received and inspected."
                     ),
-                    metadata={"source_title": "Refund policy"},
+                    metadata={"source_title": "Refund policy", "merchant_id": merchant_id},
                 ),
                 score=0.81,
             ),
@@ -184,6 +194,7 @@ def _parse_args() -> argparse.Namespace:
         help="User message. If omitted, the script prompts for one interactively.",
     )
     parser.add_argument("--language", default="en", help="Response language (default: en).")
+    parser.add_argument("--merchant-id", default="demo-merchant", help="Merchant scope for the local demo.")
     parser.add_argument(
         "--conversation-id",
         default=None,
@@ -288,6 +299,7 @@ def _print_summary(
 
 
 def main() -> None:
+    configure_logging()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
 
@@ -318,6 +330,7 @@ def main() -> None:
     state = manager.invoke(
         message,
         user_id=user_id,
+        merchant_id=args.merchant_id,
         language=args.language,
         conversation_id=args.conversation_id,
     )

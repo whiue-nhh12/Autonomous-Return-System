@@ -6,7 +6,7 @@ from uuid import UUID
 
 from pydantic import Field
 
-from agent.core.state.shared import OrderLookupData, PolicyEvidence, StateModel
+from shared.state import OrderLookupData, PolicyEvidence, StateModel
 
 
 CheckStatus = Literal["pass", "fail", "unknown"]

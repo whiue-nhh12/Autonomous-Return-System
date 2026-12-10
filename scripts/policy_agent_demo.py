@@ -11,6 +11,7 @@ from dataclasses import dataclass
 import sys
 
 from agent.agents.policy.graph import PolicyAgentGraph
+from observability.config import configure_logging
 
 
 @dataclass
@@ -40,6 +41,7 @@ class DemoPolicySearch:
         query: str,
         *,
         limit: int,
+        merchant_id: str,
         history: list[str] | None = None,
     ) -> list[DemoSearchResult]:
         self.queries.append(query)
@@ -56,6 +58,7 @@ class DemoPolicySearch:
                     metadata={
                         "source_title": "ChĂ­nh sĂ¡ch Ä‘á»•i tráº£",
                         "source_url": "https://example.com/chinh-sach-doi-tra",
+                        "merchant_id": "demo-merchant",
                     },
                 ),
                 score=0.94,
@@ -66,7 +69,7 @@ class DemoPolicySearch:
                     version=1,
                     chunk_id="refund-policy-003",
                     text="Tiá»n hoĂ n Ä‘Æ°á»£c xá»­ lĂ½ sau khi sáº£n pháº©m tráº£ vá» Ä‘Æ°á»£c tiáº¿p nháº­n vĂ  kiá»ƒm tra.",
-                    metadata={"source_title": "ChĂ­nh sĂ¡ch hoĂ n tiá»n"},
+                    metadata={"source_title": "ChĂ­nh sĂ¡ch hoĂ n tiá»n", "merchant_id": "demo-merchant"},
                 ),
                 score=0.81,
             ),
@@ -76,7 +79,11 @@ class DemoPolicySearch:
 
 def _run_scenario(name: str, message: str, *, return_evidence: bool) -> None:
     retrieval = DemoPolicySearch(return_evidence=return_evidence)
-    result = PolicyAgentGraph(retrieval).invoke(message, language="vi")
+    result = PolicyAgentGraph(retrieval).invoke(
+        message,
+        merchant_id="demo-merchant",
+        language="vi",
+    )
 
     print(f"\n{'=' * 72}")
     print(f"Question: {message}")
@@ -86,6 +93,7 @@ def _run_scenario(name: str, message: str, *, return_evidence: bool) -> None:
 
 
 def main() -> None:
+    configure_logging()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
 

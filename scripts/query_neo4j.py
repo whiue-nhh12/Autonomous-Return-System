@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from observability.config import configure_logging
 from typing import Any
 
 from neo4j.graph import Node, Path, Relationship
@@ -212,6 +213,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> int:
+    configure_logging()
     args = build_parser().parse_args()
     settings = get_settings().graph_settings
     print(f"Neo4j: {settings.neo4j_uri} (user={settings.neo4j_username})")

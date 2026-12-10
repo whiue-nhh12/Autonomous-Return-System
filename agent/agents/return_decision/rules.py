@@ -14,7 +14,7 @@ from agent.agents.return_decision.state.result import (
     ReturnDecisionRequest,
     ReturnDecisionResult,
 )
-from agent.core.state.shared import OrderItemLookup, OrderLookupData, PolicyEvidence, StateModel
+from shared.state import OrderItemLookup, OrderLookupData, PolicyEvidence, StateModel
 
 
 class ReturnPolicyRuleSet(StateModel):

@@ -1,7 +1,7 @@
 """Clarification and response-assembly nodes."""
 
 from agent.orchestration.state import ManagerGraphState
-from agent.core.state.shared import (
+from shared.state import (
     AgentSharedState,
     BusinessValidationState,
     ChildAgentResult,

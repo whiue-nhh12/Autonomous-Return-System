@@ -5,12 +5,15 @@ from __future__ import annotations
 import json
 import re
 from time import perf_counter
-from typing import Protocol
+from typing import Protocol, TypeVar
 from uuid import uuid4
 
 from rag.core.logger.rag.graphrag_logger import GraphRagLogger
+from rag.core.schemas.chunking_schemas import Chunking_Document
 from rag.core.schemas.cleaning_schemas import Cleaned_Document
 from rag.core.schemas.graphrag_schemas import GraphProcess, GraphProcessStatus
+
+GraphDocumentT = TypeVar("GraphDocumentT", Cleaned_Document, Chunking_Document)
 
 
 _CONSTRAINT_TERMS = (
@@ -81,13 +84,13 @@ class GraphClassifier:
         self.max_tokens = max_tokens
         self.timeout_seconds = timeout_seconds
 
-    def run(self, cleaned: Cleaned_Document) -> Cleaned_Document:
+    def run(self, document: GraphDocumentT) -> GraphDocumentT:
         started = perf_counter()
         lexical_candidates = 0
         llm_calls = 0
         try:
             llm_candidates = []
-            for block in cleaned.blocks:
+            for block in document.blocks:
                 if block.graph_status in ("NORMAL", "GRAPH_WORTHY"):
                     continue
                 text = block.contextual_text or block.raw_text
@@ -123,15 +126,15 @@ class GraphClassifier:
                 message="Đã phân loại block theo tiêu chí GraphRAG.",
                 metrics={
                     "elapsed_ms": round((perf_counter() - started) * 1000, 2),
-                    "block_count": len(cleaned.blocks),
-                    "graph_worthy_count": sum(block.graph_status == "GRAPH_WORTHY" for block in cleaned.blocks),
+                    "block_count": len(document.blocks),
+                    "graph_worthy_count": sum(block.graph_status == "GRAPH_WORTHY" for block in document.blocks),
                     "lexical_candidate_count": lexical_candidates,
                     "llm_call_count": llm_calls,
                 },
             )
-            return cleaned
+            return document
         except Exception as exc:
-            failed_count = sum(block.graph_status == "FAILED" for block in cleaned.blocks)
+            failed_count = sum(block.graph_status == "FAILED" for block in document.blocks)
             self.logger.emit(
                 trace_id=self.trace_id,
                 process="CLASSIFYING",

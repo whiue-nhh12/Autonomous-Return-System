@@ -29,6 +29,7 @@ class PostgresGraphChunkRepository:
                     id=chunk.id,
                     chunk_id=chunk.chunk_id,
                     doc_id=chunk.doc_id,
+                    merchant_id=chunk.merchant_id,
                     version_number=chunk.version_number,
                     raw_text=chunk.raw_text,
                     contextual_text=chunk.contextual_text,
@@ -40,6 +41,7 @@ class PostgresGraphChunkRepository:
             else:
                 row.id = chunk.id
                 row.doc_id = chunk.doc_id
+                row.merchant_id = chunk.merchant_id
                 row.version_number = chunk.version_number
                 row.raw_text = chunk.raw_text
                 row.contextual_text = chunk.contextual_text
@@ -72,6 +74,9 @@ class PostgresGraphChunkRepository:
     def mark_failed(self, chunk_id: str, error: str) -> None:
         self._update_status(chunk_id, "FAILED", error[:4000])
 
+    def mark_quarantined(self, chunk_id: str, reason: str) -> None:
+        self._update_status(chunk_id, "QUARANTINED", reason[:4000])
+
     def get_chunk(self, chunk_id: str) -> GraphChunk | None:
         with self.session_factory() as session:
             row = session.get(GraphChunkRow, chunk_id)
@@ -81,6 +86,7 @@ class PostgresGraphChunkRepository:
                 id=row.id,
                 chunk_id=row.chunk_id,
                 doc_id=row.doc_id,
+                merchant_id=row.merchant_id,
                 version_number=row.version_number,
                 raw_text=row.raw_text,
                 contextual_text=row.contextual_text,
@@ -102,6 +108,7 @@ class PostgresGraphChunkRepository:
                     id=row.id,
                     chunk_id=row.chunk_id,
                     doc_id=row.doc_id,
+                    merchant_id=row.merchant_id,
                     version_number=row.version_number,
                     raw_text=row.raw_text,
                     contextual_text=row.contextual_text,
@@ -109,6 +116,19 @@ class PostgresGraphChunkRepository:
                 )
                 for row in rows
             ]
+
+    def has_synced_chunks(self, doc_id: str, version_number: int) -> bool:
+        """Return True when this document version has stored chunks and all are SYNCED."""
+        with self.session_factory() as session:
+            statuses = list(
+                session.scalars(
+                    select(GraphChunkRow.sync_status).where(
+                        GraphChunkRow.doc_id == doc_id,
+                        GraphChunkRow.version_number == version_number,
+                    )
+                )
+            )
+        return bool(statuses) and all(status == "SYNCED" for status in statuses)
 
     def _update_status(self, chunk_id: str, status: str, error: str | None) -> None:
         with self.session_factory.begin() as session:

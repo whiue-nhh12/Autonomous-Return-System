@@ -14,7 +14,7 @@ class Query(BaseModel):
 
     query: str = Field(min_length=1)
     rewritten_query: str | None = None
-    status_worthy: list[Literal["HYPE", "QueryRewrite", "GraphRag", "Normal"]] = Field(default_factory=list)
+    status_worthy: list[Literal["HYPE", "QueryRewrite", "GraphRag", "MultiDoc", "Normal"]] = Field(default_factory=list)
     graph_query: QueryUnderstanding | None = None
     bm25_tokens: list[str] = Field(default_factory=list)
 

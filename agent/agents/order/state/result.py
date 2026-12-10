@@ -5,7 +5,7 @@ from uuid import UUID
 
 from pydantic import Field
 
-from agent.core.state.shared import OrderLookupData, StateModel
+from shared.state import OrderLookupData, StateModel
 
 
 class OrderAgentRequest(StateModel):

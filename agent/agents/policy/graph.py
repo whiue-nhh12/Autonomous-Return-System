@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import logging
+from time import perf_counter
 from typing import Literal, TypedDict
+from uuid import uuid4
 
 from langgraph.graph import END, START, StateGraph
 
@@ -11,6 +14,11 @@ from agent.agents.policy.state.retrieval import DocumentRetrievalLocalState
 from agent.agents.policy.state.result import PolicyAgentRequest, PolicyAgentResult
 from rag.core.logger.agents.policy_agent.policy_agent_logger import PolicyAgentLogger
 from rag.core.schemas.policy_agent_schemas import PolicyAgentLogStatus, PolicyAgentProcess
+from observability.context import bind_context, current_trace_id
+from observability.events import log_event
+
+
+_LOGGER = logging.getLogger(__name__)
 
 
 class PolicyAgentGraphState(TypedDict, total=False):
@@ -53,6 +61,7 @@ class PolicyAgentGraph:
         self,
         request: str | PolicyAgentRequest,
         *,
+        merchant_id: str | None = None,
         language: str = "vi",
         request_id: str | None = None,
     ) -> PolicyAgentResult:
@@ -60,14 +69,51 @@ class PolicyAgentGraph:
         policy_request = (
             request
             if isinstance(request, PolicyAgentRequest)
-            else PolicyAgentRequest(message=request, language=language, request_id=request_id)
+            else PolicyAgentRequest(
+                message=request,
+                merchant_id=merchant_id,
+                language=language,
+                request_id=request_id,
+            )
         )
-        result = self.graph.invoke({"request": policy_request})
-        return result["result"]
+        trace_id = policy_request.request_id or current_trace_id() or str(uuid4())
+        if policy_request.request_id is None:
+            policy_request = policy_request.model_copy(update={"request_id": trace_id})
+        started = perf_counter()
+        parent_trace_id = current_trace_id()
+        with bind_context(
+            trace_id=trace_id,
+            parent_trace_id=parent_trace_id if parent_trace_id != trace_id else None,
+        ):
+            log_event(_LOGGER, "agent.policy.started")
+            try:
+                result = self.graph.invoke({"request": policy_request})["result"]
+            except Exception as exc:
+                log_event(
+                    _LOGGER,
+                    "agent.policy.failed",
+                    level=logging.ERROR,
+                    exc_info=True,
+                    error_type=exc.__class__.__name__,
+                    duration_ms=round((perf_counter() - started) * 1000, 2),
+                )
+                raise
+            log_event(
+                _LOGGER,
+                "agent.policy.completed",
+                level=logging.ERROR if result.lookup_status == "failed" else logging.INFO,
+                status=result.lookup_status,
+                evidence_count=len(result.evidence),
+                duration_ms=round((perf_counter() - started) * 1000, 2),
+            )
+            return result
 
     def _retrieve_policy(self, state: PolicyAgentGraphState) -> dict[str, DocumentRetrievalLocalState]:
         request = state["request"]
-        local = DocumentRetrievalLocalState(original_query=request.message)
+        local = DocumentRetrievalLocalState(
+            original_query=request.message,
+            merchant_id=request.merchant_id,
+        )
         self.policy_retriever.retrieve(local)
         self._emit(
             request,
@@ -163,7 +209,7 @@ class PolicyAgentGraph:
         metrics: dict[str, object],
     ) -> None:
         self.logger.emit(
-            trace_id=request.request_id or "policy-agent-request",
+            trace_id=request.request_id or current_trace_id() or "policy-agent-request",
             process=process,
             status=status,
             metrics=metrics,

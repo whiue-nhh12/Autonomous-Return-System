@@ -18,7 +18,14 @@ _LOGGER = logging.getLogger(__name__)
 class PolicySearchPipeline(Protocol):
     """Small part of RetrievalPipeline used by this agent."""
 
-    def search(self, query: str, *, limit: int, history: list[str] | None = None) -> list[Any]:
+    def search(
+        self,
+        query: str,
+        *,
+        limit: int,
+        merchant_id: str,
+        history: list[str] | None = None,
+    ) -> list[Any]:
         ...
 
 
@@ -48,10 +55,16 @@ class PolicyAgent:
         try:
             results_by_key: dict[tuple[str, int, str], DocumentCandidate] = {}
             for search_query in unique_queries:
-                results = self.retrieval.search(search_query, limit=state.candidate_limit)
+                results = self.retrieval.search(
+                    search_query,
+                    limit=state.candidate_limit,
+                    merchant_id=state.merchant_id,
+                )
                 for result in results:
                     hit = result.hit
                     metadata = hit.metadata or {}
+                    if metadata.get("merchant_id") != state.merchant_id:
+                        continue
                     text = str(hit.text).strip()
                     if not text:
                         continue

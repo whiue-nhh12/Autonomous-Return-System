@@ -1,4 +1,4 @@
-"""Crawl public Shopee and TikTok Shop return/refund policies with Firecrawl."""
+﻿"""Crawl public Shopee and TikTok Shop return/refund policies with Firecrawl."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import logging
+from observability.config import configure_logging
 import os
 import re
 from dataclasses import asdict, dataclass
@@ -235,7 +236,7 @@ def main() -> int:
 	parser.add_argument("--limit", type=int, default=7, help="Maximum pages to save per platform")
 	args = parser.parse_args()
 
-	logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+	configure_logging()
 	documents = crawl_return_refund_policies(
 		output_dir=args.output_dir,
 		limit_per_platform=args.limit,
@@ -247,3 +248,5 @@ def main() -> int:
 
 if __name__ == "__main__":
 	raise SystemExit(main())
+
+

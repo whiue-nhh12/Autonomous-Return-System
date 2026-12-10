@@ -1,7 +1,6 @@
-"""Logging có cấu trúc cho ingestion."""
+"""Compatibility adapter to the application-wide structured logger."""
 
 from __future__ import annotations
-from pathlib import Path
 
 import json
 import logging
@@ -9,27 +8,8 @@ from typing import Any
 
 from rag.core.schemas.ingestion_schemas import IngestionLogRecord, ProcessName, ProcessStatus
 
-_LOGGER = logging.getLogger("logs.ingestion")
-if not _LOGGER.handlers:
-    formatter = logging.Formatter("%(message)s")
 
-    console_handler = logging.StreamHandler()
-    console_handler.setFormatter(formatter)
-
-    project_root = Path(__file__).resolve().parents[4]
-    log_dir = project_root / "logs" / "rag"
-    log_dir.mkdir(parents=True, exist_ok=True)
-
-    file_handler = logging.FileHandler(
-        log_dir / "ingestion.log",
-        encoding="utf-8",
-    )
-    file_handler.setFormatter(formatter)
-
-    _LOGGER.addHandler(console_handler)
-    _LOGGER.addHandler(file_handler)
-    _LOGGER.setLevel(logging.INFO)
-    _LOGGER.propagate = False
+_LOGGER = logging.getLogger(__name__)
 
 
 class IngestionLogger:

@@ -10,11 +10,11 @@ from agent.agents.return_decision.state.result import (
     ReturnDecisionRequest,
     ReturnDecisionResult,
 )
-from agent.core.state.shared import ChildAgentResult
+from shared.state import ChildAgentResult
 from agent.orchestration.state import ManagerGraphState
 from backend.db.session import get_session_factory
-from service.return_decision_proposals import ReturnDecisionProposalService
-from service.return_fingerprint import serialize_evaluated_order_facts
+from backend.service.return_decision_proposals import ReturnDecisionProposalService
+from backend.service.return_fingerprint import serialize_evaluated_order_facts
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -102,6 +102,7 @@ def create_return_decision_node(
                     ),
                     classifier_version=shared.classification.classifier_version,
                     evaluated_order_facts=evaluated_order_facts,
+                    actor_id=shared.context.user_id,
                 )
             except Exception:
                 _LOGGER.exception(

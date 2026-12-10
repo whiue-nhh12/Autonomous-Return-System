@@ -26,6 +26,7 @@ class JWTSettings(BaseModel):
     issuer: str
     audience: str
     user_id_claim: str = "user_id"
+    merchant_id_claim: str = "merchant_id"
 
     @classmethod
     def from_environment(cls) -> "JWTSettings":
@@ -34,6 +35,7 @@ class JWTSettings(BaseModel):
             "issuer": os.getenv("AUTH_JWT_ISSUER", "").strip(),
             "audience": os.getenv("AUTH_JWT_AUDIENCE", "").strip(),
             "user_id_claim": os.getenv("AUTH_USER_ID_CLAIM", "user_id").strip(),
+            "merchant_id_claim": os.getenv("AUTH_MERCHANT_ID_CLAIM", "merchant_id").strip(),
         }
         missing = [
             env_name
@@ -48,4 +50,6 @@ class JWTSettings(BaseModel):
             raise ValueError(f"Missing authentication configuration: {', '.join(missing)}")
         if not values["user_id_claim"]:
             raise ValueError("AUTH_USER_ID_CLAIM cannot be empty")
+        if not values["merchant_id_claim"]:
+            raise ValueError("AUTH_MERCHANT_ID_CLAIM cannot be empty")
         return cls(**values)

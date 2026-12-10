@@ -6,7 +6,7 @@ from uuid import UUID
 from agent.agents.policy.state.result import PolicyAgentResult
 from agent.agents.order.state.result import OrderAgentResult
 from agent.agents.return_decision.state.result import ReturnClaimFacts, ReturnDecisionResult
-from agent.core.state.shared import AgentSharedState, ChildAgentResult
+from shared.state import AgentSharedState, ChildAgentResult
 
 
 def merge_child_results(

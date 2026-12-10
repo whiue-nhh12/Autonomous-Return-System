@@ -11,14 +11,16 @@ a proposal in shared state and does not persist a decision or initiate a refund.
 
 ## Hybrid understanding and clarification context
 
-The manager uses deterministic intent rules for clear requests. If the message
-is ambiguous, it can use an OpenAI-compatible JSON model when
-`AGENT_LLM_API_KEY` is configured. Set `AGENT_LLM_MODEL`, optional
-`AGENT_LLM_BASE_URL`, `AGENT_LLM_TIMEOUT_SECONDS` (default 8), and
-`AGENT_LLM_MIN_CONFIDENCE` (default 0.82) to configure it. Without a key, the
-manager falls back to deterministic classification and clarification. Structured
-model outputs are validated; low-confidence or invalid output does not route to
-a worker.
+The manager uses Groq JSON classification by default for each request when
+`GROQ_API_KEY` is configured. Its default model is `qwen/qwen3.8-27b`, matching
+the Graph RAG classifier; it also follows `GRAPH_SETTINGS__CLASSIFIER_MODEL`
+unless `AGENT_LLM_MODEL` overrides it. Set `AGENT_LLM_PROVIDER=genai` or `openai` to use
+Gemini or OpenAI instead. The optional `AGENT_LLM_API_KEY` overrides the
+provider-specific key; `AGENT_LLM_MODEL`, `AGENT_LLM_BASE_URL`,
+`AGENT_LLM_TIMEOUT_SECONDS` (default 8), and `AGENT_LLM_MIN_CONFIDENCE` (default
+0.82) tune the model. If no key is configured or the model call fails, lexical
+classification remains as fallback. Structured model outputs are validated;
+low-confidence or unclear model results ask the user to clarify.
 
 For order and return requests, the same optional model may fill missing claim
 fields. It cannot replace fields extracted by deterministic rules, and it only

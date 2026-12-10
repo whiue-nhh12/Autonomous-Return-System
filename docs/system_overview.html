@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automous Return System - Deep Architectural Overview</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #192823;
+      --ink-soft: #34443e;
+      --muted: #65726b;
+      --line: #dfe4db;
+      --canvas: #f4f6f1;
+      --paper: #ffffff;
+      --paper-warm: #fbfcf8;
+      --forest: #172c27;
+      --forest-2: #203b33;
+      --forest-3: #294b40;
+      --green: #236c58;
+      --green-soft: #eaf4ee;
+      --lime: #d9ee8a;
+      --amber: #b97421;
+      --amber-soft: #fff4df;
+      --red: #b14e4c;
+      --red-soft: #fff0ed;
+      --blue: #567b92;
+      --blue-soft: #edf4f7;
+      --shadow: 0 12px 34px rgba(26, 43, 34, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: rgba(23, 44, 39, 0.07);
+      color: var(--forest);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Top sticky navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(23, 44, 39, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(217, 238, 138, 0.16);
+      color: #f4f6f1;
+    }
+
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1rem;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 4px rgba(217, 238, 138, 0.2);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: rgba(244, 246, 241, 0.82);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(217, 238, 138, 0.16);
+      color: var(--lime);
+    }
+
+    /* Hero section */
+    .hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(217, 238, 138, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 88%, rgba(35, 108, 88, 0.45), transparent 42%),
+        linear-gradient(135deg, var(--forest) 0%, var(--forest-2) 60%, #163029 100%);
+      color: #f4f6f1;
+      padding: 64px 24px 56px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lime);
+      background: rgba(217, 238, 138, 0.12);
+      border: 1px solid rgba(217, 238, 138, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--lime);
+    }
+
+    .hero-lead {
+      margin: 0 0 24px;
+      font-size: 1.05rem;
+      color: rgba(244, 246, 241, 0.88);
+      max-width: 64ch;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.84rem;
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f4f6f1;
+    }
+
+    .hero-panel {
+      background: rgba(18, 36, 31, 0.75);
+      border: 1px solid rgba(217, 238, 138, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero-panel-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--lime);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .kpi-value.lime {
+      color: var(--lime);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: rgba(244, 246, 241, 0.75);
+      margin-top: 4px;
+    }
+
+    /* Section base */
+    .section {
+      padding: 54px 24px;
+    }
+
+    .section-alt {
+      background: var(--paper-warm);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .section-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+      letter-spacing: -0.025em;
+      color: var(--forest);
+    }
+
+    .section-desc {
+      max-width: 62ch;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+      margin: 6px 0 0;
+    }
+
+    /* Principle cards */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-accent {
+      border-top: 3px solid var(--green);
+    }
+
+    .card-amber {
+      border-top: 3px solid var(--amber);
+    }
+
+    .card-blue {
+      border-top: 3px solid var(--blue);
+    }
+
+    .card-forest {
+      border-top: 3px solid var(--forest);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      color: var(--forest);
+      letter-spacing: -0.015em;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .pill-green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .pill-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .pill-blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .pill-red {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    /* Interactive Architecture Explorer */
+    .arch-shell {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .layer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .layer-btn {
+      text-align: left;
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .layer-btn:hover {
+      border-color: var(--green);
+      transform: translateY(-1px);
+    }
+
+    .layer-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #f4f6f1;
+      box-shadow: 0 12px 28px rgba(23, 44, 39, 0.18);
+    }
+
+    .layer-btn-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .layer-btn.active .layer-btn-num {
+      color: var(--lime);
+    }
+
+    .layer-btn-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .layer-btn-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .layer-btn.active .layer-btn-sub {
+      color: rgba(244, 246, 241, 0.78);
+    }
+
+    .detail-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    .detail-header h3 {
+      margin: 0;
+      font-size: 1.32rem;
+      color: var(--forest);
+    }
+
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .component-box {
+      background: var(--paper-warm);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .component-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: var(--forest);
+    }
+
+    .component-box p,
+    .component-box ul {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    .component-box ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    /* SVG Architecture Diagram */
+    .diagram-wrap {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-top: 24px;
+      overflow-x: auto;
+    }
+
+    .diagram-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Flow Stepper */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--green);
+      color: var(--forest);
+    }
+
+    .tab-btn.active {
+      background: var(--forest);
+      color: var(--lime);
+      border-color: var(--forest);
+    }
+
+    .flow-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: var(--lime);
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .step-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.94rem;
+      color: var(--forest);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    .flow-note {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--green-soft);
+      border: 1px solid rgba(35, 108, 88, 0.2);
+      color: var(--forest);
+      font-size: 0.88rem;
+    }
+
+    /* RAG 4-store + Pipeline */
+    .store-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .store-metric {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.02em;
+      margin: 6px 0 4px;
+    }
+
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .pipe-box {
+      background: var(--forest);
+      color: #f4f6f1;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid rgba(217, 238, 138, 0.18);
+    }
+
+    .pipe-box .pipe-step {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--lime);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .pipe-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+    }
+
+    .pipe-box p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: rgba(244, 246, 241, 0.8);
+    }
+
+    /* Benchmark bars & tables */
+    .metric-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .bar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: #e7ece4;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-track.is-curr {
+      height: 10px;
+    }
+
+    .bar-fill-base {
+      height: 100%;
+      background: #9fb4a9;
+      border-radius: 999px;
+    }
+
+    .bar-fill-curr {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), #2f8b71);
+      border-radius: 999px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--paper);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    th,
+    td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: var(--paper-warm);
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .delta-up {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* Domain pill filter */
+    .domain-search {
+      width: 100%;
+      max-width: 340px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .domain-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .domain-chip {
+      font-size: 0.8rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+    }
+
+    .domain-chip strong {
+      color: var(--forest);
+    }
+
+    .domain-chip.cross {
+      background: var(--blue-soft);
+      border-color: rgba(86, 123, 146, 0.25);
+    }
+
+    .err-tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .err-tab-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .err-tab-btn:hover {
+      border-color: var(--green);
+      color: var(--forest);
+    }
+
+    .err-tab-btn.active {
+      background: var(--forest);
+      color: var(--lime);
+      border-color: var(--forest);
+    }
+
+    .err-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .err-card.is-fail {
+      border-left-color: var(--red);
+    }
+
+    .err-card.is-cured {
+      border-left-color: var(--green);
+    }
+
+    .err-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .err-meta {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--forest);
+      color: rgba(244, 246, 241, 0.78);
+      padding: 36px 24px;
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer strong {
+      color: var(--lime);
+    }
+
+    @media (max-width: 1020px) {
+      .hero-grid,
+      .arch-shell,
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .pipeline-steps,
+      .component-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Automous Return System</span>
+      </div>
+      <nav class="nav-links" aria-label="Main sections">
+        <a href="#principles">Triết lý thiết kế</a>
+        <a href="#architecture">Kiến trúc 4 tầng</a>
+        <a href="#flows">Luồng vận hành</a>
+        <a href="#rag">Hybrid RAG &amp; GraphRAG</a>
+        <a href="#benchmarks">Kết quả kiểm chứng</a>
+        <a href="#error-analysis">Giải phẫu lỗi</a>
+        <a href="#security">Bảo mật &amp; Giao dịch</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Multi-Agent Commerce Platform &bull; Hybrid RAG + GraphRAG</div>
+        <h1>Hệ thống xử lý <span>Trả hàng &amp; Hoàn tiền</span> tự chủ nhưng không mạo hiểm tài chính</h1>
+        <p class="hero-lead">
+          <strong>Automous Return System</strong> kết hợp điều phối đa tác tử (<code>LangGraph</code>), cơ sở dữ liệu
+          đọc đơn hàng tách quyền (<code>PostgreSQL READ ONLY</code>), hệ thống truy xuất chính sách 4 kho dữ liệu
+          (<code>PostgreSQL + Qdrant + Elasticsearch + Neo4j</code>) và cơ chế phê duyệt theo đề xuất
+          (<code>Proposal-First</code>) để tự động hóa tư vấn chính sách, kiểm tra điều kiện trả hàng, lập yêu cầu
+          và bảo vệ tuyệt đối luồng tiền hoàn trả.
+        </p>
+        <div class="hero-badges">
+          <span class="badge">FastAPI + LangGraph Multi-Agent</span>
+          <span class="badge">Hybrid BM25 (PyVi) + BGE-M3 + GraphRAG</span>
+          <span class="badge">RS256 JWKS + Dual Guardrails</span>
+          <span class="badge">Human-in-the-Loop Return Desk</span>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Verified system benchmarks">
+        <div class="hero-panel-title">Chỉ số đã kiểm chứng (100 câu hỏi Golden Set V2)</div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-value lime">85.0%</div>
+            <div class="kpi-label">PASS Rate (85 PASS / 11 PARTIAL / 4 FAIL)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">97.4%</div>
+            <div class="kpi-label">Faithfulness (Độ trung thực ngữ cảnh)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">91.6%</div>
+            <div class="kpi-label">Answer Correctness (Quality 0.9335)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value lime">100%</div>
+            <div class="kpi-label">Citation Present &amp; Citation Valid</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">99.0%</div>
+            <div class="kpi-label">Doc Hit@10 (40 tài liệu chính sách)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">99.1%</div>
+            <div class="kpi-label">Context Sufficiency (Đủ ngữ cảnh)</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="principles" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">01 &bull; Triết lý kỹ thuật cốt lõi</div>
+          <h2>Bốn ranh giới bất biến bảo vệ hệ thống AI trong thương mại điện tử</h2>
+          <p class="section-desc">
+            Thay vì để một LLM tự do truy cập database và gọi API hoàn tiền, kiến trúc phân tách rõ vùng đọc, vùng suy luận, vùng đề xuất và vùng thực thi tài chính.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <article class="card card-accent">
+          <span class="pill pill-green">Ranh giới 1</span>
+          <h3>Read vs Write Isolation</h3>
+          <p>
+            Agent tra cứu đơn hàng qua kết nối riêng <code>ORDER_READ_DATABASE_URL</code> với vai trò PostgreSQL chỉ đọc
+            (<code>ars_order_reader</code>) và lệnh cưỡng bức <code>SET TRANSACTION READ ONLY</code> trên 8 bảng dữ liệu đơn hàng.
+          </p>
+        </article>
+
+        <article class="card card-amber">
+          <span class="pill pill-amber">Ranh giới 2</span>
+          <h3>Proposal-First &amp; Human Gate</h3>
+          <p>
+            <code>ReturnDecisionAgentGraph</code> mặc định <code>auto_decision_enabled=False</code>. Mọi quyết định trả hàng
+            hoặc hoàn tiền đều tạo bản ghi <code>ReturnDecisionProposal</code> để quản trị viên duyệt trên Return Desk.
+          </p>
+        </article>
+
+        <article class="card card-blue">
+          <span class="pill pill-blue">Ranh giới 3</span>
+          <h3>Versioned Grounded Policy</h3>
+          <p>
+            Không trả lời chính sách từ trí nhớ LLM. Mọi câu trả lời đi qua Hybrid RAG + GraphRAG lọc theo phiên bản
+            <code>PUBLISHED</code>, chỉ dùng đúng ngữ cảnh <code>[RAG-*]</code> / <code>[GRAPH-*]</code> và trích dẫn nguồn bắt buộc.
+          </p>
+        </article>
+
+        <article class="card card-forest">
+          <span class="pill pill-green">Ranh giới 4</span>
+          <h3>Idempotent Ledger &amp; Outbox</h3>
+          <p>
+            Tạo yêu cầu trả hàng, ghi nhận nhận hàng (<code>receive</code>) và khởi tạo hoàn tiền (<code>initiate-refund</code>)
+            dùng khóa <code>Idempotency-Key</code>, ghi <code>AuditEvent</code> và đẩy <code>OutboxEvent</code> bảo đảm nhất quán.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">02 &bull; Kiến trúc 4 tầng</div>
+          <h2>Khám phá cấu trúc mô-đun từ API Gateway đến Kho tri thức &amp; Sổ cái</h2>
+          <p class="section-desc">
+            Chọn từng tầng bên trái để xem chi tiết trách nhiệm, mô-đun thực thi và hợp đồng dữ liệu bên trong repository.
+          </p>
+        </div>
+      </div>
+
+      <div class="arch-shell">
+        <div class="layer-list" role="tablist" aria-label="Architecture layers">
+          <button class="layer-btn active" type="button" data-layer="security">
+            <div class="layer-btn-num">Tầng 1 &bull; Cổng bảo vệ</div>
+            <div class="layer-btn-title">Auth, API &amp; Dual Guardrails</div>
+            <div class="layer-btn-sub">JWT RS256 JWKS, Input/Output Guardrails, RBAC</div>
+          </button>
+
+          <button class="layer-btn" type="button" data-layer="orchestration">
+            <div class="layer-btn-num">Tầng 2 &bull; Điều phối đa tác tử</div>
+            <div class="layer-btn-title">ManagerAgentGraph &amp; 3 Workers</div>
+            <div class="layer-btn-sub">LangGraph parallel fan-out, Read vs Submit branch</div>
+          </button>
+
+          <button class="layer-btn" type="button" data-layer="rag">
+            <div class="layer-btn-num">Tầng 3 &bull; Kho tri thức chính sách</div>
+            <div class="layer-btn-title">Hybrid RAG + GraphRAG Engine</div>
+            <div class="layer-btn-sub">PostgreSQL, Qdrant, Elasticsearch, Neo4j</div>
+          </button>
+
+          <button class="layer-btn" type="button" data-layer="operations">
+            <div class="layer-btn-num">Tầng 4 &bull; Thực thi &amp; Hậu kiểm</div>
+            <div class="layer-btn-title">Return Desk, Proposals &amp; Outbox</div>
+            <div class="layer-btn-sub">Admin UI, State Machine, AuditEvent, OutboxEvent</div>
+          </button>
+        </div>
+
+        <div id="layer-detail" class="detail-panel" aria-live="polite"></div>
+      </div>
+
+      <div class="diagram-wrap">
+        <div class="diagram-caption">
+          <strong>Sơ đồ luồng tổng thể (End-to-End Topology)</strong>
+          <span>Bản vẽ trực tiếp theo kiến trúc FastAPI &rarr; ManagerAgentGraph &rarr; Worker Graphs &amp; 4-Store RAG &rarr; Admin Return Desk</span>
+        </div>
+        <svg viewBox="0 0 1120 390" width="100%" height="auto" role="img" aria-label="Automous Return System architecture diagram">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#236c58" />
+            </marker>
+            <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b97421" />
+            </marker>
+          </defs>
+
+          <!-- Background lanes -->
+          <rect x="10" y="14" width="215" height="360" rx="14" fill="#fbfcf8" stroke="#dfe4db" />
+          <rect x="245" y="14" width="335" height="360" rx="14" fill="#fbfcf8" stroke="#dfe4db" />
+          <rect x="600" y="14" width="255" height="360" rx="14" fill="#fbfcf8" stroke="#dfe4db" />
+          <rect x="875" y="14" width="235" height="360" rx="14" fill="#fbfcf8" stroke="#dfe4db" />
+
+          <text x="26" y="40" font-size="11" font-weight="700" fill="#236c58">1. ENTRY &amp; GUARDRAILS</text>
+          <text x="261" y="40" font-size="11" font-weight="700" fill="#236c58">2. LANGGRAPH ORCHESTRATION</text>
+          <text x="616" y="40" font-size="11" font-weight="700" fill="#236c58">3. WORKERS &amp; KNOWLEDGE</text>
+          <text x="891" y="40" font-size="11" font-weight="700" fill="#b97421">4. WRITE &amp; ADMIN DESK</text>
+
+          <!-- Column 1 nodes -->
+          <rect x="26" y="64" width="183" height="62" rx="10" fill="#172c27" />
+          <text x="117" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#d9ee8a">Customer / Admin UI</text>
+          <text x="117" y="110" text-anchor="middle" font-size="11" fill="#f4f6f1">POST /agent/requests</text>
+
+          <rect x="26" y="156" width="183" height="72" rx="10" fill="#ffffff" stroke="#236c58" stroke-width="1.5" />
+          <text x="117" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#172c27">JWT RS256 JWKS</text>
+          <text x="117" y="200" text-anchor="middle" font-size="11" fill="#34443e">user_id &amp; merchant_id</text>
+          <text x="117" y="216" text-anchor="middle" font-size="10" fill="#65726b">Auth &amp; Tenant Scope</text>
+
+          <rect x="26" y="256" width="183" height="90" rx="10" fill="#eaf4ee" stroke="#236c58" />
+          <text x="117" y="283" text-anchor="middle" font-size="12" font-weight="700" fill="#172c27">Dual Guardrails</text>
+          <text x="117" y="302" text-anchor="middle" font-size="10.5" fill="#34443e">Input: Prompt Injection / PII</text>
+          <text x="117" y="320" text-anchor="middle" font-size="10.5" fill="#34443e">Output: Policy &amp; VND/ID Safe</text>
+          <text x="117" y="336" text-anchor="middle" font-size="10" fill="#236c58">Preserve ORD-* / RET-* / UUID</text>
+
+          <!-- Column 2 nodes -->
+          <rect x="268" y="64" width="290" height="58" rx="10" fill="#203b33" />
+          <text x="413" y="89" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9ee8a">ManagerAgentGraph (classify)</text>
+          <text x="413" y="108" text-anchor="middle" font-size="11" fill="#f4f6f1">Intent + Slots: order_id, reason, claim_type</text>
+
+          <rect x="268" y="148" width="136" height="66" rx="10" fill="#ffffff" stroke="#567b92" stroke-width="1.5" />
+          <text x="336" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#172c27">retrieve_order</text>
+          <text x="336" y="192" text-anchor="middle" font-size="10.5" fill="#34443e">Parallel fan-out</text>
+          <text x="336" y="206" text-anchor="middle" font-size="10" fill="#567b92">user-scoped SQL</text>
+
+          <rect x="422" y="148" width="136" height="66" rx="10" fill="#ffffff" stroke="#236c58" stroke-width="1.5" />
+          <text x="490" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#172c27">retrieve_policy</text>
+          <text x="490" y="192" text-anchor="middle" font-size="10.5" fill="#34443e">Parallel fan-out</text>
+          <text x="490" y="206" text-anchor="middle" font-size="10" fill="#236c58">Graph + Hybrid RAG</text>
+
+          <rect x="268" y="242" width="136" height="54" rx="10" fill="#fff4df" stroke="#b97421" />
+          <text x="336" y="266" text-anchor="middle" font-size="11.5" font-weight="700" fill="#172c27">evaluate_return</text>
+          <text x="336" y="283" text-anchor="middle" font-size="10" fill="#b97421">Read-Only Dry Run</text>
+
+          <rect x="422" y="242" width="136" height="54" rx="10" fill="#fff0ed" stroke="#b14e4c" />
+          <text x="490" y="266" text-anchor="middle" font-size="11.5" font-weight="700" fill="#172c27">submit_return</text>
+          <text x="490" y="283" text-anchor="middle" font-size="10" fill="#b14e4c">Persist Return + Proposal</text>
+
+          <rect x="268" y="314" width="290" height="44" rx="10" fill="#172c27" />
+          <text x="413" y="340" text-anchor="middle" font-size="12" font-weight="700" fill="#f4f6f1">generate_response (Grounded Synthesis)</text>
+
+          <!-- Column 3 nodes -->
+          <rect x="618" y="64" width="220" height="84" rx="10" fill="#ffffff" stroke="#567b92" stroke-width="1.5" />
+          <text x="728" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#172c27">OrderAgentGraph</text>
+          <text x="728" y="106" text-anchor="middle" font-size="10.5" fill="#34443e">PostgreSQL READ ONLY</text>
+          <text x="728" y="122" text-anchor="middle" font-size="10" fill="#65726b">orders, order_items, payments,</text>
+          <text x="728" y="136" text-anchor="middle" font-size="10" fill="#65726b">shipments, return_requests</text>
+
+          <rect x="618" y="166" width="220" height="106" rx="10" fill="#ffffff" stroke="#236c58" stroke-width="1.5" />
+          <text x="728" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#172c27">PolicyAgentGraph &amp; 4 Stores</text>
+          <text x="728" y="209" text-anchor="middle" font-size="10.5" fill="#34443e">Qdrant (BGE-M3 1024d) + ES (PyVi)</text>
+          <text x="728" y="226" text-anchor="middle" font-size="10.5" fill="#34443e">Neo4j Graph (417 Rules / 230 Entities)</text>
+          <text x="728" y="243" text-anchor="middle" font-size="10.5" fill="#34443e">Postgres Metadata + Reranker</text>
+          <text x="728" y="260" text-anchor="middle" font-size="10" fill="#236c58">29 Routing Domains + RRF Fusion</text>
+
+          <rect x="618" y="290" width="220" height="66" rx="10" fill="#fff4df" stroke="#b97421" />
+          <text x="728" y="314" text-anchor="middle" font-size="12" font-weight="700" fill="#172c27">ReturnDecisionAgentGraph</text>
+          <text x="728" y="332" text-anchor="middle" font-size="10.5" fill="#34443e">Rule Checks + Policy Alignment</text>
+          <text x="728" y="347" text-anchor="middle" font-size="10" fill="#b97421">auto_decision_enabled = False</text>
+
+          <!-- Column 4 nodes -->
+          <rect x="893" y="64" width="200" height="72" rx="10" fill="#ffffff" stroke="#b97421" stroke-width="1.5" />
+          <text x="993" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#172c27">ReturnDecisionProposal</text>
+          <text x="993" y="106" text-anchor="middle" font-size="10.5" fill="#34443e">pending &rarr; approved / rejected</text>
+          <text x="993" y="122" text-anchor="middle" font-size="10" fill="#65726b">Deterministic Return Rules</text>
+
+          <rect x="893" y="156" width="200" height="90" rx="10" fill="#172c27" />
+          <text x="993" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#d9ee8a">Admin Return Desk UI</text>
+          <text x="993" y="201" text-anchor="middle" font-size="10.5" fill="#f4f6f1">POST /decision &amp; /reevaluate</text>
+          <text x="993" y="218" text-anchor="middle" font-size="10.5" fill="#f4f6f1">POST /receive (Kiểm định)</text>
+          <text x="993" y="235" text-anchor="middle" font-size="10.5" fill="#f4f6f1">POST /initiate-refund</text>
+
+          <rect x="893" y="266" width="200" height="90" rx="10" fill="#eaf4ee" stroke="#236c58" />
+          <text x="993" y="292" text-anchor="middle" font-size="12" font-weight="700" fill="#172c27">Ledger, Audit &amp; Outbox</text>
+          <text x="993" y="311" text-anchor="middle" font-size="10.5" fill="#34443e">Idempotency-Key Guard</text>
+          <text x="993" y="328" text-anchor="middle" font-size="10.5" fill="#34443e">AuditEvent (Every Transition)</text>
+          <text x="993" y="345" text-anchor="middle" font-size="10.5" fill="#236c58">OutboxEvent (Refund/Notify)</text>
+
+          <!-- Connectors -->
+          <line x1="117" y1="126" x2="117" y2="154" stroke="#236c58" stroke-width="1.8" marker-end="url(#arrow)" />
+          <line x1="117" y1="228" x2="117" y2="254" stroke="#236c58" stroke-width="1.8" marker-end="url(#arrow)" />
+          <line x1="209" y1="95" x2="266" y2="95" stroke="#236c58" stroke-width="1.8" marker-end="url(#arrow)" />
+          <line x1="336" y1="122" x2="336" y2="146" stroke="#236c58" stroke-width="1.8" marker-end="url(#arrow)" />
+          <line x1="490" y1="122" x2="490" y2="146" stroke="#236c58" stroke-width="1.8" marker-end="url(#arrow)" />
+          <line x1="336" y1="214" x2="336" y2="240" stroke="#236c58" stroke-width="1.8" marker-end="url(#arrow)" />
+          <line x1="490" y1="214" x2="490" y2="240" stroke="#b97421" stroke-width="1.8" marker-end="url(#arrow-amber)" />
+          <line x1="413" y1="296" x2="413" y2="312" stroke="#236c58" stroke-width="1.8" marker-end="url(#arrow)" />
+
+          <line x1="558" y1="175" x2="616" y2="110" stroke="#236c58" stroke-width="1.6" marker-end="url(#arrow)" />
+          <line x1="558" y1="188" x2="616" y2="210" stroke="#236c58" stroke-width="1.6" marker-end="url(#arrow)" />
+          <line x1="558" y1="268" x2="616" y2="318" stroke="#b97421" stroke-width="1.6" marker-end="url(#arrow-amber)" />
+
+          <line x1="838" y1="318" x2="891" y2="104" stroke="#b97421" stroke-width="1.6" marker-end="url(#arrow-amber)" />
+          <line x1="993" y1="136" x2="993" y2="154" stroke="#b97421" stroke-width="1.6" marker-end="url(#arrow-amber)" />
+          <line x1="993" y1="246" x2="993" y2="264" stroke="#236c58" stroke-width="1.8" marker-end="url(#arrow)" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="flows" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">03 &bull; Trình mô phỏng luồng vận hành</div>
+          <h2>5 hành trình xử lý từ câu hỏi khách hàng đến lệnh hoàn tiền</h2>
+          <p class="section-desc">
+            Chọn từng kịch bản để xem chính xác các node nào được kích hoạt trong <code>ManagerAgentGraph</code>,
+            tác tử con nào tham gia và trạng thái nào được ghi xuống cơ sở dữ liệu.
+          </p>
+        </div>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="Operational flows">
+        <button class="tab-btn active" type="button" data-flow="policy">1. Hỏi đáp chính sách (POLICY_QUESTION)</button>
+        <button class="tab-btn" type="button" data-flow="order">2. Tra cứu đơn hàng (ORDER_STATUS)</button>
+        <button class="tab-btn" type="button" data-flow="eligibility">3. Kiểm tra điều kiện trả (Read-Only)</button>
+        <button class="tab-btn" type="button" data-flow="submit">4. Nộp yêu cầu trả hàng (SUBMIT_RETURN)</button>
+        <button class="tab-btn" type="button" data-flow="admin">5. Duyệt &amp; Hoàn tiền (Admin Return Desk)</button>
+      </div>
+
+      <div id="flow-container" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="rag" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">04 &bull; Kiến trúc Hybrid RAG &amp; GraphRAG</div>
+          <h2>Truy xuất chính sách 4 kho dữ liệu cho 40 tài liệu ShopViet (29 miền định tuyến)</h2>
+          <p class="section-desc">
+            Tài liệu chính sách bán hàng và hoàn tiền tiếng Việt thường chứa bảng biểu nhiều cột, điều kiện định lượng VND/ngày
+            và quy định liên thông giữa ngành hàng với quy chế chung (khung giờ duyệt, khiếu nại, bằng chứng, ví PayViet).
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="store-card">
+          <span class="pill pill-green">PostgreSQL (System of Record)</span>
+          <div class="store-metric">40 / 40 PDF</div>
+          <p>
+            40 tài liệu <code>PUBLISHED</code> (v1), 40 <code>document_versions</code> trạng thái <code>READY</code>,
+            và 263 <code>graph_chunks</code> ở trạng thái <code>SYNCED</code>.
+          </p>
+        </div>
+
+        <div class="store-card">
+          <span class="pill pill-blue">Qdrant Vector Store</span>
+          <div class="store-metric">343 Points</div>
+          <p>
+            Collection <code>embedding_documents</code> sử dụng vector dày 1024 chiều từ <code>BAAI/bge-m3</code>
+            (nhóm cùng 40 <code>doc_id</code>).
+          </p>
+        </div>
+
+        <div class="store-card">
+          <span class="pill pill-amber">Elasticsearch BM25</span>
+          <div class="store-metric">343 Docs</div>
+          <p>
+            Index <code>rag-chunks</code> tích hợp <code>VietnameseTokenizer</code> (PyVi) để bắt chính xác mã
+            <code>CS-xx</code>, ngưỡng tiền <code>VND</code> và cụm từ khóa pháp lý.
+          </p>
+        </div>
+
+        <div class="store-card">
+          <span class="pill pill-green">Neo4j Knowledge Graph</span>
+          <div class="store-metric">417 Rules</div>
+          <p>
+            40 <code>PolicyDocument</code>, 263 <code>GraphChunkRef</code>, 230 <code>Entity</code>,
+            757 cạnh <code>MENTIONED_IN</code> và 418 cạnh <code>SUPPORTED_BY</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="pipeline-steps">
+        <div class="pipe-box">
+          <div class="pipe-step">Bước 1</div>
+          <h4>Query Classifier</h4>
+          <p>Phân loại câu hỏi theo 29 domain từ <code>rag/data/routing_domains.json</code> (SingleDoc, MultiDoc hoặc GraphRAG).</p>
+        </div>
+        <div class="pipe-box">
+          <div class="pipe-step">Bước 2</div>
+          <h4>Query Rewriter</h4>
+          <p>Làm giàu truy vấn theo ngữ cảnh tiếng Việt, giữ nguyên mã chính sách, số tiền và phiên bản v1/v2.</p>
+        </div>
+        <div class="pipe-box">
+          <div class="pipe-step">Bước 3</div>
+          <h4>Dual Retrieval + RRF</h4>
+          <p>Chạy song song Qdrant Vector + Elasticsearch BM25, hợp nhất thứ hạng bằng Reciprocal Rank Fusion.</p>
+        </div>
+        <div class="pipe-box">
+          <div class="pipe-step">Bước 4</div>
+          <h4>GraphRAG &amp; Rerank</h4>
+          <p>Mở rộng liên kết <code>PolicyRule</code> / <code>Entity</code> từ Neo4j và chấm lại toàn tập bằng Cross-Encoder Reranker.</p>
+        </div>
+        <div class="pipe-box">
+          <div class="pipe-step">Bước 5</div>
+          <h4>Strict Grounded Prompt</h4>
+          <p>Khóa phiên bản v1/v2, ranh giới dòng bảng, cộng trừ VND bắt buộc và gắn trích dẫn <code>[RAG-*]</code> / <code>[GRAPH-*]</code>.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 22px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;">
+          <div>
+            <h3 style="margin-bottom: 4px;">29 Miền định tuyến chính sách (<code>rag/data/routing_domains.json</code>)</h3>
+            <p style="margin: 0;">Tách biệt hoàn toàn khỏi từ điển thực thể <code>policy_aliases.json</code> của GraphRAG để tránh nhiễu MultiDoc.</p>
+          </div>
+          <input id="domain-filter" class="domain-search" type="search" placeholder="Lọc nhanh ngành hàng hoặc mã CS..." aria-label="Filter routing domains" />
+        </div>
+        <div id="domain-chips" class="domain-chips"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="benchmarks" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">05 &bull; Đo lường &amp; Kiểm chứng thực nghiệm</div>
+          <h2>Bước nhảy chất lượng từ Baseline (G1) đến Phiên bản nâng cấp (G2)</h2>
+          <p class="section-desc">
+            Đánh giá trên toàn bộ 100 câu hỏi <code>evaluation/rag/golden_dataset.json</code> (với <code>limit=10</code>,
+            <code>reranker=on</code>, <code>with-graph=on</code>, <code>max-chunks-per-doc=3</code>).
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>So sánh chỉ số End-to-End (G1 &rarr; G2, n = 100)</h3>
+          <p style="margin-bottom: 16px;">Thanh trên (xám) là <strong>G1</strong>, thanh dưới (xanh) là <strong>G2</strong> sau khi chuẩn hóa prompt, routing domain và context judge.</p>
+          <div class="metric-bars" id="metric-bars"></div>
+        </div>
+
+        <div class="card">
+          <h3>Chỉ số Retrieval &amp; Phân bổ hiệu năng</h3>
+          <div class="table-wrap" style="margin-top: 12px; margin-bottom: 16px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bộ đo Retrieval</th>
+                  <th>Chunk Hit</th>
+                  <th>Doc Hit</th>
+                  <th>Doc MRR / Recall</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>100 câu V5 (MultiDoc Cap=3) @5</strong></td>
+                  <td>94.0%</td>
+                  <td>97.0%</td>
+                  <td>MRR@10: 0.9209</td>
+                </tr>
+                <tr>
+                  <td><strong>100 câu V5 (MultiDoc Cap=3) @10</strong></td>
+                  <td>-</td>
+                  <td>99.0%</td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td><strong>30 câu Mini Fusion v2 @5</strong></td>
+                  <td>96.7%</td>
+                  <td>100.0%</td>
+                  <td>Rec@5: 92.8%</td>
+                </tr>
+                <tr>
+                  <td><strong>30 câu Mini Fusion v2 @10</strong></td>
+                  <td>100.0%</td>
+                  <td>100.0%</td>
+                  <td>Rec@10: 98.9%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Thành phần độ trễ (G2 Avg)</th>
+                  <th>Thời gian trung bình</th>
+                  <th>Ghi chú</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Retrieval + Graph + Rerank</td>
+                  <td><strong>5,787.08 ms</strong></td>
+                  <td>Giảm từ 7,276.90 ms bản mini ban đầu</td>
+                </tr>
+                <tr>
+                  <td>LLM Generation</td>
+                  <td><strong>2,096.33 ms</strong></td>
+                  <td><code>gemini-3.5-flash-lite</code></td>
+                </tr>
+                <tr>
+                  <td>End-to-End Total</td>
+                  <td><strong>8,481.21 ms</strong></td>
+                  <td>Non-Empty 100%, Citation Valid 100%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <h3>Bảng đối chiếu chi tiết G1 vs G2 &amp; Kết quả theo nhóm câu hỏi</h3>
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>G1</th>
+                  <th>G2</th>
+                  <th>Chênh lệch</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Quality Score</td>
+                  <td>0.8942</td>
+                  <td><strong>0.9335</strong></td>
+                  <td class="delta-up">+0.0393</td>
+                </tr>
+                <tr>
+                  <td>PASS / PARTIAL / FAIL</td>
+                  <td>78 / 14 / 8</td>
+                  <td><strong>85 / 11 / 4</strong></td>
+                  <td class="delta-up">+7 PASS, -50% FAIL</td>
+                </tr>
+                <tr>
+                  <td>Answer Correctness</td>
+                  <td>0.8605</td>
+                  <td><strong>0.9163</strong></td>
+                  <td class="delta-up">+0.0558</td>
+                </tr>
+                <tr>
+                  <td>Faithfulness</td>
+                  <td>0.9481</td>
+                  <td><strong>0.9744</strong></td>
+                  <td class="delta-up">+0.0263</td>
+                </tr>
+                <tr>
+                  <td>Context Sufficiency</td>
+                  <td>0.9560</td>
+                  <td><strong>0.9910</strong></td>
+                  <td class="delta-up">+0.0350</td>
+                </tr>
+                <tr>
+                  <td>Number Recall</td>
+                  <td>66.7%</td>
+                  <td><strong>73.5%</strong></td>
+                  <td class="delta-up">+6.8 điểm %</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nhóm bài toán nổi bật trong G2</th>
+                  <th>Kết quả</th>
+                  <th>Điểm nhấn kỹ thuật</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Tổng số nhóm đạt 100% PASS</td>
+                  <td><strong>24 / 31 nhóm</strong></td>
+                  <td>Tăng độ phủ ổn định trên toàn tập 100 câu</td>
+                </tr>
+                <tr>
+                  <td>Tính toán định lượng (Numerical Calculation)</td>
+                  <td><strong>12 / 12 PASS</strong></td>
+                  <td>Prompt ép tính VND tường minh, không đoán số</td>
+                </tr>
+                <tr>
+                  <td>Ngoại lệ biên (Edge Case &amp; Exception)</td>
+                  <td><strong>7 / 7 PASS</strong></td>
+                  <td>Bám sát ranh giới dòng trong bảng chính sách</td>
+                </tr>
+                <tr>
+                  <td>Logic phiên bản (Versioned Policy v1 vs v2)</td>
+                  <td><strong>6 / 6 PASS</strong></td>
+                  <td>Chặn trộn lẫn rule v2 khi hỏi v1</td>
+                </tr>
+                <tr>
+                  <td>Liên thông quy chế (Cross-Cutting Policy)</td>
+                  <td><strong>10 / 12 PASS</strong></td>
+                  <td>GraphRAG kéo đủ quy chế ví, kiểm định, bồi hoàn</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="error-analysis" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">06 &bull; Giải phẫu 15 câu chưa PASS &amp; Tính minh bạch khoa học</div>
+          <h2>Vì sao 15/100 câu vẫn FAIL hoặc PARTIAL, và hệ thống đã chữa được gì từ G1?</h2>
+          <p class="section-desc">
+            Một hệ thống AI đáng tin cậy không che giấu <code>4 FAIL</code> và <code>11 PARTIAL</code> còn lại.
+            Phân tích nguyên nhân gốc cho thấy <strong>9/11 câu PARTIAL vẫn đạt Faithfulness 0.93&ndash;1.00</strong>
+            (không bịa đặt), phần lớn lỗi đến từ cạnh tranh slot top-10 hoặc thiếu 1 ý phụ thứ cấp.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom: 22px;">
+        <article class="card card-accent">
+          <span class="pill pill-green">Tiến bộ G1 &rarr; G2</span>
+          <h3>13 câu lên PASS</h3>
+          <p>
+            Nhờ <code>routing_domains.json</code> (4 câu MultiDoc), prompt tính toán/đọc bảng (6 câu), nâng Judge lên 15k (2 câu) và sửa ground-truth <code>CS-14</code> (<code>Q87</code>).
+          </p>
+        </article>
+
+        <article class="card card-amber">
+          <span class="pill pill-red">4 câu FAIL (4.0%)</span>
+          <h3>Cạnh tranh slot &amp; v1/v2</h3>
+          <p>
+            <code>Q05</code>, <code>Q56</code>, <code>Q75</code>, <code>Q76</code>: tập trung ở việc <code>CS-27</code> hoặc biến thể rewrite chiếm chỗ của chunk chứa mức phí/điều kiện phụ, hoặc xung đột <code>v1/v2</code>.
+          </p>
+        </article>
+
+        <article class="card card-blue">
+          <span class="pill pill-amber">11 câu PARTIAL (11.0%)</span>
+          <h3>7/11 do sót ý phụ</h3>
+          <p>
+            Model trả lời trung thực theo ngữ cảnh (<code>faith 0.93&ndash;1.0</code>) nhưng dừng sớm ở ý chính, bỏ sót 1 điều kiện đi kèm (<code>60 phút</code>, ảnh <code>ISBN</code>, <code>15 ngày</code>...).
+          </p>
+        </article>
+
+        <article class="card card-forest">
+          <span class="pill pill-green">Lộ trình lên ~90% PASS</span>
+          <h3>2 tinh chỉnh mục tiêu</h3>
+          <p>
+            Giảm <code>max_chunks_per_doc</code> từ <code>3 &rarr; 2</code> khi bật MultiDoc để chống độc chiếm top-10, và thử A/B bỏ <code>graph_doc</code> JSON khỏi prompt LLM.
+          </p>
+        </article>
+      </div>
+
+      <div class="err-tab-bar" role="tablist" aria-label="Error analysis groups">
+        <button class="err-tab-btn active" type="button" data-err-tab="fail">4 câu FAIL trong G2</button>
+        <button class="err-tab-btn" type="button" data-err-tab="partial">11 câu PARTIAL theo nhóm nguyên nhân</button>
+        <button class="err-tab-btn" type="button" data-err-tab="cured">Biến động G1 &rarr; G2 (+13 PASS / -6 lùi)</button>
+        <button class="err-tab-btn" type="button" data-err-tab="roadmap">Hướng tối ưu tiếp theo</button>
+      </div>
+
+      <div id="error-analysis-panel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="security" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">07 &bull; Bảo mật, Guardrails &amp; Độ toàn vẹn dữ liệu</div>
+          <h2>Kiểm soát chặt chẽ từng ranh giới dữ liệu và kỷ luật vận hành</h2>
+          <p class="section-desc">
+            Từng lớp bảo vệ được thiết kế để vừa giữ trải nghiệm trả lời mượt mà, vừa ngăn rò rỉ dữ liệu liên người dùng hoặc thao tác tài chính sai lệch.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card card-accent">
+          <h3>Xác thực &amp; Phạm vi thuê bao</h3>
+          <p>
+            Xác thực JWT thuật toán <code>RS256</code> qua <code>JWKS</code>, trích xuất bắt buộc <code>user_id</code> và
+            <code>merchant_id</code>. Mọi truy vấn đơn hàng qua <code>OrderQueryService</code> đều khóa điều kiện theo đúng
+            <code>user_id</code> hiện hành.
+          </p>
+        </article>
+
+        <article class="card card-amber">
+          <h3>Dual Guardrails thân thiện nghiệp vụ</h3>
+          <p>
+            Bộ lọc Input/Output trong <code>agent/guardrails</code> phát hiện Prompt Injection, lộ PII và kiểm tra độ an toàn
+            câu trả lời, đồng thời loại trừ dương tính giả cho <code>UUID</code>, mã <code>ORD-*</code> / <code>RET-*</code>
+            và số tiền <code>VND</code>.
+          </p>
+        </article>
+
+        <article class="card card-blue">
+          <h3>Sổ cái kiểm toán &amp; Outbox bất đồng bộ</h3>
+          <p>
+            Mọi bước duyệt đề xuất, xác nhận nhận hàng và khởi tạo hoàn tiền đều ghi <code>AuditEvent</code> và phát sinh
+            <code>OutboxEvent</code> kèm <code>Idempotency-Key</code>, giúp thử lại an toàn mà không hoàn tiền trùng lặp.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Automous Return System</strong> &bull; Tài liệu giới thiệu kiến trúc nội bộ tại <code>docs/system_overview.html</code>
+      </div>
+      <div>
+        Các chỉ số &amp; thành phần đối chiếu trực tiếp từ <code>backend/</code>, <code>agent/</code>, <code>rag/</code>, <code>frontend/</code> và <code>evaluation/rag/</code>.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var LAYERS = {
+        security: {
+          pill: "Tầng 1 - Auth, API Gateway & Guardrails",
+          title: "Xác thực RS256 JWKS, Tenant Isolation & Dual Guardrails",
+          summary:
+            "Mọi yêu cầu từ khách hàng hoặc nhân viên vận hành đi qua FastAPI (backend/main.py, backend/api/*), được xác thực chữ ký RS256 JWKS trước khi vào đồ thị điều phối.",
+          items: [
+            {
+              title: "JWT RS256 & Merchant Scope",
+              desc: "Giải mã token từ JWKS endpoint, bắt buộc có claim user_id và merchant_id. Ngăn truy cập chéo đơn hàng giữa các người dùng."
+            },
+            {
+              title: "Input Guardrails",
+              desc: "Chặn Prompt Injection, ép vai trò hệ thống và che giấu PII nhạy cảm trước khi đi vào classifier và retriever."
+            },
+            {
+              title: "Domain-Safe PII Redaction",
+              desc: "Quy tắc regex nhận diện an toàn để không làm hỏng UUID, mã ORD-* / RET-* hay số tiền VND hợp lệ trong phản hồi."
+            },
+            {
+              title: "Output Guardrails & Grounding",
+              desc: "Kiểm tra tính nhất quán giữa response.message và child_results, giữ trích dẫn hợp lệ và không tự khẳng định hoàn tiền trái phép."
+            }
+          ]
+        },
+        orchestration: {
+          pill: "Tầng 2 - LangGraph Multi-Agent Orchestration",
+          title: "ManagerAgentGraph & 3 Worker Graphs chuyên biệt",
+          summary:
+            "Điều phối theo đồ thị trạng thái trong agent/orchestration/graph.py: phân loại ý định, chạy song song tra đơn + tra chính sách, rồi rẽ nhánh Read-Only hoặc Submit.",
+          items: [
+            {
+              title: "Node classify & Slot Extraction",
+              desc: "Xác định intent (POLICY_QUESTION, ORDER_STATUS, RETURN_ELIGIBILITY, SUBMIT_RETURN) và tách order_id, reason, claim_type."
+            },
+            {
+              title: "Parallel Fan-Out (Order + Policy)",
+              desc: "retrieve_order gọi OrderAgentGraph (READ ONLY) đồng thời retrieve_policy gọi PolicyAgentGraph (RAG + GraphRAG)."
+            },
+            {
+              title: "evaluate_return (Read-Only Dry Run)",
+              desc: "Gọi ReturnDecisionAgentGraph ở chế độ kiểm tra điều kiện, tuyệt đối không tạo bản ghi ReturnRequest hay Proposal."
+            },
+            {
+              title: "submit_return (Controlled Write)",
+              desc: "Chỉ chạy khi khách xác nhận nộp yêu cầu hợp lệ: tạo ReturnRequest kèm ReturnDecisionProposal để Admin duyệt."
+            }
+          ]
+        },
+        rag: {
+          pill: "Tầng 3 - Hybrid RAG + GraphRAG 4-Store Stack",
+          title: "Truy xuất đa tầng cho 40 bộ chính sách ShopViet",
+          summary:
+            "Kết hợp tìm kiếm từ khóa tiếng Việt (PyVi BM25), tìm kiếm ngữ nghĩa dày (BGE-M3), đồ thị quy tắc Neo4j và Cross-Encoder Reranker.",
+          items: [
+            {
+              title: "29 Routing Domains tách riêng",
+              desc: "rag/data/routing_domains.json định tuyến chính xác 20 nhóm ngành hàng và 9 quy chế liên thông mà không làm nhiễu alias GraphRAG."
+            },
+            {
+              title: "Hybrid Search + RRF Fusion",
+              desc: "Hợp nhất kết quả Qdrant (343 vector 1024 chiều) và Elasticsearch (343 chunk BM25) theo điểm Reciprocal Rank Fusion."
+            },
+            {
+              title: "Neo4j Policy Graph (417 Rules)",
+              desc: "Truy vết quan hệ PolicyDocument - GraphChunkRef - PolicyRule - Entity để kéo đủ điều khoản chéo (CS-28, CS-33..CS-40)."
+            },
+            {
+              title: "Strict Grounded Prompting",
+              desc: "Khóa đúng phiên bản PUBLISHED v1/v2, giữ nguyên ranh giới dòng bảng và bắt buộc cộng/trừ số tiền VND rõ ràng."
+            }
+          ]
+        },
+        operations: {
+          pill: "Tầng 4 - Human-in-the-Loop Return Desk & Ledger",
+          title: "ReturnDecisionProposal, Admin Return Desk & Outbox",
+          summary:
+            "Bảo vệ dòng tiền bằng quy trình 3 bước minh bạch trên giao diện quản trị frontend/index.html và backend/api/returns.py.",
+          items: [
+            {
+              title: "Proposal Review & Re-evaluate",
+              desc: "Admin xem đề xuất qua GET /admin/returns/{id}/proposals, có thể chạy lại đánh giá (POST .../reevaluate) hoặc quyết định duyệt/từ chối."
+            },
+            {
+              title: "Warehouse Receive Inspection",
+              desc: "Ghi nhận kết quả kiểm định hàng hoàn thực tế qua POST /admin/returns/{id}/receive trước khi mở khóa bước hoàn tiền."
+            },
+            {
+              title: "Idempotent Refund Initiation",
+              desc: "POST /admin/returns/{id}/initiate-refund yêu cầu Idempotency-Key để đảm bảo không bao giờ kích hoạt hoàn tiền hai lần."
+            },
+            {
+              title: "AuditEvent & OutboxEvent",
+              desc: "Lưu toàn bộ dấu vết chuyển trạng thái vào AuditEvent và phát sự kiện OutboxEvent phục vụ thanh toán, thông báo."
+            }
+          ]
+        }
+      };
+
+      var FLOWS = {
+        policy: {
+          note: "Luồng tư vấn thuần túy: không đụng bảng ghi tài chính, toàn bộ câu trả lời bắt buộc bám sát [RAG-*] / [GRAPH-*] và giữ đúng phiên bản chính sách.",
+          steps: [
+            { title: "Nhận câu hỏi & Guardrail", desc: "POST /agent/requests kiểm tra JWT và lọc Input Guardrail (injection/PII)." },
+            { title: "Classify -> POLICY_QUESTION", desc: "ManagerAgentGraph nhận diện đây là câu hỏi chính sách, không cần tra cứu đơn hàng riêng tư." },
+            { title: "Classify Domain & Rewrite", desc: "query_classifier khớp 29 domain từ routing_domains.json; query_rewriter giữ nguyên số tiền/phiên bản." },
+            { title: "4-Store Retrieval + Rerank", desc: "Kết hợp Qdrant + ES + Neo4j GraphRAG và chấm điểm Cross-Encoder (top chunks có cap per doc)." },
+            { title: "Trả lời có trích dẫn 100%", desc: "Tổng hợp câu trả lời tiếng Việt, tính toán VND tường minh và gắn mã nguồn CS-xx." }
+          ]
+        },
+        order: {
+          note: "Truy vấn đơn hàng luôn đi qua kết nối PostgreSQL READ ONLY tách biệt với ràng buộc user_id từ JWT.",
+          steps: [
+            { title: "Xác thực danh tính JWT", desc: "Lấy user_id và merchant_id đã ký RS256, từ chối mọi yêu cầu giả mạo chủ sở hữu." },
+            { title: "Classify -> ORDER_STATUS", desc: "Tách mã đơn ORD-* hoặc liệt kê các đơn hàng gần nhất thuộc đúng user_id." },
+            { title: "OrderAgentGraph (READ ONLY)", desc: "Thực thi SELECT trên phiên bản kết nối ars_order_reader với SET TRANSACTION READ ONLY." },
+            { title: "Tổng hợp trạng thái đa bảng", desc: "Kết hợp orders, order_items, shipments và payments để báo trạng thái giao vận & thanh toán." },
+            { title: "Kiểm tra Output Guardrail", desc: "Bảo toàn mã ORD-* / tracking và trả kết quả cho người dùng." }
+          ]
+        },
+        eligibility: {
+          note: "Chế độ Read-Only Dry Run: kiểm tra đủ điều kiện hay không nhưng tuyệt đối không tạo ReturnRequest hay giữ chỗ hoàn tiền.",
+          steps: [
+            { title: "Classify -> RETURN_ELIGIBILITY", desc: "Nhận diện mong muốn hỏi điều kiện trả cho một đơn hàng cụ thể và lý do trả." },
+            { title: "Parallel Fan-Out", desc: "Gọi song song retrieve_order (dữ liệu đơn) và retrieve_policy (quy định ngành hàng + thời hạn)." },
+            { title: "ReturnDecisionAgentGraph", desc: "Đối chiếu ngày giao hàng, danh mục sản phẩm, ngoại lệ không hỗ trợ và yêu cầu chứng cứ." },
+            { title: "Kết luận điều kiện (Không ghi DB)", desc: "Trả về kết quả ELIGIBLE / INELIGIBLE kèm lý do, mức phí vận chuyển và chứng cứ cần chuẩn bị." },
+            { title: "Gợi ý bước tiếp theo", desc: "Nếu đủ điều kiện, hướng dẫn khách xác nhận gửi yêu cầu trả hàng kèm bằng chứng." }
+          ]
+        },
+        submit: {
+          note: "Ngay cả khi khách gửi yêu cầu hợp lệ, hệ thống chỉ tạo ReturnRequest + ReturnDecisionProposal (chưa giải ngân hoàn tiền).",
+          steps: [
+            { title: "Xác nhận ý định SUBMIT_RETURN", desc: "ManagerAgentGraph kiểm tra đủ slot bắt buộc (order_id, items, reason/evidence)." },
+            { title: "Parallel Order + Policy Check", desc: "Xác minh đơn tồn tại, thuộc user_id và đối chiếu quy tắc chính sách phiên bản PUBLISHED." },
+            { title: "submit_return Worker", desc: "Tạo bản ghi ReturnRequest và gọi ReturnDecisionAgentGraph sinh ReturnDecisionProposal (pending)." },
+            { title: "Ghi AuditEvent khởi tạo", desc: "Lưu vết người gửi, thời điểm, lý do và đề xuất hệ thống để phục vụ kiểm toán." },
+            { title: "Phản hồi mã RET-* cho khách", desc: "Thông báo mã yêu cầu và trạng thái chờ quản trị viên xét duyệt." }
+          ]
+        },
+        admin: {
+          note: "Mọi chuyển đổi trạng thái nhạy cảm của Admin Return Desk đều đi qua API riêng có kiểm tra Idempotency-Key và Audit Trail.",
+          steps: [
+            { title: "Xem Proposal trên Return Desk", desc: "GET /admin/returns/{id}/proposals hiển thị kết luận rule + trích dẫn chính sách." },
+            { title: "Duyệt hoặc Đánh giá lại", desc: "POST .../reevaluate hoặc POST .../decision chuyển trạng thái approved / rejected có lý do." },
+            { title: "Kiểm định hàng hoàn về kho", desc: "POST /admin/returns/{id}/receive xác nhận tình trạng hàng thực nhận (đúng mẫu, nguyên seal...)." },
+            { title: "Khởi tạo hoàn tiền an toàn", desc: "POST /admin/returns/{id}/initiate-refund kèm Idempotency-Key tránh double-refund." },
+            { title: "OutboxEvent & Sổ cái Audit", desc: "Ghi AuditEvent và đẩy OutboxEvent tới cổng thanh toán (thẻ / Ví PayViet / hoàn Xu)." }
+          ]
+        }
+      };
+
+      var DOMAINS = [
+        { code: "CS-01/CS-27", name: "Hàng hóa TMĐT (ecommerce)", cross: false },
+        { code: "CS-02", name: "Thiết bị điện tử (electronics)", cross: false },
+        { code: "CS-03", name: "Thời trang (fashion)", cross: false },
+        { code: "CS-04", name: "Thực phẩm tươi sống (fresh_food)", cross: false },
+        { code: "CS-05", name: "Vé máy bay (flight)", cross: false },
+        { code: "CS-06", name: "Khách sạn (hotel)", cross: false },
+        { code: "CS-07", name: "Thuê bao SaaS/CloudDesk (saas)", cross: false },
+        { code: "CS-08", name: "Khóa học trực tuyến/video (course)", cross: false },
+        { code: "CS-09", name: "Giao đồ ăn (food_delivery)", cross: false },
+        { code: "CS-10/CS-29", name: "Ví điện tử PayViet/trả góp (ewallet)", cross: false },
+        { code: "CS-11", name: "Nội thất & hàng cồng kềnh (furniture)", cross: false },
+        { code: "CS-12", name: "Mẹ và bé (mom_baby)", cross: false },
+        { code: "CS-13", name: "Mỹ phẩm cao cấp & thiết bị làm đẹp (cosmetics)", cross: false },
+        { code: "CS-14", name: "Sách / Blind box / Mô hình (books)", cross: false },
+        { code: "CS-15", name: "Thiết bị y tế & TPCN (medical)", cross: false },
+        { code: "CS-16", name: "Phụ tùng xe & ô tô (auto_parts)", cross: false },
+        { code: "CS-17", name: "Hàng quốc tế cross-border (cross_border)", cross: false },
+        { code: "CS-18", name: "Hàng đặt trước / gia công (preorder_custom)", cross: false },
+        { code: "CS-19", name: "E-voucher / Vé sự kiện (evoucher_event)", cross: false },
+        { code: "CS-20", name: "Hàng xa xỉ / Trang sức / Đồng hồ (luxury)", cross: false },
+        { code: "CS-28", name: "Phí vận chuyển hoàn trả (return_shipping)", cross: true },
+        { code: "CS-33", name: "Kênh hoàn tiền & hoàn từng phần (refund_channel)", cross: true },
+        { code: "CS-34", name: "Khiếu nại / Tranh chấp / Trọng tài (dispute)", cross: true },
+        { code: "CS-35", name: "Luồng duyệt & Tiêu chuẩn chứng cứ (evidence_workflow)", cross: true },
+        { code: "CS-36", name: "Hàng giả / nhái (counterfeit)", cross: true },
+        { code: "CS-37", name: "Bảo hành chính hãng (warranty)", cross: true },
+        { code: "CS-38", name: "Voucher & ShopViet Xu (voucher_xu)", cross: true },
+        { code: "CS-39", name: "Giao hàng & Đồng kiểm (codelivery_check)", cross: true },
+        { code: "CS-40", name: "Bảo mật & Chống lạm dụng (abuse_security)", cross: true }
+      ];
+
+      var METRICS = [
+        { label: "Quality Score (Tổng hợp)", g1: 89.42, g2: 93.35, suffix: "%" },
+        { label: "PASS Rate (Tỷ lệ đạt chuẩn)", g1: 78.00, g2: 85.00, suffix: "%" },
+        { label: "Answer Correctness", g1: 86.05, g2: 91.63, suffix: "%" },
+        { label: "Faithfulness (Trung thực ngữ cảnh)", g1: 94.81, g2: 97.44, suffix: "%" },
+        { label: "Context Sufficiency", g1: 95.60, g2: 99.10, suffix: "%" },
+        { label: "Number Recall (Khớp số liệu VND/ngày)", g1: 66.70, g2: 73.50, suffix: "%" }
+      ];
+
+      function renderLayer(key) {
+        var data = LAYERS[key];
+        var panel = document.getElementById("layer-detail");
+        if (!data || !panel) return;
+        var html =
+          '<div class="detail-header">' +
+          '<div>' +
+          '<span class="pill pill-green">' + data.pill + "</span>" +
+          "<h3>" + data.title + "</h3>" +
+          "</div>" +
+          "</div>" +
+          "<p>" + data.summary + "</p>" +
+          '<div class="component-grid">';
+        for (var i = 0; i < data.items.length; i++) {
+          html +=
+            '<div class="component-box">' +
+            "<h4>" + data.items[i].title + "</h4>" +
+            "<p>" + data.items[i].desc + "</p>" +
+            "</div>";
+        }
+        html += "</div>";
+        panel.innerHTML = html;
+      }
+
+      function renderFlow(key) {
+        var data = FLOWS[key];
+        var box = document.getElementById("flow-container");
+        if (!data || !box) return;
+        var html = '<div class="flow-timeline">';
+        for (var i = 0; i < data.steps.length; i++) {
+          html +=
+            '<article class="step-card">' +
+            '<div class="step-num">' + (i + 1) + "</div>" +
+            "<h4>" + data.steps[i].title + "</h4>" +
+            "<p>" + data.steps[i].desc + "</p>" +
+            "</article>";
+        }
+        html += "</div>" + '<div class="flow-note">' + data.note + "</div>";
+        box.innerHTML = html;
+      }
+
+      function renderDomains(query) {
+        var container = document.getElementById("domain-chips");
+        if (!container) return;
+        var q = (query || "").trim().toLowerCase();
+        var html = "";
+        for (var i = 0; i < DOMAINS.length; i++) {
+          var d = DOMAINS[i];
+          var text = (d.code + " " + d.name).toLowerCase();
+          if (q && text.indexOf(q) === -1) continue;
+          html +=
+            '<span class="domain-chip' + (d.cross ? " cross" : "") + '">' +
+            "<strong>" + d.code + "</strong> &bull; " + d.name +
+            (d.cross ? " (Liên thông)" : "") +
+            "</span>";
+        }
+        container.innerHTML = html || '<span class="domain-chip">Không có domain khớp từ khóa.</span>';
+      }
+
+      function renderMetrics() {
+        var container = document.getElementById("metric-bars");
+        if (!container) return;
+        var html = "";
+        for (var i = 0; i < METRICS.length; i++) {
+          var m = METRICS[i];
+          var diff = (m.g2 - m.g1).toFixed(2);
+          html +=
+            '<div class="bar-row">' +
+            '<div class="bar-row-head">' +
+            "<span>" + m.label + "</span>" +
+            '<span>G1: ' + m.g1.toFixed(1) + m.suffix + ' &rarr; <strong style="color:#236c58;">G2: ' + m.g2.toFixed(2) + m.suffix + " (+" + diff + ")</strong></span>" +
+            "</div>" +
+            '<div class="bar-stack">' +
+            '<div class="bar-track"><div class="bar-fill-base" style="width:' + m.g1 + '%;"></div></div>' +
+            '<div class="bar-track is-curr"><div class="bar-fill-curr" style="width:' + m.g2 + '%;"></div></div>' +
+            "</div>" +
+            "</div>";
+        }
+        container.innerHTML = html;
+      }
+
+      var layerButtons = document.querySelectorAll(".layer-btn");
+      for (var i = 0; i < layerButtons.length; i++) {
+        layerButtons[i].addEventListener("click", function () {
+          for (var j = 0; j < layerButtons.length; j++) layerButtons[j].classList.remove("active");
+          this.classList.add("active");
+          renderLayer(this.getAttribute("data-layer"));
+        });
+      }
+
+      var flowButtons = document.querySelectorAll(".tab-btn");
+      for (var k = 0; k < flowButtons.length; k++) {
+        flowButtons[k].addEventListener("click", function () {
+          for (var m = 0; m < flowButtons.length; m++) flowButtons[m].classList.remove("active");
+          this.classList.add("active");
+          renderFlow(this.getAttribute("data-flow"));
+        });
+      }
+
+      var filterInput = document.getElementById("domain-filter");
+      if (filterInput) {
+        filterInput.addEventListener("input", function () {
+          renderDomains(this.value);
+        });
+      }
+
+      var ERROR_TABS = {
+        fail: [
+          {
+            kind: "fail",
+            badge: "FAIL",
+            badgeClass: "pill-red",
+            id: "Q05",
+            meta: "faith=0.40 | corr=0.30 | Cạnh tranh slot CS-28 vs CS-03",
+            title: "Q05 - Thiếu chunk phí gửi trả 30.000 VND khi đổi size (CS-03)",
+            desc: "Tài liệu CS-03 có mặt trong top-10 nhưng CS-28 chiếm tới 5 slots, đẩy chunk quy định phí gửi trả 30.000 VND (khách hàng chịu) ra ngoài ngữ cảnh. Model suy đoán sai mức phí và người chịu phí."
+          },
+          {
+            kind: "fail",
+            badge: "FAIL",
+            badgeClass: "pill-red",
+            id: "Q56",
+            meta: "faith=0.20 | corr=0.20 | Dao động Query Rewrite",
+            title: "Q56 - Thiếu đoạn điều kiện nhận hỗ trợ phí (CS-28 v1/v2)",
+            desc: "Top-10 có các chunk #4, #5, #7, #8 của CS-28 nhưng biến thể query rewrite làm rơi đúng đoạn quy định 3 điều kiện hưởng hỗ trợ phí (được chấp nhận hoàn tiền, mã vận đơn giao thành công, không do người bán tự vận chuyển). Model báo thiếu thông tin."
+          },
+          {
+            kind: "fail",
+            badge: "FAIL",
+            badgeClass: "pill-red",
+            id: "Q75",
+            meta: "faith=0.90 | corr=0.20 | Xung đột phiên bản v1 vs v2",
+            title: "Q75 - Đơn 1.800.000 VND bị lệch giữa ngưỡng v1 (> 2 triệu) và v2 (> 1 triệu)",
+            desc: "Đáp án tham chiếu viết theo v1 (dưới 2 triệu không bắt buộc video mở hàng), trong khi hệ thống truy xuất và trả lời trung thực theo CS-27 v2 (ngưỡng > 1 triệu bắt buộc video). Điểm faithfulness đạt 0.90 nhưng correctness còn 0.20."
+          },
+          {
+            kind: "fail",
+            badge: "FAIL",
+            badgeClass: "pill-red",
+            id: "Q76",
+            meta: "faith=0.65 | corr=0.40 | CS-27 v1/v2 chiếm 5/10 slots",
+            title: "Q76 - MultiDoc kéo được CS-08 nhưng thiếu CS-03 (Thời trang)",
+            desc: "Router đã kéo được CS-08 (Khóa học video), nhưng hai phiên bản CS-27 v1 và v2 chiếm 5/10 slots khiến CS-03 bị đẩy ra ngoài. Model thiếu thông tin Thời trang và suy diễn chưa chuẩn mốc khởi điểm của CS-08."
+          }
+        ],
+        partial: [
+          {
+            kind: "partial",
+            badge: "PARTIAL - 7 câu",
+            badgeClass: "pill-amber",
+            id: "Nhóm 1",
+            meta: "faith=0.93 - 1.00 | Q12, Q34, Q35, Q37, Q46, Q72, Q95",
+            title: "Generator trả lời đúng ý chính nhưng bỏ sót 1 chi tiết phụ",
+            desc: "Các câu đều bám ngữ cảnh rất sát (không bịa): Q12 (thiếu mốc 60 phút), Q34 (thiếu ảnh nhãn & số lô), Q35 (thiếu ảnh/bao bì/số lô/tem), Q37 (thiếu 15 ngày sách thiếu trang), Q46 (thiếu quyền hủy khi giao trễ > 7 ngày), Q72 (thiếu phí 15.000 VND từ GRAPH-7 & kiểm tra ngoại quan), Q95 (thiếu chế tài vi phạm tài khoản)."
+          },
+          {
+            kind: "partial",
+            badge: "PARTIAL - 2 câu",
+            badgeClass: "pill-amber",
+            id: "Nhóm 2",
+            meta: "faith=1.00 | Q38, Q61",
+            title: "Retrieval thiếu đúng 1 chunk chuyên biệt dù đã có tài liệu",
+            desc: "Q38 (faith=1.00) trả lời đúng ảnh bìa, gáy, trang lỗi nhưng thiếu đúng chunk chứa yêu cầu ảnh mã ISBN của CS-14; Q61 (faith=1.00) trả lời đúng hoàn voucher nhưng thiếu CS-33#6 về hoàn tiền về Ví PayViet và xác minh danh tính."
+          },
+          {
+            kind: "partial",
+            badge: "PARTIAL - 1 câu",
+            badgeClass: "pill-amber",
+            id: "Nhóm 3",
+            meta: "faith=1.00 | corr=0.70 | Q02",
+            title: "Xung đột v1/v2 do kèm thêm thông tin CS-27 v2",
+            desc: "Q02 trả lời đúng bằng chứng và quy trình duyệt theo CS-01 nhưng bổ sung thêm quy định tự động duyệt của CS-27 v2 khiến Judge chấm lệch so với đáp án tham chiếu chỉ yêu cầu duyệt thủ công."
+          },
+          {
+            kind: "partial",
+            badge: "PARTIAL - 1 câu",
+            badgeClass: "pill-amber",
+            id: "Nhóm 4",
+            meta: "faith=0.75 | corr=0.90 | Q14",
+            title: "Lỗi ghép nhầm nhánh bảng điều kiện (> 20 triệu VND)",
+            desc: "Q14 nêu đúng thời gian 5 ngày và quy trình duyệt thủ công, nhưng vẫn dính cụm '100%' từ nhánh giá trị thấp sang nhánh giao dịch > 20 triệu vốn quy định hoàn theo kết quả xử lý."
+          }
+        ],
+        cured: [
+          {
+            kind: "cured",
+            badge: "Cải thiện: +13 PASS",
+            badgeClass: "pill-green",
+            id: "G1 -> G2",
+            meta: "MultiDoc Routing + Prompt + Judge 15k + Ground-Truth Fix",
+            title: "13 câu từ FAIL/PARTIAL ở G1 đã chuyển sang PASS ở G2",
+            desc: "Gồm Q28, Q30, Q96, Q100 (100% nhóm MultiDoc mới nhờ routing_domains.json); Q31, Q41 (hết bị cắt ngữ cảnh Judge 8k khi nâng lên 15k); Q03, Q27, Q47, Q63, Q73, Q79 (khắc phục lỗi tính toán VND và đọc dòng bảng); và Q87 (sửa sai lệch ground-truth CS-14, trong khi Q38 tăng lên PARTIAL 0.50 với faith=1.00)."
+          },
+          {
+            kind: "partial",
+            badge: "Hồi quy: 6 câu",
+            badgeClass: "pill-amber",
+            id: "G1 -> G2",
+            meta: "Q12, Q14, Q34, Q37, Q95 (PARTIAL) & Q56 (FAIL)",
+            title: "6 câu lùi từ PASS xuống PARTIAL/FAIL khi chạy toàn tập G2",
+            desc: "5 câu (Q12, Q14, Q34, Q37, Q95) chỉ lùi về PARTIAL với faithfulness từ 0.75 đến 1.00 do Judge context 15k đọc đủ hơn và bắt chặt hơn 1 ý phụ còn thiếu. Riêng Q56 lùi xuống FAIL do biến thể query rewrite làm rơi chunk điều kiện trong CS-28."
+          }
+        ],
+        roadmap: [
+          {
+            kind: "cured",
+            badge: "Bước 1 - Chunk Cap",
+            badgeClass: "pill-green",
+            id: "Retrieval",
+            meta: "max_chunks_per_doc: 3 -> 2 (hoặc cap theo policy_code)",
+            title: "Ngăn một tài liệu hai phiên bản (v1 + v2) chiếm 5/10 slots",
+            desc: "Áp dụng khi MultiDoc bật để giải quyết trực tiếp nút thắt ở Q05 (nhường slot cho chunk phí 30.000 VND của CS-03) và Q76 (nhường slot cho Thời trang CS-03 thay vì để CS-27 v1+v2 chiếm 5/10 vị trí)."
+          },
+          {
+            kind: "cured",
+            badge: "Bước 2 - A/B Prompt & Rewrite",
+            badgeClass: "pill-blue",
+            id: "Latency & Stability",
+            meta: "Giữ GraphRAG ở Fusion/Rerank | Thử bỏ graph_doc JSON",
+            title: "Giảm dao động Query Rewrite và tối ưu token context cho LLM",
+            desc: "Giữ sức mạnh GraphRAG ở tầng Fusion + Reranker nhưng thử nghiệm A/B bỏ block graph_doc JSON trùng lặp khỏi prompt LLM, đồng thời kiểm soát QueryRewrite để tránh làm rơi chunk điều kiện như Q56."
+          }
+        ]
+      };
+
+      function renderErrorTab(key) {
+        var rows = ERROR_TABS[key];
+        var panel = document.getElementById("error-analysis-panel");
+        if (!rows || !panel) return;
+        var html = '<div class="grid-2">';
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i];
+          var cls = "err-card";
+          if (r.kind === "fail") cls += " is-fail";
+          if (r.kind === "cured") cls += " is-cured";
+          html +=
+            '<article class="' + cls + '">' +
+            '<div class="err-card-head">' +
+            '<span class="pill ' + r.badgeClass + '" style="margin-bottom:0;">' + r.badge + "</span>" +
+            '<span class="err-meta">' + r.meta + "</span>" +
+            "</div>" +
+            '<h3 style="margin:0 0 8px;font-size:1.02rem;color:var(--forest);">' + r.title + "</h3>" +
+            '<p style="margin:0;font-size:0.89rem;color:var(--ink-soft);">' + r.desc + "</p>" +
+            "</article>";
+        }
+        html += "</div>";
+        panel.innerHTML = html;
+      }
+
+      var errButtons = document.querySelectorAll(".err-tab-btn");
+      for (var e = 0; e < errButtons.length; e++) {
+        errButtons[e].addEventListener("click", function () {
+          for (var n = 0; n < errButtons.length; n++) errButtons[n].classList.remove("active");
+          this.classList.add("active");
+          renderErrorTab(this.getAttribute("data-err-tab"));
+        });
+      }
+
+      renderLayer("security");
+      renderFlow("policy");
+      renderDomains("");
+      renderMetrics();
+      renderErrorTab("fail");
+    })();
+  </script>
+</body>
+</html>

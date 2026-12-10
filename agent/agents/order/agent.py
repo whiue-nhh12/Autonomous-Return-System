@@ -9,7 +9,7 @@ from uuid import UUID
 
 from backend.repositories.order_read import OrderReadPage
 from agent.agents.order.state.result import OrderAgentRequest, OrderQueryPlan
-from agent.core.state.shared import (
+from shared.state import (
     OrderItemLookup,
     OrderLookupData,
     OrderPaymentLookup,

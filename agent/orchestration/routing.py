@@ -7,7 +7,7 @@ import re
 from langgraph.types import Send
 
 from agent.orchestration.state import ManagerGraphState
-from agent.core.state.shared import ReturnIntent
+from shared.state import ReturnIntent
 
 
 RouteName = Literal["policy", "order", "eligibility", "submit", "clarify"]

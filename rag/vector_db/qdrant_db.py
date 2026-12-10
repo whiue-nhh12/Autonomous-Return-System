@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from time import perf_counter
 from uuid import NAMESPACE_URL, uuid4, uuid5
@@ -25,7 +26,7 @@ class QdrantDB(Base_VectorDB):
     VECTOR_SIZE = 1024
     BATCH_SIZE = 64
     DEFAULT_COLLECTION = "embedding_documents"
-    INDEXED_PAYLOAD_FIELDS = ("doc_id", "chunk_id", "version", "topic")
+    INDEXED_PAYLOAD_FIELDS = ("doc_id", "chunk_id", "version", "chunk_index", "topic", "merchant_id")
 
     def __init__(
         self,
@@ -82,7 +83,7 @@ class QdrantDB(Base_VectorDB):
                 field_name=field_name,
                 field_schema=(
                     models.PayloadSchemaType.INTEGER
-                    if field_name == "version"
+                    if field_name in {"version", "chunk_index"}
                     else models.PayloadSchemaType.KEYWORD
                 ),
             )
@@ -101,7 +102,10 @@ class QdrantDB(Base_VectorDB):
 
         if version <= 0:
             raise ValueError("version must be greater than zero")
-        doc_id = document.metadata.doc_id if document.metadata else "unknown"
+        if document.metadata is None or not document.metadata.doc_id:
+            raise ValueError("Embedding document must include document metadata")
+        doc_id = document.metadata.doc_id
+        merchant_id = _require_merchant_id(document.metadata.merchant_id)
         started = perf_counter()
         points = []
         for chunk_index, block in enumerate(document.blocks):
@@ -113,6 +117,7 @@ class QdrantDB(Base_VectorDB):
                 "chunk_id": block.chunk_id,
                 "chunk_index": chunk_index,
                 "version": version,
+                "merchant_id": merchant_id,
             }
             points.append(
                 point_type(
@@ -143,22 +148,21 @@ class QdrantDB(Base_VectorDB):
     def close(self) -> None:
         self.client.close()
 
-    def search(
-        self,
-        query_vector: list[float],
+    @staticmethod
+    def _build_tenant_published_filter(
+        models,
         *,
+        merchant_id: str,
         published_versions: dict[str, int],
-        limit: int = 20,
-    ) -> list[SearchHit]:
-        from qdrant_client.http import models
-
-        if len(query_vector) != self.VECTOR_SIZE:
-            raise ValueError(f"Query vector must have {self.VECTOR_SIZE} dimensions")
-        if limit <= 0:
-            raise ValueError("limit must be greater than zero")
-        if not published_versions:
-            return []
-
+        extra_must: Sequence | None = None,
+    ):
+        must = [
+            models.FieldCondition(
+                key="merchant_id",
+                match=models.MatchValue(value=merchant_id),
+            ),
+            *(extra_must or ()),
+        ]
         published_filters = [
             models.Filter(
                 must=[
@@ -168,33 +172,202 @@ class QdrantDB(Base_VectorDB):
             )
             for doc_id, version in published_versions.items()
         ]
+        return models.Filter(must=must, should=published_filters)
+
+    @staticmethod
+    def _point_to_search_hit(
+        point,
+        *,
+        published_versions: dict[str, int],
+        merchant_id: str,
+        default_score: float = 0.0,
+    ) -> SearchHit | None:
+        payload = point.payload or {}
+        doc_id = str(payload.get("doc_id", ""))
+        version = int(payload.get("version", 0))
+        if published_versions.get(doc_id) != version or payload.get("merchant_id") != merchant_id:
+            return None
+        raw_score = getattr(point, "score", None)
+        score = float(raw_score) if raw_score is not None else default_score
+        return SearchHit(
+            doc_id=doc_id,
+            version=version,
+            chunk_id=str(payload.get("chunk_id", point.id)),
+            chunk_index=int(payload.get("chunk_index", 0)),
+            text=str(payload.get("text", "")),
+            score=score,
+            metadata=payload,
+        )
+
+    def search(
+        self,
+        query_vector: list[float],
+        *,
+        published_versions: dict[str, int],
+        merchant_id: str,
+        limit: int = 20,
+    ) -> list[SearchHit]:
+        from qdrant_client.http import models
+
+        if len(query_vector) != self.VECTOR_SIZE:
+            raise ValueError(f"Query vector must have {self.VECTOR_SIZE} dimensions")
+        if limit <= 0:
+            raise ValueError("limit must be greater than zero")
+        merchant_id = _require_merchant_id(merchant_id)
+        if not published_versions:
+            return []
+
         response = self.client.query_points(
             collection_name=self.collection_name,
             query=query_vector,
-            query_filter=models.Filter(should=published_filters),
+            query_filter=self._build_tenant_published_filter(
+                models,
+                merchant_id=merchant_id,
+                published_versions=published_versions,
+            ),
             limit=limit,
             with_payload=True,
         )
         points = response.points if hasattr(response, "points") else response.get("points", [])
         hits = []
         for point in points:
-            payload = point.payload or {}
-            doc_id = str(payload.get("doc_id", ""))
-            version = int(payload.get("version", 0))
-            if published_versions.get(doc_id) != version:
-                continue
-            hits.append(
-                SearchHit(
-                    doc_id=doc_id,
-                    version=version,
-                    chunk_id=str(payload.get("chunk_id", point.id)),
-                    chunk_index=int(payload.get("chunk_index", 0)),
-                    text=str(payload.get("text", "")),
-                    score=float(point.score),
-                    metadata=payload,
-                )
+            hit = self._point_to_search_hit(
+                point,
+                published_versions=published_versions,
+                merchant_id=merchant_id,
             )
+            if hit is not None:
+                hits.append(hit)
         return hits
+
+    def get_by_chunk_ids(
+        self,
+        chunk_ids: Sequence[str],
+        *,
+        published_versions: dict[str, int],
+        merchant_id: str,
+    ) -> list[SearchHit]:
+        """Batch-fetch published tenant-scoped chunks by chunk_id, preserving requested order."""
+        from qdrant_client.http import models
+
+        merchant_id = _require_merchant_id(merchant_id)
+        if not published_versions:
+            return []
+        ordered_ids: list[str] = []
+        seen: set[str] = set()
+        for raw_id in chunk_ids:
+            cleaned = str(raw_id or "").strip()
+            if cleaned and cleaned not in seen:
+                seen.add(cleaned)
+                ordered_ids.append(cleaned)
+        if not ordered_ids:
+            return []
+
+        scroll_filter = self._build_tenant_published_filter(
+            models,
+            merchant_id=merchant_id,
+            published_versions=published_versions,
+            extra_must=[
+                models.FieldCondition(
+                    key="chunk_id",
+                    match=models.MatchAny(any=ordered_ids),
+                )
+            ],
+        )
+        points, _ = self.client.scroll(
+            collection_name=self.collection_name,
+            scroll_filter=scroll_filter,
+            limit=max(len(ordered_ids) * 2, len(ordered_ids)),
+            with_payload=True,
+            with_vectors=False,
+        )
+        hits_by_id: dict[str, SearchHit] = {}
+        for point in points or ():
+            hit = self._point_to_search_hit(
+                point,
+                published_versions=published_versions,
+                merchant_id=merchant_id,
+            )
+            if hit is not None and hit.chunk_id not in hits_by_id:
+                hits_by_id[hit.chunk_id] = hit
+        return [hits_by_id[cid] for cid in ordered_ids if cid in hits_by_id]
+
+    def get_doc_chunks(
+        self,
+        doc_id: str,
+        *,
+        version: int,
+        chunk_indices: Sequence[int] | None = None,
+        merchant_id: str,
+    ) -> list[SearchHit]:
+        """Fetch published chunks for one document (specific indices or all), sorted by chunk_index."""
+        from qdrant_client.http import models
+
+        merchant_id = _require_merchant_id(merchant_id)
+        if not doc_id or version <= 0:
+            return []
+        extra_must = [
+            models.FieldCondition(key="doc_id", match=models.MatchValue(value=doc_id)),
+            models.FieldCondition(key="version", match=models.MatchValue(value=version)),
+        ]
+        wanted: list[int] | None = None
+        if chunk_indices is not None:
+            wanted = sorted({int(idx) for idx in chunk_indices if int(idx) >= 0})
+            if not wanted:
+                return []
+            extra_must.append(
+                models.FieldCondition(key="chunk_index", match=models.MatchAny(any=wanted))
+            )
+
+        scroll_filter = self._build_tenant_published_filter(
+            models,
+            merchant_id=merchant_id,
+            published_versions={doc_id: version},
+            extra_must=extra_must,
+        )
+        by_index: dict[int, SearchHit] = {}
+        published_versions = {doc_id: version}
+        if wanted is not None:
+            points, _ = self.client.scroll(
+                collection_name=self.collection_name,
+                scroll_filter=scroll_filter,
+                limit=max(len(wanted) * 2, len(wanted)),
+                with_payload=True,
+                with_vectors=False,
+            )
+            for point in points or ():
+                hit = self._point_to_search_hit(
+                    point,
+                    published_versions=published_versions,
+                    merchant_id=merchant_id,
+                )
+                if hit is not None and hit.chunk_index not in by_index:
+                    by_index[hit.chunk_index] = hit
+            return [by_index[idx] for idx in wanted if idx in by_index]
+
+        next_offset = None
+        while True:
+            scroll_kwargs = {
+                "collection_name": self.collection_name,
+                "scroll_filter": scroll_filter,
+                "limit": 100,
+                "with_payload": True,
+                "with_vectors": False,
+            }
+            if next_offset is not None:
+                scroll_kwargs["offset"] = next_offset
+            points, next_offset = self.client.scroll(**scroll_kwargs)
+            for point in points or ():
+                hit = self._point_to_search_hit(
+                    point,
+                    published_versions=published_versions,
+                    merchant_id=merchant_id,
+                )
+                if hit is not None and hit.chunk_index not in by_index:
+                    by_index[hit.chunk_index] = hit
+            if next_offset is None or not points:
+                break
+        return [by_index[idx] for idx in sorted(by_index)]
 
     def delete_version(self, *, doc_id: str, version: int) -> None:
         try:
@@ -212,3 +385,9 @@ class QdrantDB(Base_VectorDB):
                 )
             ),
         )
+
+
+def _require_merchant_id(merchant_id: str | None) -> str:
+    if not isinstance(merchant_id, str) or not merchant_id.strip():
+        raise ValueError("merchant_id is required")
+    return merchant_id.strip()

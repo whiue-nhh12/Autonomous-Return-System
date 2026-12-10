@@ -10,7 +10,7 @@ from uuid import UUID
 
 from pydantic import Field
 
-from agent.core.state.shared import ReturnIntent, StateModel
+from shared.state import ReturnIntent, StateModel
 
 
 class ConversationSnapshot(StateModel):
